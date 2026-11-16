@@ -1,13 +1,14 @@
 # Cổng xuất dữ liệu (bridge.js)
 
-Cho phép trang web chứa bản giả lập trong khung (`<iframe>`) **đọc** dữ liệu đang có trên máy để dùng ở ứng dụng khác, ví dụ Phòng Học Số gửi sang ToánPad để vẽ đồ thị, làm thống kê. Cổng chỉ đọc trạng thái: không bấm phím, không đổi màn hình, không đổi phép tính. Mở bản giả lập riêng (không nằm trong khung) thì cổng không làm gì.
+Cho phép trang web chứa bản giả lập trong khung (`<iframe>`) đọc dữ liệu và tô sáng các phím cần bấm. Người dùng tự thực hiện các bước trên máy. Cổng chỉ hoạt động khi máy nằm trong khung của một trang đã được cấp quyền.
 
 ## Thành phần
 
 | Tệp | Nội dung |
 |---|---|
 | `engine.js` | `serializeForExchange(nodes)`: dịch cây biểu thức thành chuỗi trao đổi; `engine.exportData()`; `exportData()` của handler Bảng giá trị, Thống kê, Phương trình và Bất phương trình |
-| `bridge.js` | Nghe `postMessage` từ trang chứa, trả `engine.exportData()` |
+| `bridge.js` | Nghe `postMessage` từ trang chứa, trả `engine.exportData()`; tô sáng phím theo lệnh `highlight` |
+| `device.css` | Kiểu tô sáng phím `.key.bitex-guide` |
 | `index.html`, `sw.js` | Nạp `bridge.js` sau `ui.js`; thêm vào bộ nhớ ngoại tuyến |
 | `bridge.test.js` | `node --test bridge.test.js` |
 
@@ -15,10 +16,12 @@ Cho phép trang web chứa bản giả lập trong khung (`<iframe>`) **đọc**
 
 ```
 trang chứa → máy:  { bitex: 'hello',  id }
-máy → trang chứa:  { bitex: 'hello',  id, ok: true, v: 1, model: 'fx-580VN X', features: ['calculate','table','statistics','equation','inequality'] }
+máy → trang chứa:  { bitex: 'hello',  id, ok: true, v: 1, model: 'fx-580VN X', features: ['calculate','table','statistics','equation','inequality','error','highlight'] }
 
 trang chứa → máy:  { bitex: 'export', id }
 máy → trang chứa:  { bitex: 'export', id, ok: true, data }      // data = engine.exportData()
+trang chứa → máy:  { bitex: 'highlight', id, keys: ['cursor-left', 'cursor-right', 'delete', 'subtract'] }
+máy → trang chứa:  { bitex: 'highlight', id, ok: true, keys: 4 }   // số phím tô được; keys: [] để tắt
                    { bitex: 'export', id, ok: false, error }   // khi có lỗi
 ```
 
@@ -73,6 +76,16 @@ Mọi kết quả có `v: 1` (phiên bản định dạng), `mode` (mode đang m
   "result": { "kind": "set", "segments": [ { "low": null, "high": 1, "includeLow": false, "includeHigh": false },
                                           { "low": 2, "high": null, "includeLow": false, "includeHigh": false } ] } }
 ```
+
+**Lỗi** (mọi mode): khi máy đang hiện màn hình lỗi, `data` có thêm `error = { message, source, text, expr, tree, at }`. `message` là chữ trên màn hình (`Math ERROR`, `Syntax ERROR`, `Stack ERROR`, `Argument ERROR`, `Dimension ERROR`, `Cannot Solve`, `Time Out`, `Range ERROR`, `Variable ERROR`); `source` là `calc` / `solve` khi lỗi trong CALC / SOLVE, ngoài ra `null`; `text`, `expr` là chuỗi hiển thị và chuỗi trao đổi của biểu thức gây lỗi; `tree` là cây gọn của biểu thức: ký tự `{ c, neg? (phím (−)), k? (hằng), s? (biến thống kê), e? (ký hiệu kỹ thuật) }`, mẫu nhập `{ t: 'frac' | 'sqrt' | 'sup' | 'logn' | …, <ô>: [...] }` theo `TEMPLATE_SLOT_FIELDS`; `at` là đường dẫn tới node lỗi (`[chỉ số, tên ô, chỉ số, …]`) khi máy biết — hiện là dấu (−) đặt sau số, đúng chỗ phím ◀ ▶ (Goto) đặt con trỏ. Mode có màn hình riêng (Bảng, Phương trình…) có `tree: []`, phần còn lại của `data` vẫn là dữ liệu của mode.
+
+```json
+{ "v": 1, "mode": "calculate", "angleUnit": "deg",
+  "error": { "message": "Syntax ERROR", "source": null, "text": "3-5", "expr": null,
+             "tree": [ { "c": "3" }, { "c": "-", "neg": 1 }, { "c": "5" } ], "at": [1] } }
+```
+
+**Tô sáng phím** (`highlight`): `keys` là tên hành động của phím như `data-action`, `data-digit`, `data-shift-action` trong `keypad.js` (vd. `cursor-left`, `delete`, `subtract`, `7`, `exp`). Máy tô sáng lần lượt từng phím (lớp CSS `bitex-guide`); phím ở SHIFT thì tô SHIFT trước. Người dùng bấm đúng phím đang sáng thì sang phím kế, hết danh sách thì tắt. Lệnh chỉ đổi giao diện, không bấm phím thay người dùng.
 
 **Mode khác**: `{ v, mode, angleUnit, unsupported: true }`.
 

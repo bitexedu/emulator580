@@ -3670,6 +3670,36 @@ function normalizeExchangeExpression(text) {
   return expression;
 }
 
+// Cổng xuất dữ liệu: cây biểu thức gọn cho trang chứa (bridge.js). Ký tự là
+// { c, neg?, k? (hằng), s? (biến thống kê), e? (ký hiệu kỹ thuật) }; mẫu nhập
+// là { t: loại, <ô>: [...] } theo TEMPLATE_SLOT_FIELDS.
+function exportExpressionTree(nodes) {
+  return (nodes || []).map((node) => {
+    const fields = TEMPLATE_SLOT_FIELDS[node.type];
+    const out = node.type === 'char' ? { c: node.ch } : { t: node.type };
+    if (node.type === 'char') {
+      if (node.negative) out.neg = 1;
+      if (node.constant) out.k = 1;
+      if (node.stat) out.s = 1;
+      if (node.eng) out.e = 1;
+    }
+    if (fields) fields.forEach((field) => { out[field] = exportExpressionTree(node[field]); });
+    return out;
+  });
+}
+
+// Đường dẫn tới node trong cây: [chỉ số, tên ô, chỉ số, …]; null nếu không thấy.
+function expressionNodePath(nodes, target) {
+  for (let index = 0; index < nodes.length; index++) {
+    if (nodes[index] === target) return [index];
+    for (const field of TEMPLATE_SLOT_FIELDS[nodes[index].type] || []) {
+      const found = expressionNodePath(nodes[index][field] || [], target);
+      if (found) return [index, field, ...found];
+    }
+  }
+  return null;
+}
+
 function serializeForExchange(nodes) {
   try {
     let text = exchangeSource(nodes);
@@ -8771,6 +8801,27 @@ function createEngine(options = {}) {
     viewEntry().storedVariable = name;
   }
 
+  // Cổng xuất dữ liệu khi máy đang báo lỗi: loại lỗi, biểu thức gây lỗi
+  // (chuỗi hiển thị, chuỗi trao đổi, cây gọn) và đường dẫn tới node lỗi nếu
+  // máy biết (hiện là dấu (-) đặt sai — cùng chỗ Goto đặt con trỏ).
+  // Mode có màn hình riêng (Bảng, Phương trình…) không có biểu thức chung:
+  // khi đó cây rỗng, phần dữ liệu của mode do handler trả.
+  function exportErrorInfo() {
+    const nodes = calcSession?.nodes?.length ? calcSession.nodes : root;
+    const info = { message: errorMessage, source: calcSession ? (calcSession.operation || 'calc') : null,
+      text: '', expr: null, tree: [], at: null };
+    if (!nodes || !nodes.length) return info;
+    try { info.text = serializeForDisplay(nodes); } catch (_) { /* giữ chuỗi rỗng */ }
+    info.expr = serializeForExchange(nodes);
+    info.tree = exportExpressionTree(nodes);
+    if (errorMessage === 'Syntax ERROR') {
+      try { serializeForEval(nodes); } catch (error) {
+        if (error && error.expressionNode) info.at = expressionNodePath(nodes, error.expressionNode);
+      }
+    }
+    return info;
+  }
+
   function displayString() {
     return serializeForDisplay(root);
   }
@@ -9499,6 +9550,9 @@ function createEngine(options = {}) {
     // quả đang xem) và giá trị; Bảng, Thống kê: do handler của mode trả.
     exportData() {
       const base = { v: 1, mode: calcMode, angleUnit };
+      // Đang báo lỗi: thêm `error` (loại lỗi, biểu thức gây lỗi dạng cây và
+      // vị trí node lỗi khi máy biết) để trang chứa giải thích cách sửa.
+      if (mode === 'error') base.error = exportErrorInfo();
       if (modeHandler && typeof modeHandler.exportData === 'function') {
         return { ...base, ...modeHandler.exportData() };
       }
