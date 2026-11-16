@@ -3471,6 +3471,7 @@ const keylogStatus = document.getElementById('keylog-status');
 const keylogList = document.getElementById('keylog-keys');
 const keylogEmpty = document.getElementById('keylog-empty');
 const keylogCopy = document.getElementById('keylog-copy');
+const keylogImage = document.getElementById('keylog-image');
 const keylogDownload = document.getElementById('keylog-download');
 const keylogClear = document.getElementById('keylog-clear');
 const KEYLOG_LIMIT = 500;
@@ -3502,7 +3503,7 @@ function showCalculatorKeylog() {
   }));
   keylogList.hidden = empty;
   keylogEmpty.hidden = !empty;
-  keylogCopy.disabled = keylogDownload.disabled = keylogClear.disabled = empty;
+  keylogCopy.disabled = keylogImage.disabled = keylogDownload.disabled = keylogClear.disabled = empty;
   const omitted = calculatorKeyCount - calculatorKeylog.length;
   keylogStatus.textContent = omitted ? `Đang hiển thị ${KEYLOG_LIMIT} phím gần nhất. Đã bỏ ${omitted} phím cũ hơn.` : '';
 }
@@ -3523,8 +3524,72 @@ keylogCopy?.addEventListener('click', async () => {
     await navigator.clipboard.writeText(sequence);
     keylogStatus.textContent = 'Đã sao chép. Có thể dán vào tài liệu hoặc phiếu góp ý.';
   } catch {
-    keylogStatus.textContent = 'Trình duyệt không cho sao chép. Hãy chọn Tải JSON để lưu nhật ký.';
+    keylogStatus.textContent = 'Trình duyệt không cho sao chép. Bạn có thể tải ảnh PNG hoặc tệp JSON.';
   }
+});
+
+function downloadCalculatorKeylog(blob, timestamp, extension) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '580vnx-keylog-' + timestamp.slice(0, 19).replace(/:/g, '-') + '.' + extension;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+keylogImage?.addEventListener('click', () => {
+  if (!calculatorKeylog.length) return;
+  const timestamp = new Date().toISOString();
+  const columns = 12;
+  const padding = 16;
+  const cellWidth = 48;
+  const cellHeight = 34;
+  const gridTop = 76;
+  const width = Math.max(340, Math.min(columns, calculatorKeylog.length) * cellWidth + padding * 2);
+  const height = gridTop + Math.ceil(calculatorKeylog.length / columns) * cellHeight + padding;
+  const scale = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const context = canvas.getContext('2d');
+  const failure = 'Không tạo được ảnh. Bạn có thể tải tệp JSON hoặc thử lại.';
+  if (!context) {
+    keylogStatus.textContent = failure;
+    return;
+  }
+
+  context.scale(scale, scale);
+  context.fillStyle = '#e6eee4';
+  context.fillRect(0, 0, width, height);
+  context.fillStyle = '#142820';
+  context.font = '700 20px system-ui, sans-serif';
+  context.fillText('Nhật ký phím · fx-580VN X', padding, 32);
+  const firstStep = calculatorKeylog[0].step;
+  const omitted = firstStep > 1 ? ` · Bước ${firstStep}–${calculatorKeyCount}` : '';
+  context.font = '14px system-ui, sans-serif';
+  context.fillText(`${calculatorKeylog.length} phím${omitted}`, padding, 56);
+
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.font = '650 14px system-ui, sans-serif';
+  context.strokeStyle = '#405b49';
+  calculatorKeylog.forEach(({ label }, index) => {
+    const x = padding + index % columns * cellWidth;
+    const y = gridTop + Math.floor(index / columns) * cellHeight;
+    context.strokeRect(x, y, cellWidth - 6, cellHeight - 6);
+    context.fillText(label, x + (cellWidth - 6) / 2, y + (cellHeight - 6) / 2, cellWidth - 12);
+  });
+
+  canvas.toBlob(blob => {
+    if (!blob) {
+      keylogStatus.textContent = failure;
+      return;
+    }
+    downloadCalculatorKeylog(blob, timestamp, 'png');
+    keylogStatus.textContent = 'Đã tạo ảnh PNG để gửi kèm phiếu góp ý.';
+  }, 'image/png');
 });
 
 keylogDownload?.addEventListener('click', () => {
@@ -3538,13 +3603,8 @@ keylogDownload?.addEventListener('click', () => {
     omitted: calculatorKeyCount - calculatorKeylog.length,
     keys: calculatorKeylog
   };
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' }));
-  link.download = '580vnx-keylog-' + timestamp.slice(0, 19).replace(/:/g, '-') + '.json';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' });
+  downloadCalculatorKeylog(blob, timestamp, 'json');
   keylogStatus.textContent = 'Đã tạo tệp JSON để gửi kèm phiếu góp ý.';
 });
 

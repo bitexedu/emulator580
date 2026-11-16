@@ -537,6 +537,26 @@ try {
    report.keys.slice(-4).map(event=>event.key).join(',')==='clear,1,2,equals',JSON.stringify(report.keys.slice(-4)));
   check('Nhật ký giới hạn 500 bước và đánh số liên tục',
    report.keys.length===500&&report.omitted===report.keys[0].step-1,report.keys.length);
+  const contextPrototype=w.CanvasRenderingContext2D.prototype, fillText=contextPrototype.fillText;
+  const labelsDrawn=[];
+  keylogBlob=null;
+  try {
+   contextPrototype.fillText=function(text,...args){labelsDrawn.push(text);return fillText.call(this,text,...args);};
+   await new Promise(resolve=>{
+    const timer=setTimeout(resolve,2000);
+    w.HTMLAnchorElement.prototype.click=function(){keylogFilename=this.download;clearTimeout(timer);resolve();};
+    d.querySelector('#keylog-image').click();
+   });
+  } finally {
+   contextPrototype.fillText=fillText;
+   w.HTMLAnchorElement.prototype.click=function(){keylogFilename=this.download;};
+  }
+  const png=keylogBlob?.type==='image/png'&&await w.createImageBitmap(keylogBlob);
+  check('Nhật ký tải ảnh PNG hợp lệ, nhiều dòng, tên tệp có thời điểm',
+   png&&png.height>png.width&&/^580vnx-keylog-.*\.png$/.test(keylogFilename),keylogFilename);
+  if(png)png.close();
+  check('Ảnh gồm đủ 500 nhãn phím, đúng thứ tự kể cả phần cần cuộn',
+   JSON.stringify(labelsDrawn.slice(2))===JSON.stringify(report.keys.map(event=>event.label)),labelsDrawn.length-2);
   const clipboard=w.navigator.clipboard, writeText=clipboard.writeText;
   let copiedText;
   try {
@@ -548,7 +568,7 @@ try {
   const calculationBeforeClear=d.querySelector('.math-result')?.textContent;
   d.querySelector('#keylog-clear').click();
   check('Xóa nhật ký giữ nguyên kết quả tính và vô hiệu hóa xuất',
-   !shownKeys().length&&d.querySelector('#keylog-copy').disabled&&d.querySelector('#keylog-download').disabled&&
+   !shownKeys().length&&d.querySelector('#keylog-copy').disabled&&d.querySelector('#keylog-image').disabled&&d.querySelector('#keylog-download').disabled&&
    d.querySelector('.math-result')?.textContent===calculationBeforeClear,shownKeys());
   keylogPanel.querySelector('[data-close-dialog]').click();await tick();
   press('q(');
