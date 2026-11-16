@@ -3467,7 +3467,10 @@ const MODIFIER_CONTROL_ACTIONS = new Set(['clear','delete','on','menu','sto',
   'alpha','equals','cursor-left','cursor-right','cursor-up','cursor-down']);
 
 const keylogButton = document.getElementById('keylog-button');
+const keylogPanel = document.getElementById('keylog-panel');
+const keylogPreview = document.getElementById('keylog-preview');
 const keylogStatus = document.getElementById('keylog-status');
+const keylogCount = document.getElementById('keylog-count');
 const keylogList = document.getElementById('keylog-keys');
 const keylogEmpty = document.getElementById('keylog-empty');
 const keylogCopy = document.getElementById('keylog-copy');
@@ -3483,38 +3486,76 @@ let calculatorKeyCount = 0;
 function recordCalculatorKey(button) {
   const key = button.dataset.digit ?? button.dataset.action;
   if (!key) return;
-  calculatorKeylog.push({
+  const entry = {
     step: ++calculatorKeyCount,
     key,
     label: button.querySelector('.key-face')?.textContent || key,
     mode: engine.getCalcMode(),
     modifier: pendingVariableMode || (shiftActive ? 'shift' : null)
-  });
-  if (calculatorKeylog.length > KEYLOG_LIMIT) calculatorKeylog.shift();
+  };
+  calculatorKeylog.push(entry);
+  const overLimit = calculatorKeylog.length > KEYLOG_LIMIT;
+  if (overLimit) calculatorKeylog.shift();
+  if (!keylogPanel || keylogPanel.hidden) return;
+  const follow = keylogIsAtLatest();
+  if (overLimit) keylogList.firstElementChild?.remove();
+  keylogList.append(createKeylogItem(entry));
+  updateKeylogControls();
+  if (keylogStatus.textContent) keylogStatus.textContent = '';
+  if (follow) keylogPreview.scrollTop = keylogPreview.scrollHeight;
 }
 
-function showCalculatorKeylog() {
+function createKeylogItem({ label, step }) {
+  const item = document.createElement('li');
+  item.textContent = label;
+  item.title = `Bước ${step}`;
+  return item;
+}
+
+function updateKeylogControls() {
   const empty = calculatorKeylog.length === 0;
-  keylogList.replaceChildren(...calculatorKeylog.map(({ label, step }) => {
-    const item = document.createElement('li');
-    item.textContent = label;
-    item.title = `Bước ${step}`;
-    return item;
-  }));
   keylogList.hidden = empty;
   keylogEmpty.hidden = !empty;
   keylogCopy.disabled = keylogImage.disabled = keylogDownload.disabled = keylogClear.disabled = empty;
-  const omitted = calculatorKeyCount - calculatorKeylog.length;
-  keylogStatus.textContent = omitted ? `Đang hiển thị ${KEYLOG_LIMIT} phím gần nhất. Đã bỏ ${omitted} phím cũ hơn.` : '';
+  keylogCount.textContent = `${calculatorKeylog.length} phím` + (calculatorKeyCount > KEYLOG_LIMIT ? ' gần nhất' : '');
 }
 
-keylogButton?.addEventListener('click', showCalculatorKeylog);
+function keylogIsAtLatest() {
+  return keylogPreview.scrollHeight - keylogPreview.clientHeight - keylogPreview.scrollTop < 8;
+}
+
+function showKeylogStatus(message) {
+  const follow = keylogIsAtLatest();
+  keylogStatus.textContent = message;
+  if (follow) keylogPreview.scrollTop = keylogPreview.scrollHeight;
+}
+
+function toggleKeylogPanel() {
+  const showing = keylogPanel.hidden;
+  keylogPanel.hidden = !showing;
+  keylogButton.setAttribute('aria-expanded', String(showing));
+  if (!showing) return;
+  keylogStatus.textContent = '';
+  keylogList.replaceChildren(...calculatorKeylog.map(createKeylogItem));
+  updateKeylogControls();
+  keylogPreview.scrollTop = keylogPreview.scrollHeight;
+}
+
+keylogButton?.addEventListener('click', () => {
+  toggleKeylogPanel();
+  document.getElementById('utility-dialog').close('keylog');
+});
+document.getElementById('keylog-close')?.addEventListener('click', () => {
+  toggleKeylogPanel();
+  document.querySelector('#device-stage .calculator').focus({ preventScroll: true });
+});
 keylogClear?.addEventListener('click', () => {
   calculatorKeylog.length = 0;
   calculatorKeyCount = 0;
-  showCalculatorKeylog();
-  keylogStatus.textContent = 'Đã xóa nhật ký phím.';
-  document.querySelector('#keylog-dialog [data-close-dialog]').focus();
+  keylogList.replaceChildren();
+  updateKeylogControls();
+  showKeylogStatus('Đã xóa nhật ký phím.');
+  document.querySelector('#device-stage .calculator').focus({ preventScroll: true });
 });
 
 keylogCopy?.addEventListener('click', async () => {
@@ -3522,9 +3563,9 @@ keylogCopy?.addEventListener('click', async () => {
   const sequence = calculatorKeylog.map(({ label }) => `[${label}]`).join(' ');
   try {
     await navigator.clipboard.writeText(sequence);
-    keylogStatus.textContent = 'Đã sao chép. Có thể dán vào tài liệu hoặc phiếu góp ý.';
+    showKeylogStatus('Đã sao chép. Có thể dán vào tài liệu hoặc phiếu góp ý.');
   } catch {
-    keylogStatus.textContent = 'Trình duyệt không cho sao chép. Bạn có thể tải ảnh PNG hoặc tệp JSON.';
+    showKeylogStatus('Trình duyệt không cho sao chép. Bạn có thể tải ảnh PNG hoặc tệp JSON.');
   }
 });
 
@@ -3556,7 +3597,7 @@ keylogImage?.addEventListener('click', () => {
   const context = canvas.getContext('2d');
   const failure = 'Không tạo được ảnh. Bạn có thể tải tệp JSON hoặc thử lại.';
   if (!context) {
-    keylogStatus.textContent = failure;
+    showKeylogStatus(failure);
     return;
   }
 
@@ -3584,11 +3625,11 @@ keylogImage?.addEventListener('click', () => {
 
   canvas.toBlob(blob => {
     if (!blob) {
-      keylogStatus.textContent = failure;
+      showKeylogStatus(failure);
       return;
     }
     downloadCalculatorKeylog(blob, timestamp, 'png');
-    keylogStatus.textContent = 'Đã tạo ảnh PNG để gửi kèm phiếu góp ý.';
+    showKeylogStatus('Đã tạo ảnh PNG để gửi kèm phiếu góp ý.');
   }, 'image/png');
 });
 
@@ -3605,7 +3646,7 @@ keylogDownload?.addEventListener('click', () => {
   };
   const blob = new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' });
   downloadCalculatorKeylog(blob, timestamp, 'json');
-  keylogStatus.textContent = 'Đã tạo tệp JSON để gửi kèm phiếu góp ý.';
+  showKeylogStatus('Đã tạo tệp JSON để gửi kèm phiếu góp ý.');
 });
 
 function handleKeyPress(button) {

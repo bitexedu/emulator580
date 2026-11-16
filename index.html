@@ -19,7 +19,7 @@
 <body>
   <main class="app-shell">
     <div class="device-stage" id="device-stage">
-  <div class="calculator" role="region" aria-label="Máy tính fx-580VN X">
+  <div class="calculator" role="region" aria-label="Máy tính fx-580VN X" tabindex="-1">
     <img class="device-face" src="assets/device-face.svg" alt="" draggable="false" />
     <header class="app-toolbar">
       <button type="button" id="install-shortcut" aria-haspopup="dialog">Cài ngay</button>
@@ -94,6 +94,24 @@
 
 
     </div>
+    <section class="keylog-panel" id="keylog-panel" hidden aria-labelledby="keylog-heading">
+      <header class="keylog-heading">
+        <h2 id="keylog-heading">Nhật ký phím</h2>
+        <span id="keylog-count"></span>
+        <button type="button" id="keylog-close" aria-label="Đóng nhật ký phím">×</button>
+      </header>
+      <div class="keylog-preview" id="keylog-preview" role="region" aria-label="Chuỗi phím" tabindex="0">
+        <p id="keylog-empty">Bấm phím trên máy tính để bắt đầu.</p>
+        <ol id="keylog-keys" aria-label="Các phím đã bấm" role="list" hidden></ol>
+      </div>
+      <div class="keylog-actions">
+        <button class="utility-button install-primary" id="keylog-copy" type="button" disabled>Sao chép</button>
+        <button class="utility-button" id="keylog-image" type="button" disabled>Tải ảnh PNG</button>
+        <button class="utility-button" id="keylog-download" type="button" disabled>Tải JSON</button>
+        <button class="utility-button" id="keylog-clear" type="button" aria-label="Xóa nhật ký" disabled>Xóa</button>
+      </div>
+      <p id="keylog-status" role="status"></p>
+    </section>
   </main>
 
   <dialog id="utility-dialog" aria-labelledby="app-menu-heading">
@@ -107,7 +125,7 @@
       <button class="utility-button" id="settings-button" type="button"><span aria-hidden="true">☷</span>Cài đặt</button>
       <button class="utility-button" id="install-button" type="button"><span aria-hidden="true">↓</span><span id="install-menu-label">Cài ứng dụng</span></button>
       <button class="utility-button" id="check-update-button" type="button"><span aria-hidden="true">↻</span>Kiểm tra cập nhật</button>
-      <button class="utility-button" id="keylog-button" type="button"><span aria-hidden="true">≡</span>Nhật ký phím</button>
+      <button class="utility-button" id="keylog-button" type="button" aria-controls="keylog-panel" aria-expanded="false"><span aria-hidden="true">≡</span>Nhật ký phím</button>
       <button class="utility-button" id="feedback-open" type="button"><span aria-hidden="true">✎</span>Gửi góp ý và ảnh</button>
     </nav>
     <p id="fullscreen-status" class="app-help" role="status" hidden></p>
@@ -115,21 +133,6 @@
     <p id="update-status" class="app-help" role="status"></p>
     <button class="utility-button install-primary" id="update-button" type="button" hidden>Cập nhật phiên bản mới</button>
     <small id="release-version">Bản mã nguồn</small>
-  </section>
-  <section class="app-dialog" id="keylog-dialog" hidden aria-labelledby="keylog-heading">
-    <div class="dialog-heading"><h2 id="keylog-heading">Nhật ký phím</h2><button type="button" data-close-dialog aria-label="Đóng nhật ký phím">×</button></div>
-    <p class="app-help">Xem lại thứ tự bấm phím. Nhật ký chỉ lưu trong phiên này.</p>
-    <div class="keylog-preview">
-      <p id="keylog-empty">Chưa có phím nào được ghi.</p>
-      <ol id="keylog-keys" aria-label="Các phím đã bấm" role="list" hidden></ol>
-    </div>
-    <div class="keylog-actions">
-      <button class="utility-button install-primary" id="keylog-copy" type="button" disabled>Sao chép phím</button>
-      <button class="utility-button" id="keylog-image" type="button" disabled>Tải ảnh PNG</button>
-      <button class="utility-button" id="keylog-download" type="button" disabled>Tải JSON</button>
-      <button class="utility-button" id="keylog-clear" type="button" disabled>Xóa nhật ký</button>
-    </div>
-    <p id="keylog-status" class="app-help" role="status"></p>
   </section>
   <section class="app-dialog" id="settings-dialog" hidden aria-labelledby="settings-heading">
     <div class="dialog-heading"><div><p class="dialog-eyebrow">KHÔNG GIAN CỦA BẠN</p><h2 id="settings-heading">Tùy chỉnh máy</h2></div><button type="button" data-close-dialog aria-label="Đóng cài đặt">×</button></div>

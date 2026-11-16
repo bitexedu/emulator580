@@ -525,8 +525,18 @@ try {
   d.querySelector('#feedback-dialog [data-close-dialog]').click();await tick();
   d.querySelector('#app-menu-button').click();
   d.querySelector('#keylog-button').click();
-  const keylogPanel=d.querySelector('#keylog-dialog');
+  const keylogPanel=d.querySelector('#keylog-panel');
   const shownKeys=()=>[...keylogPanel.querySelectorAll('#keylog-keys li')].map(item=>item.textContent);
+  await new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
+  const calculator=d.querySelector('#device-stage .calculator');
+  const deviceBounds=calculator.getBoundingClientRect(), keylogBounds=keylogPanel.getBoundingClientRect();
+  check('Máy tính và nhật ký mở đồng thời, trong màn hình và không che nhau',
+   !d.querySelector('dialog[open]')&&keylogBounds.width>0&&deviceBounds.width>0&&
+   keylogBounds.right<=w.innerWidth+.5&&keylogBounds.bottom<=w.innerHeight+.5&&
+   (keylogBounds.left>=deviceBounds.right-.5||keylogBounds.top>=deviceBounds.bottom-.5),
+   JSON.stringify({deviceBounds,keylogBounds}));
+  check('Mở nhật ký trả bàn phím về máy tính',
+   d.activeElement===calculator&&d.querySelector('#keylog-button').getAttribute('aria-expanded')==='true',d.activeElement?.id);
   check('Nhật ký hiển thị nhãn phím theo thứ tự',
    !keylogPanel.hidden&&shownKeys().slice(-4).join(',')==='AC,1,2,=',shownKeys().slice(-4));
   d.querySelector('#keylog-download').click();
@@ -565,12 +575,28 @@ try {
    check('Bản sao dùng ký hiệu phím có thể dán dưới dạng văn bản',
     copiedText.endsWith('[AC] [1] [2] [=]'),copiedText.slice(-25));
   } finally { clipboard.writeText=writeText; }
+  const preview=d.querySelector('#keylog-preview');
+  check('Mở nhật ký dài tự cuộn đến các phím mới nhất',
+   preview.scrollHeight>preview.clientHeight&&preview.scrollHeight-preview.clientHeight-preview.scrollTop<2,preview.scrollTop);
+  preview.scrollTop=0;
+  press('C');
+  check('Nhật ký luôn cập nhật khi bấm phím và giữ vị trí khi đang xem phím cũ',
+   shownKeys().at(-1)==='AC'&&shownKeys().length===500&&preview.scrollTop<40,preview.scrollTop);
   const calculationBeforeClear=d.querySelector('.math-result')?.textContent;
   d.querySelector('#keylog-clear').click();
   check('Xóa nhật ký giữ nguyên kết quả tính và vô hiệu hóa xuất',
    !shownKeys().length&&d.querySelector('#keylog-copy').disabled&&d.querySelector('#keylog-image').disabled&&d.querySelector('#keylog-download').disabled&&
    d.querySelector('.math-result')?.textContent===calculationBeforeClear,shownKeys());
-  keylogPanel.querySelector('[data-close-dialog]').click();await tick();
+  press('C7');
+  for(const [key,code] of [['+','Equal'],['8','Digit8'],['Enter','Enter']])
+   d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key,code,bubbles:true,cancelable:true}));
+  check('Tính bằng cảm ứng và bàn phím khi nhật ký đang mở',
+   d.querySelector('.math-result')?.textContent.trim()==='15'&&shownKeys().join(',')==='AC,7,+,8,=',shownKeys());
+  d.querySelector('#keylog-clear').click();
+  d.querySelector('#keylog-close').click();await tick();
+  check('Đóng khung nhật ký vẫn giữ phép tính đang hiển thị',
+   keylogPanel.hidden&&d.querySelector('.math-result')?.textContent.trim()==='15'&&
+   d.querySelector('#keylog-button').getAttribute('aria-expanded')==='false',text());
   press('q(');
   d.querySelector('#app-menu-button').click();
   d.querySelector('#keylog-button').click();

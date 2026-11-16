@@ -84,7 +84,9 @@ Biểu thức có thành phần không dịch được (Σ, ∫, d/dx, Ans, bi�
 
 ## Nhật ký phím cho người kiểm thử
 
-Mở **Tiện ích → Nhật ký phím** để xem 500 thao tác gần nhất của phiên đang mở, gồm phím trên máy giả lập và phím máy tính đã được gán. **Sao chép phím** tạo chuỗi như `[AC] [1] [+] [2] [=]` để dán trực tiếp vào phiếu góp ý. **Tải ảnh PNG** đưa toàn bộ phím đang lưu vào một ảnh có thể đính kèm. **Tải JSON** giữ số thứ tự, mã phím, nhãn, chế độ, phím bổ trợ và phiên bản. **Xóa nhật ký** bắt đầu lại từ bước 1 và giữ nguyên phép tính đang hiển thị.
+Mở **Tiện ích → Nhật ký phím** để trình chiếu chuỗi phím cùng với máy tính. Khung nhật ký ở bên phải trên màn hình rộng và phía dưới trên màn hình hẹp. Chuỗi cập nhật ngay khi bấm phím và giữ 500 thao tác gần nhất trong phiên. Khi đang xem các phím cũ, khung giữ vị trí cuộn.
+
+**Sao chép** tạo chuỗi như `[AC] [1] [+] [2] [=]` để dán vào phiếu góp ý. **Tải ảnh PNG** xuất toàn bộ phím đang lưu. **Tải JSON** giữ số thứ tự, mã phím, nhãn, chế độ, phím bổ trợ và phiên bản. **Xóa** bắt đầu lại từ bước 1 và giữ nguyên phép tính đang hiển thị.
 
 Nhật ký chỉ nằm trong bộ nhớ trang và được xuất khi người dùng chọn. Trang nhúng chỉ đọc các loại dữ liệu trong `features`.
 

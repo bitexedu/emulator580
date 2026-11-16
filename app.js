@@ -77,7 +77,10 @@
     modal.dataset.panel = panel.id;
     modal.style.left = ''; modal.style.top = '';
     modal.setAttribute('aria-labelledby', panel.getAttribute('aria-labelledby'));
-    if (!modal.open) modal.showModal();
+    if (!modal.open) {
+      modal.returnValue = '';
+      modal.showModal();
+    }
     panel.querySelector('[data-close-dialog]').focus({preventScroll:true});
     positionMenu();
   };
@@ -87,7 +90,8 @@
     resetTouch();
     if (panel) panel.hidden = true;
     panel = null;
-    document.getElementById('app-menu-button').focus({preventScroll:true});
+    const focusTarget = modal.returnValue === 'keylog' ? calculator : document.getElementById('app-menu-button');
+    focusTarget.focus({preventScroll:true});
   });
   let backdropStart = false;
   modal.addEventListener('pointerdown', event => { backdropStart = event.target === modal; });
@@ -128,7 +132,6 @@
     }
   });
   document.getElementById('feedback-open').addEventListener('click', () => open(feedback));
-  document.getElementById('keylog-button').addEventListener('click', () => open(document.getElementById('keylog-dialog')));
   document.getElementById('keyboard-help-button').addEventListener('click', () => open(document.getElementById('keyboard-dialog')));
   for (const button of document.querySelectorAll('[data-close-dialog]')) button.addEventListener('click', close);
   document.getElementById('guide-button').addEventListener('click', () => open(document.getElementById('guide-dialog')));
