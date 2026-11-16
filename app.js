@@ -77,7 +77,10 @@
     modal.dataset.panel = panel.id;
     modal.style.left = ''; modal.style.top = '';
     modal.setAttribute('aria-labelledby', panel.getAttribute('aria-labelledby'));
-    if (!modal.open) modal.showModal();
+    if (!modal.open) {
+      modal.returnValue = '';
+      modal.showModal();
+    }
     panel.querySelector('[data-close-dialog]').focus({preventScroll:true});
     positionMenu();
   };
@@ -87,7 +90,8 @@
     resetTouch();
     if (panel) panel.hidden = true;
     panel = null;
-    document.getElementById('app-menu-button').focus({preventScroll:true});
+    const focusTarget = modal.returnValue === 'keylog' ? calculator : document.getElementById('app-menu-button');
+    focusTarget.focus({preventScroll:true});
   });
   let backdropStart = false;
   modal.addEventListener('pointerdown', event => { backdropStart = event.target === modal; });

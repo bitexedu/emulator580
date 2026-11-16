@@ -89,6 +89,8 @@ const documentShim = {
   createDocumentFragment() { return makeNode(11, '#fragment'); },
   querySelectorAll() { return []; }
 };
+// Khớp trạng thái ban đầu của khung nhật ký trong index.html.
+documentShim.getElementById('keylog-panel').hidden = true;
 
 let fails = 0;
 let asserts = 0;
@@ -105,6 +107,8 @@ const sandbox = {
   },
   document: documentShim,
   window: { addEventListener() {} },
+  setTimeout,
+  clearTimeout,
   Array,
 };
 sandbox.globalThis = sandbox;

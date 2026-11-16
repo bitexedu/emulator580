@@ -15,7 +15,7 @@
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.keyCode === 229) return;
     const target = event.target;
-    if (target?.isContentEditable || target?.closest?.('input,textarea,select,[role="textbox"]') || document.querySelector('dialog[open]')) return;
+    if (target?.isContentEditable || target?.closest?.('input,textarea,select,[role="textbox"],#keylog-preview') || document.querySelector('dialog[open]')) return;
     // Preserve Enter for app controls, but prevent the browser from also
     // clicking the last focused calculator button after evaluating.
     if (event.key === 'Enter' && target?.closest?.('button,a,[role="button"]') && !target.closest('.key')) return;

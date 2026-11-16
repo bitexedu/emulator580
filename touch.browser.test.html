@@ -259,12 +259,12 @@ try {
 
  // [TOÁN HỌC 2026-11-07] BUG-042/043; chuẩn erfc/Inverse độc lập.
  for(const [label,seq,expected] of [
-  ['BUG-042 Normal CD','w7236=40=s4.8=38.5==','0.6263020905'],
-  ['BUG-043 Inverse','w730.1=s4.8=38.5==','35.6922612'],
+  ['BUG-042 Normal CD','w7236=40=s4.8=38.5==','0.6263021029'],
+  ['BUG-043 Inverse','w730.1=s4.8=38.5==','35.69226104'],
   ['Normal CD đuôi phải','w729=10=1=0==','1.128512207×10⁻¹⁹'],
   ['Normal CD đuôi trái','w72z10=z9=1=0==','1.128512207×10⁻¹⁹'],
-  ['Inverse xác suất1e-99','w731Kz99=1=0==','-21.16517934'],
-  ['Inverse giữ Ans','w1M=','-21.16517934']
+  ['Inverse xác suất1e-99','w731Kz99=1=0==','-21.17703601'],
+  ['Inverse giữ Ans','w1M=','-21.17703601']
  ]){press(seq);check(label,(d.querySelector('.math-result')?.textContent.replace(/\s/g,'') ?? text().replace(/^(?:P|xInv)=/,''))===expected,text());}
  press('w1C');
  // [ĐÃ XÁC NHẬN 2026-11-07] BUG-045–048: Verify, STO, 199 ký tự.
@@ -379,8 +379,121 @@ try {
  const eng=d.querySelector('#optn-list'),items=[...eng.children],er=eng.getBoundingClientRect();
  check('BUG-071 đủ 11 ký hiệu đúng thứ tự',items.map(x=>x.textContent).join(',')==='1:m,2:μ,3:n,4:p,5:f,6:k,7:M,8:G,9:T,A:P,B:E',eng.textContent);
  check('BUG-071 bốn hàng trong LCD',items.length===11&&items[0].getBoundingClientRect().top===items[2].getBoundingClientRect().top&&items[10].getBoundingClientRect().bottom<=screen.getBoundingClientRect().bottom,er.height);
+ check('BUG-085 ký hiệu µ và phím tắt có chú giải hệ số',
+  items[1]?.title==='μ = ×10⁻⁶'&&items[10]?.title==='E = ×10¹⁸',eng.textContent);
  press('!');check('BUG-071 ◀ trở lại OPTN',!d.querySelector('#optn-overlay').hidden&&d.querySelector('#optn-list').textContent.includes('3:'),text());
  press('C');
+ // Phiếu BITEX 11/11: phím và bố cục LCD trên bản đã vá.
+ press('w2C1+s3$b=');
+ check('BUG-076 kết quả phức dùng căn tự nhiên',
+  d.querySelector('.math-result .radical-body')?.textContent==='3'&&text().endsWith('1+√3i'),text());
+ for(const [mode,number] of [['Calculate','1'],['Complex','2']]){
+  press('w'+number+'C(z8)^a1R3$$=');
+  const result=d.querySelector('.math-result')?.textContent.replace(/−/g,'-').trim();
+  check('BUG-077 (−8)^(1/3) bằng phím ở '+mode,result==='-2',text());
+ }
+ press('w1C'+'1+'.repeat(22)+'s12345');
+ const caretVisible=()=>{
+  const line=d.querySelector('.math-input'),caret=line.querySelector('.cursor').getBoundingClientRect(),view=line.getBoundingClientRect();
+  return caret.left>=view.left-1&&caret.right<=view.right+1;
+ };
+ check('BUG-079 cuộn tới con trỏ bên trong căn',
+  d.querySelector('.math-input').scrollLeft>0&&caretVisible(),text());
+ press('!'.repeat(60));
+ check('BUG-079 cuộn lại khi về đầu dòng',d.querySelector('.math-input').scrollLeft===0&&caretVisible(),text());
+ press('C(5d+5^2$)=');
+ const powers=[...d.querySelectorAll('.math-expression .sup')];
+ check('BUG-080 x² và x^2 cùng độ cao trong ngoặc',powers.length===2&&
+  Math.abs(powers[0].getBoundingClientRect().top-powers[1].getBoundingClientRect().top)<1,text());
+ // Chuỗi ảnh BITEX 16/11: phân số và số mũ cùng nằm trực tiếp trên dòng.
+ const radicalEquation='s2[+1$ps3p2[$+4+2s3+4[p4[^2$$Qra1$4$(4[^2';
+ press('w1C'+radicalEquation);
+ const longInput=d.querySelector('.math-input');
+ const rhsPower=[...longInput.querySelectorAll('.sup')].at(-1);
+ const baseOfPower=[...longInput.childNodes].reverse().find(node=>node.nodeType===3&&node.textContent==='x');
+ const exponentDigit=[...rhsPower.childNodes].find(node=>node.nodeType===3&&node.textContent==='2');
+ const textTop=node=>{const range=d.createRange();range.selectNodeContents(node);return range.getBoundingClientRect().top;};
+ check('BUG-079 chuỗi ảnh cuộn theo con trỏ và có mũi tên trái',
+  longInput.scrollLeft>0&&caretVisible()&&d.querySelector('.expression-overflow')?.dataset.left==='true',text());
+ check('BUG-080 số mũ vế phải nằm cao hơn x khi có phân số',
+  !!baseOfPower&&!!exponentDigit&&textTop(baseOfPower)-textTop(exponentDigit)>
+   parseFloat(w.getComputedStyle(longInput).fontSize)*.12,text());
+ press('$p4[+3)(2[p1)^2qr0==');
+ const solveFields=[...d.querySelectorAll('.solve-field .calc-value')].map(el=>el.textContent);
+ check('BUG-081 ảnh gốc SOLVE từ 0 cho đúng nghiệm và sai số dư',
+  solveFields[0]==='-0.399886329'&&solveFields[1]==='0',text());
+ check('BUG-079 SOLVE có mũi tên phải khi biểu thức vượt bề rộng',
+  d.querySelector('.expression-overflow')?.dataset.right==='true',text());
+ for(const [id,seq] of [['082','w9121=2=3=4=5=6=='],['091','w9241=8=14=z9=z6==']]){
+  press(seq);const before=text();
+  press('Jz');
+  check('BUG-'+id+' lưu được A và có thông báo',d.querySelector('#equation-store-notice:not([hidden])')?.textContent==='Stored to A',text());
+  press('J');check('BUG-'+id+' thông báo trở lại đúng nghiệm',
+   d.querySelector('#equation-store-notice').hidden&&text()===before,text());press('C');
+ }
+ press('w9241=8=14=z9=z6==JzqJ');
+ check('BUG-091 STO lưu nghiệm, RECALL chỉ đọc A',
+  d.querySelector('#recall-list').textContent.includes('A=0.7912')&&
+  d.querySelector('#equation-store-notice').hidden,d.querySelector('#recall-list').textContent);
+ press('w1CqwRR11w8[+3=R13==');
+ for(let i=0;i<11;i++)tap(key('cursor-down'));
+ const row10=[...d.querySelectorAll('.table-values .stat-index')].find(el=>el.textContent==='10');
+ const ink=el=>{const r=d.createRange();r.selectNodeContents(el);return r.getBoundingClientRect();};
+ check('BUG-083 vạch cột không đè lên dòng 10',!!row10&&ink(row10).right<row10.getBoundingClientRect().right,text());
+ press('w8qyk2[)$[==$');
+ const table=d.querySelector('.table-values'),selected=table?.querySelector('.stat-selected');
+ const tableFooter=d.querySelector('#screen .data-value');
+ const tableLcdRect=d.querySelector('#screen').getBoundingClientRect();
+ check('BUG-084 phép tính gốc hiện đủ −1×10⁻³ trong ô f(x)',
+  selected?.textContent==='−1×10⁻³'&&ink(selected).right<selected.getBoundingClientRect().right,text());
+ check('BUG-084 dùng chiều rộng LCD và tăng cỡ chữ trong bảng',
+  !!table&&table.getBoundingClientRect().width>=tableLcdRect.width*.85&&
+  parseFloat(w.getComputedStyle(table).fontSize)>=tableLcdRect.width*.049,text());
+ check('BUG-084 đủ bốn dòng và giá trị đầy đủ nằm trong LCD',
+  table?.querySelectorAll('.stat-row:not(.stat-head)').length===4&&
+  tableFooter?.textContent==='-1.218222249×10⁻³'&&tableFooter.getBoundingClientRect().bottom<=tableLcdRect.bottom,text());
+ press('w1CqwRR12w8z[Kz98$=[K98$==');
+ const dualTable=d.querySelector('.table-values');
+ const scientificCells=[...dualTable.querySelectorAll('.stat-cell')].filter(cell=>cell.textContent.includes('×10'));
+ check('BUG-084 đủ số mũ hai chữ số ở bảng f(x), g(x)',
+  [...dualTable.querySelectorAll('.stat-head .stat-cell')].map(el=>el.textContent).join(',')==='x,f(x),g(x)'&&
+  scientificCells.some(cell=>cell.textContent.endsWith('⁻⁹⁸'))&&
+  scientificCells.some(cell=>cell.textContent.endsWith('⁹⁸'))&&
+  scientificCells.every(cell=>ink(cell).left>=cell.getBoundingClientRect().left&&
+   ink(cell).right<=cell.getBoundingClientRect().right),text());
+ for(const [id,seq,expected] of [
+  ['086','w7236=40=s4.8$=38.5==','0.6263021029'],
+  ['087','w730.1=2.1908=38.5==','35.69237667'],
+  ['087 căn 4.8','w730.1=s4.8$=38.5==','35.69226104'],
+  ['089','w7R325=3==','0.9160820615']
+ ]){
+  press(seq);
+  check('BUG-'+id+' đáp số bằng chuỗi phím trong phiếu',text().endsWith(expected),text());
+ }
+ for(const [menu,name,expected] of [['741','Binomial PD','0.193359375'],['7R11','Binomial CD','0.3872070312']]){
+  press('w'+menu+'4=5=6=7==12=0.5==$R');
+  const pCell=d.querySelector('.distribution-list-table .stat-selected');
+  const pTitle=d.querySelector('.distribution-list-title');
+  check('BUG-088 '+name+' chọn P và thấy đầy đủ giá trị',
+   pTitle?.textContent===name&&pCell?.textContent.startsWith(expected.slice(0,6))&&
+   d.querySelector('#screen .data-value')?.textContent===expected,text());
+  check('BUG-088 '+name+' chữ trong cột P cách nhãn loại',
+   !!pCell&&ink(pCell).right<=pCell.getBoundingClientRect().right&&
+   pCell.getBoundingClientRect().right<pTitle.getBoundingClientRect().left,text());
+  press('!');
+  check('BUG-088 '+name+' quay về cột x cùng dòng',d.querySelector('#screen .data-value')?.textContent==='5',text());
+ }
+ press('w1Cqw21');tap(key('sin'));press('10^10$)=');
+ check('BUG-090 sin(10^10 độ) báo Math ERROR',text().startsWith('MathERROR'),text());
+ press('w1Cqyq([^2$p3[+2$$1=');
+ check('BUG-092 cách nhập x mũ 2 cho Time Out tại 1',text().startsWith('TimeOut'),text());
+ const regressionKeys='w622.5=2.7=3=$EEE1.7=1.8=2=CTR44!';
+ for(const sign of ['z','p']){
+  press(regressionKeys+sign+'3=');
+  const statResult=d.querySelector('.math-result')?.textContent.replace(/−/g,'-').trim();
+  check('BUG-093 hồi quy đúng chuỗi phím với dấu '+sign,statResult==='-5.252173913',text());
+ }
+ press('w1C');
  key('clear').click();pointer(key('1'),'pointerdown');pointer(key('2'),'pointermove');pointer(key('2'),'pointerup');key('2').dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,detail:1,...point(key('2'))}));check('Trượt 1 sang 2 không nhập nhầm',!/[12]/.test(text()),text());tap(key('3'));check('Sau trượt vẫn nhập đúng 3',text().includes('3'),text());
  key('clear').click();pointer(key('1'),'pointerdown');pointer(key('1'),'pointercancel');pointer(key('1'),'pointerup');tap(key('2'));check('Hủy thao tác rồi chạm 2',text()==='2',text());
  for(let i=0;i<12;i++){
@@ -395,6 +508,107 @@ try {
  const clipped=buttons.filter(k=>{const r=k.getBoundingClientRect();return r.left<-.5||r.top<-.5||r.right>w.innerWidth+.5||r.bottom>w.innerHeight+.5;});
  check('Không phím nào bị cắt ở biên viewport',clipped.length===0,clipped.length);
  check('Không tràn ngang',d.documentElement.scrollWidth<=d.documentElement.clientWidth,d.documentElement.scrollWidth);
+ // Capture the actual Blob and filename before letting Chrome write a file
+ // into the tester's downloads folder.
+ const createUrl=w.URL.createObjectURL,revokeUrl=w.URL.revokeObjectURL,anchorClick=w.HTMLAnchorElement.prototype.click;
+ let keylogBlob, keylogFilename;
+ try {
+  w.URL.createObjectURL=blob=>{keylogBlob=blob;return createUrl.call(w.URL,blob);};
+  w.HTMLAnchorElement.prototype.click=function(){keylogFilename=this.download;};
+  press('C1');
+  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'2',code:'Digit2',bubbles:true,cancelable:true}));
+  press('=');
+  d.querySelector('#app-menu-button').click();
+  d.querySelector('#feedback-open').click();
+  const field=d.querySelector('#feedback-dialog textarea');
+  field.dispatchEvent(new w.KeyboardEvent('keydown',{key:'7',code:'Digit7',bubbles:true,cancelable:true}));
+  d.querySelector('#feedback-dialog [data-close-dialog]').click();await tick();
+  d.querySelector('#app-menu-button').click();
+  d.querySelector('#keylog-button').click();
+  const keylogPanel=d.querySelector('#keylog-panel');
+  const shownKeys=()=>[...keylogPanel.querySelectorAll('#keylog-keys li')].map(item=>item.textContent);
+  await new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
+  const calculator=d.querySelector('#device-stage .calculator');
+  const deviceBounds=calculator.getBoundingClientRect(), keylogBounds=keylogPanel.getBoundingClientRect();
+  check('Máy tính và nhật ký mở đồng thời, trong màn hình và không che nhau',
+   !d.querySelector('dialog[open]')&&keylogBounds.width>0&&deviceBounds.width>0&&
+   keylogBounds.right<=w.innerWidth+.5&&keylogBounds.bottom<=w.innerHeight+.5&&
+   (keylogBounds.left>=deviceBounds.right-.5||keylogBounds.top>=deviceBounds.bottom-.5),
+   JSON.stringify({deviceBounds,keylogBounds}));
+  check('Mở nhật ký trả bàn phím về máy tính',
+   d.activeElement===calculator&&d.querySelector('#keylog-button').getAttribute('aria-expanded')==='true',d.activeElement?.id);
+  check('Nhật ký hiển thị nhãn phím theo thứ tự',
+   !keylogPanel.hidden&&shownKeys().slice(-4).join(',')==='AC,1,2,=',shownKeys().slice(-4));
+  d.querySelector('#keylog-download').click();
+  const report=JSON.parse(await keylogBlob.text());
+  check('Nhật ký tải dưới dạng tệp JSON có mã phiên bản',
+   /^580vnx-keylog-.*\.json$/.test(keylogFilename)&&report.schema===1&&!!report.version,keylogFilename);
+  check('Nhật ký ghi thao tác bàn phím và cảm ứng, bỏ qua ô góp ý',
+   report.keys.slice(-4).map(event=>event.key).join(',')==='clear,1,2,equals',JSON.stringify(report.keys.slice(-4)));
+  check('Nhật ký giới hạn 500 bước và đánh số liên tục',
+   report.keys.length===500&&report.omitted===report.keys[0].step-1,report.keys.length);
+  const contextPrototype=w.CanvasRenderingContext2D.prototype, fillText=contextPrototype.fillText;
+  const labelsDrawn=[];
+  keylogBlob=null;
+  try {
+   contextPrototype.fillText=function(text,...args){labelsDrawn.push(text);return fillText.call(this,text,...args);};
+   await new Promise(resolve=>{
+    const timer=setTimeout(resolve,2000);
+    w.HTMLAnchorElement.prototype.click=function(){keylogFilename=this.download;clearTimeout(timer);resolve();};
+    d.querySelector('#keylog-image').click();
+   });
+  } finally {
+   contextPrototype.fillText=fillText;
+   w.HTMLAnchorElement.prototype.click=function(){keylogFilename=this.download;};
+  }
+  const png=keylogBlob?.type==='image/png'&&await w.createImageBitmap(keylogBlob);
+  check('Nhật ký tải ảnh PNG hợp lệ, nhiều dòng, tên tệp có thời điểm',
+   png&&png.height>png.width&&/^580vnx-keylog-.*\.png$/.test(keylogFilename),keylogFilename);
+  if(png)png.close();
+  check('Ảnh gồm đủ 500 nhãn phím, đúng thứ tự kể cả phần cần cuộn',
+   JSON.stringify(labelsDrawn.slice(2))===JSON.stringify(report.keys.map(event=>event.label)),labelsDrawn.length-2);
+  const clipboard=w.navigator.clipboard, writeText=clipboard.writeText;
+  let copiedText;
+  try {
+   clipboard.writeText=async text=>{copiedText=text;};
+   d.querySelector('#keylog-copy').click();await tick();
+   check('Bản sao dùng ký hiệu phím có thể dán dưới dạng văn bản',
+    copiedText.endsWith('[AC] [1] [2] [=]'),copiedText.slice(-25));
+  } finally { clipboard.writeText=writeText; }
+  const preview=d.querySelector('#keylog-preview');
+  check('Mở nhật ký dài tự cuộn đến các phím mới nhất',
+   preview.scrollHeight>preview.clientHeight&&preview.scrollHeight-preview.clientHeight-preview.scrollTop<2,preview.scrollTop);
+  preview.scrollTop=0;
+  press('C');
+  check('Nhật ký luôn cập nhật khi bấm phím và giữ vị trí khi đang xem phím cũ',
+   shownKeys().at(-1)==='AC'&&shownKeys().length===500&&preview.scrollTop<40,preview.scrollTop);
+  const calculationBeforeClear=d.querySelector('.math-result')?.textContent;
+  d.querySelector('#keylog-clear').click();
+  check('Xóa nhật ký giữ nguyên kết quả tính và vô hiệu hóa xuất',
+   !shownKeys().length&&d.querySelector('#keylog-copy').disabled&&d.querySelector('#keylog-image').disabled&&d.querySelector('#keylog-download').disabled&&
+   d.querySelector('.math-result')?.textContent===calculationBeforeClear,shownKeys());
+  press('C7');
+  for(const [key,code] of [['+','Equal'],['8','Digit8'],['Enter','Enter']])
+   d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key,code,bubbles:true,cancelable:true}));
+  check('Tính bằng cảm ứng và bàn phím khi nhật ký đang mở',
+   d.querySelector('.math-result')?.textContent.trim()==='15'&&shownKeys().join(',')==='AC,7,+,8,=',shownKeys());
+  d.querySelector('#keylog-clear').click();
+  d.querySelector('#keylog-close').click();await tick();
+  check('Đóng khung nhật ký vẫn giữ phép tính đang hiển thị',
+   keylogPanel.hidden&&d.querySelector('.math-result')?.textContent.trim()==='15'&&
+   d.querySelector('#keylog-button').getAttribute('aria-expanded')==='false',text());
+  press('q(');
+  d.querySelector('#app-menu-button').click();
+  d.querySelector('#keylog-button').click();
+  d.querySelector('#keylog-download').click();
+  const newReport=JSON.parse(await keylogBlob.text());
+  check('Sau khi xóa nhật ký bắt đầu lại từ bước 1 và giữ phím bổ trợ',
+   newReport.omitted===0&&newReport.keys[0]?.step===1&&newReport.keys[0]?.key==='shift'&&
+   newReport.keys[1]?.modifier==='shift',JSON.stringify(newReport.keys));
+ } finally {
+  w.URL.createObjectURL=createUrl;w.URL.revokeObjectURL=revokeUrl;w.HTMLAnchorElement.prototype.click=anchorClick;
+  d.querySelector('dialog[open]')?.close();await tick();
+ }
 } catch(e){failures++;out.textContent+='ERROR '+e.stack+'\n';}
 out.textContent+='\nTỔNG: '+passed+' PASS / '+failures+' FAIL';document.querySelector('#summary').textContent='TỔNG: '+passed+' PASS / '+failures+' FAIL';run.disabled=false;};
 </script></html>

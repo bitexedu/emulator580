@@ -19,7 +19,7 @@
 <body>
   <main class="app-shell">
     <div class="device-stage" id="device-stage">
-  <div class="calculator" role="region" aria-label="Máy tính fx-580VN X">
+  <div class="calculator" role="region" aria-label="Máy tính fx-580VN X" tabindex="-1">
     <img class="device-face" src="assets/device-face.svg" alt="" draggable="false" />
     <header class="app-toolbar">
       <button type="button" id="install-shortcut" aria-haspopup="dialog">Cài ngay</button>
@@ -65,6 +65,7 @@
              2026-08-25 ("Statistics" / "1-Variable"). -->
         <div class="mode-corner" id="mode-corner"></div>
       </div>
+      <div class="overlay equation-stored-notice lcd-text" id="equation-store-notice" role="status" hidden></div>
       <div class="overlay" id="mode-overlay" hidden>
         <div class="overlay-title">Select Mode</div>
         <ul class="overlay-list" id="mode-list" aria-label="Calculation modes"></ul>
@@ -93,6 +94,24 @@
 
 
     </div>
+    <section class="keylog-panel" id="keylog-panel" hidden aria-labelledby="keylog-heading">
+      <header class="keylog-heading">
+        <h2 id="keylog-heading">Nhật ký phím</h2>
+        <span id="keylog-count"></span>
+        <button type="button" id="keylog-close" aria-label="Đóng nhật ký phím">×</button>
+      </header>
+      <div class="keylog-preview" id="keylog-preview" role="region" aria-label="Chuỗi phím" tabindex="0">
+        <p id="keylog-empty">Bấm phím trên máy tính để bắt đầu.</p>
+        <ol id="keylog-keys" aria-label="Các phím đã bấm" role="list" hidden></ol>
+      </div>
+      <div class="keylog-actions">
+        <button class="utility-button install-primary" id="keylog-copy" type="button" disabled>Sao chép</button>
+        <button class="utility-button" id="keylog-image" type="button" disabled>Tải ảnh PNG</button>
+        <button class="utility-button" id="keylog-download" type="button" disabled>Tải JSON</button>
+        <button class="utility-button" id="keylog-clear" type="button" aria-label="Xóa nhật ký" disabled>Xóa</button>
+      </div>
+      <p id="keylog-status" role="status"></p>
+    </section>
   </main>
 
   <dialog id="utility-dialog" aria-labelledby="app-menu-heading">
@@ -106,6 +125,7 @@
       <button class="utility-button" id="settings-button" type="button"><span aria-hidden="true">☷</span>Cài đặt</button>
       <button class="utility-button" id="install-button" type="button"><span aria-hidden="true">↓</span><span id="install-menu-label">Cài ứng dụng</span></button>
       <button class="utility-button" id="check-update-button" type="button"><span aria-hidden="true">↻</span>Kiểm tra cập nhật</button>
+      <button class="utility-button" id="keylog-button" type="button" aria-controls="keylog-panel" aria-expanded="false"><span aria-hidden="true">≡</span>Nhật ký phím</button>
       <button class="utility-button" id="feedback-open" type="button"><span aria-hidden="true">✎</span>Gửi góp ý và ảnh</button>
     </nav>
     <p id="fullscreen-status" class="app-help" role="status" hidden></p>

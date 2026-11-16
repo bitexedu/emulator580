@@ -118,7 +118,7 @@ function tokenizeComplex(expr) {
       if (!/^\d*\.?\d*$/.test(raw)) throw new EngineError('Syntax ERROR');
       const value = Number(raw);
       if (!Number.isFinite(value)) throw new EngineError('Syntax ERROR');
-      tokens.push({ type: 'NUMBER', value });
+      tokens.push({ type: 'NUMBER', value, sourceRaw: raw });
       i = j;
       continue;
     }
@@ -273,8 +273,16 @@ function evaluateComplexExpression(expr, ansValue, angleUnit, variables, numberF
     const base = parsePowerBase();
     if (peek() !== 'CARET') return base;
     advance();
+    const exponentStart = pos;
     const exponent = requireReal(parsePower());
-    return complexPowInteger(base, exponent);
+    if (Number.isInteger(exponent)) return complexPowInteger(base, exponent);
+    // CASIO 2026-11-16: Complex vẫn tính lũy thừa thực có số mũ phân số.
+    // Cơ số có phần ảo vẫn giới hạn ở đường lũy thừa nguyên.
+    const real = requireReal(base);
+    const value = real < 0
+      ? negativeBaseRationalPower(real, tokens.slice(exponentStart, pos), unit)
+      : Math.pow(real, exponent);
+    return normalizeComplex(complexNumber(value, 0));
   }
 
   function parseImplicitFactor() {

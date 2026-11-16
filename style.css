@@ -310,28 +310,6 @@ body {
   color: var(--screen-bg);
 }
 
-/* Distribution List có hai cột x/P và tên loại ở mép phải. Giảm nhẹ chiều
-   rộng ô so với Statistics để nhãn không đè lên bảng trên màn hình 340px. */
-.distribution-list-table .stat-cell {
-  min-width: 4.2ch;
-  padding-left: 3px;
-  padding-right: 3px;
-  font-size: 17px;
-}
-
-.distribution-list-title {
-  position: absolute;
-  top: 28px;
-  right: 7px;
-  max-width: 8ch;
-  white-space: normal;
-  text-align: right;
-  font-size: 14px;
-  line-height: 1.08;
-  opacity: 0.78;
-  pointer-events: none;
-}
-
 /* Mode Table — màn nhập hàm: nhãn "f(x)=" liền trước biểu thức đang gõ. */
 .table-fn-prompt {
   margin-right: 2px;
@@ -1339,14 +1317,70 @@ body {
 .stat-index, .stat-cell { line-height: 1.1; padding: 0 3px; }
 .stat-index { width: 2ch; }
 .stat-cell { min-width: 0; overflow: hidden; white-space: nowrap; }
+.table-values {
+  width: 100%;
+  font-size: calc(100cqw / 17.5);
+}
+.table-values .stat-index,
+.table-values .stat-cell {
+  padding-inline: .3ch;
+  line-height: 1.03;
+}
+.table-values .stat-index { width: 2.8ch; }
+.calculator .screen:has(> .table-values) { padding-block: 5.3% 1.2%; }
+.table-values + .data-value,
+.distribution-list-table + .data-value {
+  margin-top: 0;
+  padding-bottom: 0;
+  line-height: 1;
+}
+.equation-stored-notice {
+  text-align: center;
+  font-size: calc(100cqw / 14);
+  z-index: 2;
+  pointer-events: none;
+}
+.radical-copy-symbol {
+  position: absolute;
+  clip-path: inset(50%);
+}
 .data-value {
   flex-shrink: 0;
   font-size: calc(100cqw / 12.27);
   padding-bottom: 2px;
 }
-.distribution-list-table { width: min(calc(100% - 78px), 16ch); }
-.distribution-list-table .stat-cell { min-width: 0; font-size: inherit; }
-.distribution-list-title { max-width: 70px; line-height: 1.2; opacity: 1; }
+/* Chừa vị trí rõ ràng cho nhãn PD/CD và dùng hết phần còn lại cho x và P. */
+.calculator .screen:has(> .distribution-list-table) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 1.5cqw;
+  align-items: start;
+  padding-block: 5.3% 1.2%;
+}
+.distribution-list-table {
+  width: 100%;
+  font-size: calc(100cqw / 18.5);
+}
+.distribution-list-table .stat-index,
+.distribution-list-table .stat-cell {
+  padding-inline: .3ch;
+  line-height: 1.03;
+}
+.distribution-list-table .stat-index { width: 2.8ch; }
+.distribution-list-table + .data-value {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: end;
+}
+.distribution-list-title {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 8ch;
+  font-size: calc(100cqw / 18.5);
+  line-height: 1.2;
+  white-space: normal;
+}
 .stat-list, .screen > .stat-list-row {
   font-size: calc(100cqw / 17.73);
   letter-spacing: 0;
