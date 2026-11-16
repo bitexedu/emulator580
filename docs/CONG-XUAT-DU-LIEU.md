@@ -6,7 +6,7 @@ Cho phép trang web chứa bản giả lập trong khung (`<iframe>`) **đọc**
 
 | Tệp | Nội dung |
 |---|---|
-| `engine.js` | `serializeForExchange(nodes)`: dịch cây biểu thức thành chuỗi trao đổi; `engine.exportData()`; `exportData()` của handler Bảng giá trị và Thống kê |
+| `engine.js` | `serializeForExchange(nodes)`: dịch cây biểu thức thành chuỗi trao đổi; `engine.exportData()`; `exportData()` của handler Bảng giá trị, Thống kê, Phương trình và Bất phương trình |
 | `bridge.js` | Nghe `postMessage` từ trang chứa, trả `engine.exportData()` |
 | `index.html`, `sw.js` | Nạp `bridge.js` sau `ui.js`; thêm vào bộ nhớ ngoại tuyến |
 | `bridge.test.js` | `node --test bridge.test.js` |
@@ -15,7 +15,7 @@ Cho phép trang web chứa bản giả lập trong khung (`<iframe>`) **đọc**
 
 ```
 trang chứa → máy:  { bitex: 'hello',  id }
-máy → trang chứa:  { bitex: 'hello',  id, ok: true, v: 1, model: 'fx-580VN X', features: ['calculate','table','statistics'] }
+máy → trang chứa:  { bitex: 'hello',  id, ok: true, v: 1, model: 'fx-580VN X', features: ['calculate','table','statistics','equation','inequality'] }
 
 trang chứa → máy:  { bitex: 'export', id }
 máy → trang chứa:  { bitex: 'export', id, ok: true, data }      // data = engine.exportData()
@@ -56,6 +56,24 @@ Mọi kết quả có `v: 1` (phiên bản định dạng), `mode` (mode đang m
   "frequency": false, "rows": [ { "x": 1, "y": 3, "f": 1 } ] }
 ```
 
+**Phương trình** (`mode: 'equation'`): `type` là `id` trong `EQUATION_TYPES` (`simul2`, `simul3`, `simul4`, `poly2`, `poly3`, `poly4`), `group` là `poly` hoặc `simul`. Đa thức có `degree`, `coefficients = [a, b, c, …]` (bậc cao trước); hệ có `unknowns`, `coefficients` gồm n hàng, mỗi hàng n hệ số rồi vế phải. Hệ số là giá trị đã đăng ký (ô đang gõ dở chưa tính). Ở màn hình nhập: `solved: false`, `solutions` và `extrema` rỗng. Ở màn hình nghiệm: `solved: true`; `solutions` là các nghiệm `{ label, re, im }` dạng số (nghiệm thực có `im: 0`; khi tắt nghiệm phức trong SETUP chỉ còn nghiệm thực); `extrema` là đỉnh parabol (bậc 2) hoặc cực đại, cực tiểu (bậc 3): `{ kind: 'max' | 'min', x, y }`; hệ suy biến hoặc không có nghiệm thực thì `message` là `No Solution`, `Infinite Solution` hoặc `No Real Roots`.
+
+```json
+{ "v": 1, "mode": "equation", "angleUnit": "deg", "type": "poly2", "group": "poly", "degree": 2, "unknowns": null,
+  "coefficients": [1, -3, 2], "solved": true, "message": null,
+  "solutions": [ { "label": "x₁", "re": 2, "im": 0 }, { "label": "x₂", "re": 1, "im": 0 } ],
+  "extrema": [ { "kind": "min", "x": 1.5, "y": -0.25 } ] }
+```
+
+**Bất phương trình** (`mode: 'inequality'`): ở hai màn chọn bậc và quan hệ thì `type: null`. Sau khi chọn: `type` như `poly2-gt` (bậc 2–4; `gt` >, `lt` <, `ge` ≥, `le` ≤), `degree`, `relation`, `symbol`, `coefficients = [a, b, c, …]` (bậc cao trước, giá trị đã đăng ký). Ở màn hình nhập `solved: false`, `result: null`. Ở màn hình nghiệm `solved: true`, `result` là `{ kind: 'all' }` (mọi số thực), `{ kind: 'none' }` (vô nghiệm) hoặc `{ kind: 'set', segments: [{ low, high, includeLow, includeHigh }] }`; `low`/`high` là số, `null` cho vô cực; khoảng một điểm có `low = high`.
+
+```json
+{ "v": 1, "mode": "inequality", "angleUnit": "deg", "type": "poly2-gt", "degree": 2, "relation": "gt", "symbol": ">",
+  "coefficients": [1, -3, 2], "solved": true,
+  "result": { "kind": "set", "segments": [ { "low": null, "high": 1, "includeLow": false, "includeHigh": false },
+                                          { "low": 2, "high": null, "includeLow": false, "includeHigh": false } ] } }
+```
+
 **Mode khác**: `{ v, mode, angleUnit, unsupported: true }`.
 
 ## Chuỗi trao đổi (`expr`, `f`, `g`)
@@ -63,6 +81,12 @@ Mọi kết quả có `v: 1` (phiên bản định dạng), `mode` (mode đang m
 Một dòng, chỉ ký tự ASCII, dấu chấm thập phân: số, `x`, `+ - * / ^ ( ) ,`, hằng `pi`, `e`, hàm `sqrt cbrt root(x,n) abs ln log10 logb(b,x) sin cos tan asin acos atan sinh cosh tanh asinh acosh atanh`. Phân số viết `((tử)/(mẫu))`, hỗn số `(nguyên+(tử)/(mẫu))`, Ký pháp khoa học có phần số đứng trước được nhóm thành một toán hạng, ví dụ `1÷2×10³` xuất thành `1/(2*10^(3))`. Dấu nhân ẩn được ghi thành dấu `*` và nhóm bằng ngoặc để giữ đúng thứ tự tính. Đối số lượng giác theo `angleUnit`.
 
 Biểu thức có thành phần không dịch được (Σ, ∫, d/dx, Ans, biến nhớ A–F, M, hằng số khoa học, đổi đơn vị, GCD, Pol…) thì giá trị là `null`; bên nhận khi đó chỉ dùng số liệu (`value`, `rows`), vẫn có `text` / `fText` để hiển thị.
+
+## Nhật ký phím cho người kiểm thử
+
+Mở **Tiện ích → Nhật ký phím** để xem 500 thao tác gần nhất của phiên đang mở, gồm phím trên máy giả lập và phím máy tính đã được gán. **Sao chép phím** tạo chuỗi như `[AC] [1] [+] [2] [=]` để dán trực tiếp vào phiếu góp ý. **Tải JSON** giữ số thứ tự, mã phím, nhãn, chế độ, phím bổ trợ và phiên bản. **Xóa nhật ký** bắt đầu lại từ bước 1 và giữ nguyên phép tính đang hiển thị.
+
+Nhật ký chỉ nằm trong bộ nhớ trang và được xuất khi người dùng chọn. Trang nhúng chỉ đọc các loại dữ liệu trong `features`.
 
 ## Mở rộng
 

@@ -14,7 +14,7 @@
   const config = document.querySelector('meta[name="bitex-export-origins"]');
   const allowedOrigins = new Set((config?.content || '').trim().split(/\s+/).filter(Boolean));
   if (!allowedOrigins.size) return;
-  const FEATURES = ['calculate', 'table', 'statistics'];
+  const FEATURES = ['calculate', 'table', 'statistics', 'equation', 'inequality'];
   window.addEventListener('message', event => {
     if (event.source !== window.parent || event.origin === 'null' || !allowedOrigins.has(event.origin)) return;
     const msg = event.data;

@@ -148,6 +148,15 @@
 .utility-list .utility-button:hover { background:#edf1e8; }
 .utility-button.install-primary { background:#245b59; color:#fff; border:0; border-radius:12px; padding:14px; }
 .utility-button.install-primary:hover { background:#174b49; }
+.keylog-preview { margin:16px 0; padding:12px; border:1px solid #becdc0; border-radius:12px; background:#dce7da; color:#142820; }
+.keylog-preview p { margin:0; }
+#keylog-keys { display:flex; flex-wrap:wrap; gap:6px; max-height:min(35vh,240px); margin:0; padding:2px; overflow:auto; list-style:none; }
+#keylog-keys[hidden] { display:none; }
+#keylog-keys li { min-width:1.7em; padding:1px 5px; border:1px solid currentColor; border-radius:4px; text-align:center; font:650 14px/1.5 system-ui,sans-serif; }
+.keylog-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.keylog-actions .utility-button { width:auto; margin:0; min-height:44px; padding:8px 12px; }
+.keylog-actions .utility-button:disabled { opacity:.5; cursor:default; }
+#keylog-status:empty { display:none; }
 #settings-dialog, #install-dialog { width:min(94vw,570px); }
 .case-studio { display:grid; grid-template-columns:minmax(100px,.8fr) minmax(160px,1fr); align-items:center; gap:24px; border-radius:16px; background:linear-gradient(140deg,#edf1e7,#e2e9e2); padding:20px; }
 .case-preview { height:210px; text-align:center; }

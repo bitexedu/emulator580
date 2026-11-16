@@ -105,6 +105,8 @@ const sandbox = {
   },
   document: documentShim,
   window: { addEventListener() {} },
+  setTimeout,
+  clearTimeout,
   Array,
 };
 sandbox.globalThis = sandbox;

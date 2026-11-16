@@ -184,7 +184,7 @@ const RATIO_TYPE_MENU = RATIO_TYPES;
 
 const RECALL_VARIABLE_NAMES = ['A', 'B', 'C', 'D', 'E', 'F', 'M', 'x', 'y', 'z'];
 
-const engine = createEngine();
+const engine = createEngine({ onEquationStored: showEquationStoreNotice });
 const screenEl = document.getElementById('screen');
 const angleUnitBadgeEl = document.getElementById('angle-unit-badge');
 const ioBadgeEl = document.getElementById('io-badge');
@@ -210,6 +210,7 @@ const calcKeyEl = document.getElementById('calc-key');
 const shiftKeyEl = document.getElementById('shift-key');
 const alphaKeyEl = document.getElementById('alpha-key');
 const screenWrapEl = document.getElementById('screen-wrap');
+const equationStoreNoticeEl = document.getElementById('equation-store-notice');
 
 let shiftActive = false;
 let uiLanguage = 'en';
@@ -223,6 +224,21 @@ const CONTRAST_MAX = 6;
 // ở đây chỉ là bản UI dùng để quyết định CÓ gọi engine.inputVariable() hay
 // không khi phím kế tiếp được bấm; không cần đọc lại state từ engine.
 let pendingVariableMode = null; // null | 'sto' | 'alpha'
+let equationStoredTimer;
+
+function hideEquationStoreNotice() {
+  if (equationStoredTimer !== undefined) clearTimeout(equationStoredTimer);
+  equationStoredTimer = undefined;
+  if (equationStoreNoticeEl) equationStoreNoticeEl.hidden = true;
+}
+
+function showEquationStoreNotice(name) {
+  if (!equationStoreNoticeEl) return;
+  if (equationStoredTimer !== undefined) clearTimeout(equationStoredTimer);
+  equationStoreNoticeEl.textContent = uiText('Stored to ', 'Đã lưu vào ') + name;
+  equationStoreNoticeEl.hidden = false;
+  equationStoredTimer = setTimeout(hideEquationStoreNotice, 1800);
+}
 
 function setShiftActive(value) {
   shiftActive = value;
@@ -324,6 +340,7 @@ function drawMenuPage() {
     li.dataset.disabled = String(disabled);
     li.textContent = item.key + (openMenuCompactLabels ? ':' : ': ') + (item.constant ? '' : item.name);
     if(item.constant) li.appendChild(renderScientificSymbol(item.constant));
+    if (item.hint) li.title = item.hint;
     if (!disabled) {
       li.addEventListener('click', () => runMenuItem(item));
     }
@@ -508,6 +525,7 @@ function openEngineerSymbolPicker() {
   openMenu(optnOverlayEl, optnListEl, [ENGINEER_SYMBOL_MENU.map((item) => ({
     key: item.key,
     name: item.symbol,
+    hint: item.symbol + ' = ×10' + toSuperscript(ENGINEER_SYMBOL_EXPONENTS[item.symbol]),
     onSelect: () => engine.inputEngineerSymbol(item.symbol)
   }))], uiText('OPTN — Engineer Symbol', 'OPTN — Ký hiệu kĩ thuật'), { kind: 'engineering', layouts: ['three-column'], onBack: reopenCommonOptnPage });
 }
@@ -1880,6 +1898,21 @@ function buildSurdNodes(surd) {
   return nodes;
 }
 
+function buildComplexResultNodes(text) {
+  const nodes = [];
+  let offset = 0;
+  for (const match of text.matchAll(/(\d*)√(\d+)(?:\/(\d+))?/g)) {
+    nodes.push(...charNodes(text.slice(offset, match.index)));
+    const [, coefficient, radicand, denominator] = match;
+    const numerator = [...charNodes(coefficient), { type: 'sqrt', arg: charNodes(radicand), copySymbol: true }];
+    if (denominator) nodes.push({ type: 'frac', num: numerator, den: charNodes(denominator) });
+    else nodes.push(...numerator);
+    offset = match.index + match[0].length;
+  }
+  nodes.push(...charNodes(text.slice(offset)));
+  return nodes;
+}
+
 // Kết quả dạng bội số π (bước 3, lượng giác ngược ở Rad) — cùng tinh thần
 // buildSurdNodes ở trên, nhưng không có phần "rational +" (một PiFraction
 // luôn thuần ±(num/den)×π, không cộng thêm số hạng hữu tỉ nào).
@@ -1938,6 +1971,12 @@ function renderRadical(node, cursorList, cursorIndex) {
   body.className = 'radical-body';
   body.appendChild(renderNodes(node.arg, cursorList, cursorIndex));
 
+  if (node.copySymbol) {
+    const copy = document.createElement('span');
+    copy.className = 'radical-copy-symbol';
+    copy.textContent = '√';
+    wrap.appendChild(copy);
+  }
   wrap.appendChild(createRadicalSign());
   wrap.appendChild(body);
   return wrap;
@@ -2024,10 +2063,47 @@ function renderPowPrefix(node, cursorList, cursorIndex) {
 function keepCursorVisible(lineEl) {
   const cursor = lineEl.querySelector('.cursor');
   if (!cursor) return;
-  const overflowRight = cursor.offsetLeft - lineEl.clientWidth + cursor.offsetWidth + 8;
+  const viewport = lineEl.getBoundingClientRect?.();
+  const bounds = cursor.getBoundingClientRect?.();
+  if (!viewport?.width || !bounds || !lineEl.offsetWidth) return;
+  // The caret may be positioned inside a radical/exponent, and the whole
+  // calculator can be scaled. Compare viewport coordinates before scrolling.
+  const scale = viewport.width / lineEl.offsetWidth;
+  const overflowRight = (bounds.right - viewport.right) / scale + 8;
+  const overflowLeft = (bounds.left - viewport.left) / scale - 8;
   if (overflowRight > 0) {
-    lineEl.scrollLeft = overflowRight;
+    lineEl.scrollLeft += overflowRight;
+  } else if (overflowLeft < 0) {
+    lineEl.scrollLeft += overflowLeft;
   }
+}
+
+function updateExpressionOverflow(line) {
+  if (line.parentNode !== screenEl || !line.clientWidth) return;
+  const left = line.scrollLeft > 2;
+  const right = line.scrollWidth - line.clientWidth - line.scrollLeft > 2;
+  let indicator = screenEl.querySelector('.expression-overflow');
+  if (!left && !right) {
+    indicator?.remove();
+    return;
+  }
+  if (!indicator) {
+    indicator = document.createElement('div');
+    indicator.className = 'expression-overflow';
+    indicator.setAttribute('aria-hidden', 'true');
+    screenEl.appendChild(indicator);
+  }
+  indicator.style.left = line.offsetLeft + 'px';
+  indicator.style.width = line.offsetWidth + 'px';
+  indicator.style.top = (line.offsetTop + line.offsetHeight / 2) + 'px';
+  indicator.dataset.left = String(left);
+  indicator.dataset.right = String(right);
+}
+
+function watchExpressionOverflow(line) {
+  line.classList.add('expression-overflow-source');
+  updateExpressionOverflow(line);
+  line.addEventListener('scroll', () => updateExpressionOverflow(line));
 }
 
 // Những thứ trên bàn phím/màn hình đổi theo mode đang chọn. Tách riêng để
@@ -2076,6 +2152,7 @@ function renderCalc(state) {
   field.appendChild(value);
   screenEl.appendChild(field);
   if (hasDraft) keepCursorVisible(value);
+  watchExpressionOverflow(expression);
 }
 
 // SOLVE trả nghiệm thập phân và sai lệch L−R riêng; không đi qua S⇔D.
@@ -2108,6 +2185,7 @@ function renderSolve(state) {
     field.appendChild(value);
     screenEl.appendChild(field);
   });
+  if (!state.continue) watchExpressionOverflow(expression);
 }
 
 // Màn hình Bộ soạn thảo hệ số: dòng tiêu đề kiểu tỷ lệ, mỗi ô một dòng, và
@@ -2148,7 +2226,7 @@ function renderStatisticsEditor(state) {
     columns.forEach((col) => {
       const cell = col.cells[top + i];
       row.appendChild(makeCell('stat-cell' + (cell && cell.selected ? ' stat-selected' : ''),
-        cell ? cell.text : ''));
+        cell ? (cell.compactText ?? cell.text) : ''));
     });
     table.appendChild(row);
   }
@@ -2384,10 +2462,9 @@ function renderTable(state) {
 
   // screen === 'table': lưới.
   const table = document.createElement('div');
-  table.className = 'stat-table';
+  table.className = 'stat-table table-values';
 
   const columns = state.columns;
-  table.style.setProperty('--data-columns', String(columns.length));
   const head = document.createElement('div');
   head.className = 'stat-row stat-head';
   head.appendChild(makeCell('stat-index', ''));
@@ -2403,8 +2480,7 @@ function renderTable(state) {
     row.appendChild(makeCell('stat-index', rowIndex < state.rowCount ? String(rowIndex + 1) : ''));
     columns.forEach((col) => {
       const cell = col.cells[rowIndex];
-      row.appendChild(makeCell('stat-cell' + (cell && cell.selected ? ' stat-selected' : ''),
-        cell ? cell.text : ''));
+      row.appendChild(makeCell('stat-cell' + (cell?.selected ? ' stat-selected' : ''), cell?.text ?? ''));
     });
     table.appendChild(row);
   }
@@ -3235,6 +3311,8 @@ function render() {
       resultLine.appendChild(renderNodes(state.exactSurdNodes || buildSurdNodes(state.exactSurd), null, -1));
     } else if (state.exactPi) {
       resultLine.appendChild(renderNodes(buildPiMultipleNodes(state.exactPi), null, -1));
+    } else if (state.complexResult && state.result.includes('√') && !isScrollable(state.result)) {
+      resultLine.appendChild(renderNodes(buildComplexResultNodes(state.result), null, -1));
     } else if (state.recurringDecimal) {
       resultLine.textContent = scrollWindow(state.recurringDecimal);
     } else {
@@ -3254,6 +3332,7 @@ function render() {
   inputLine.appendChild(renderNodes(state.nodes, state.cursorList, state.cursorIndex));
   screenEl.appendChild(inputLine);
   keepCursorVisible(inputLine);
+  watchExpressionOverflow(inputLine);
 }
 
 // Base-N: phím đổi cơ số. Nhãn phím (x²/x^/log/ln) khác hẳn nghĩa cơ số nên
@@ -3387,8 +3466,92 @@ const ALPHA_ACTIONS = {
 const MODIFIER_CONTROL_ACTIONS = new Set(['clear','delete','on','menu','sto',
   'alpha','equals','cursor-left','cursor-right','cursor-up','cursor-down']);
 
+const keylogButton = document.getElementById('keylog-button');
+const keylogStatus = document.getElementById('keylog-status');
+const keylogList = document.getElementById('keylog-keys');
+const keylogEmpty = document.getElementById('keylog-empty');
+const keylogCopy = document.getElementById('keylog-copy');
+const keylogDownload = document.getElementById('keylog-download');
+const keylogClear = document.getElementById('keylog-clear');
+const KEYLOG_LIMIT = 500;
+const calculatorKeylog = [];
+let calculatorKeyCount = 0;
+
+// Store only calculator controls that passed through the keypad. Page
+// navigation, form inputs, and browser shortcuts never reach this handler.
+function recordCalculatorKey(button) {
+  const key = button.dataset.digit ?? button.dataset.action;
+  if (!key) return;
+  calculatorKeylog.push({
+    step: ++calculatorKeyCount,
+    key,
+    label: button.querySelector('.key-face')?.textContent || key,
+    mode: engine.getCalcMode(),
+    modifier: pendingVariableMode || (shiftActive ? 'shift' : null)
+  });
+  if (calculatorKeylog.length > KEYLOG_LIMIT) calculatorKeylog.shift();
+}
+
+function showCalculatorKeylog() {
+  const empty = calculatorKeylog.length === 0;
+  keylogList.replaceChildren(...calculatorKeylog.map(({ label, step }) => {
+    const item = document.createElement('li');
+    item.textContent = label;
+    item.title = `Bước ${step}`;
+    return item;
+  }));
+  keylogList.hidden = empty;
+  keylogEmpty.hidden = !empty;
+  keylogCopy.disabled = keylogDownload.disabled = keylogClear.disabled = empty;
+  const omitted = calculatorKeyCount - calculatorKeylog.length;
+  keylogStatus.textContent = omitted ? `Đang hiển thị ${KEYLOG_LIMIT} phím gần nhất. Đã bỏ ${omitted} phím cũ hơn.` : '';
+}
+
+keylogButton?.addEventListener('click', showCalculatorKeylog);
+keylogClear?.addEventListener('click', () => {
+  calculatorKeylog.length = 0;
+  calculatorKeyCount = 0;
+  showCalculatorKeylog();
+  keylogStatus.textContent = 'Đã xóa nhật ký phím.';
+  document.querySelector('#keylog-dialog [data-close-dialog]').focus();
+});
+
+keylogCopy?.addEventListener('click', async () => {
+  if (!calculatorKeylog.length) return;
+  const sequence = calculatorKeylog.map(({ label }) => `[${label}]`).join(' ');
+  try {
+    await navigator.clipboard.writeText(sequence);
+    keylogStatus.textContent = 'Đã sao chép. Có thể dán vào tài liệu hoặc phiếu góp ý.';
+  } catch {
+    keylogStatus.textContent = 'Trình duyệt không cho sao chép. Hãy chọn Tải JSON để lưu nhật ký.';
+  }
+});
+
+keylogDownload?.addEventListener('click', () => {
+  if (!calculatorKeylog.length) return;
+  const timestamp = new Date().toISOString();
+  const report = {
+    schema: 1,
+    calculator: 'fx-580VN X',
+    version: document.getElementById('release-version')?.textContent,
+    exportedAt: timestamp,
+    omitted: calculatorKeyCount - calculatorKeylog.length,
+    keys: calculatorKeylog
+  };
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' }));
+  link.download = '580vnx-keylog-' + timestamp.slice(0, 19).replace(/:/g, '-') + '.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  keylogStatus.textContent = 'Đã tạo tệp JSON để gửi kèm phiếu góp ý.';
+});
+
 function handleKeyPress(button) {
     const primaryAction = button.dataset.action;
+    hideEquationStoreNotice();
+    recordCalculatorKey(button);
     // RESET root là menu nhận SHIFT; màn xác nhận bỏ qua SHIFT.
     if (resetDialog && resetDialog.phase === 'menu') {
       if (primaryAction === 'shift') { setShiftActive(!shiftActive); return; }
@@ -3577,6 +3740,11 @@ if (typeof ResizeObserver !== 'undefined') {
     keepCoefficientVisible(screenEl);
     const line = screenEl.querySelector('.inequality-result');
     if (line) positionInequalityScroll(line);
+    const expression = screenEl.querySelector('.expression-overflow-source');
+    if (expression) {
+      keepCursorVisible(expression);
+      updateExpressionOverflow(expression);
+    }
   }).observe(screenEl);
 }
 

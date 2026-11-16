@@ -232,6 +232,36 @@ body { display:block; min-height:0; padding:0; background:#e9ece9; color:#23312c
 /* CASIO 03-11-2026: x² và x^2 cùng hình chữ; dùng số thường trong ô mũ.
    Tỷ lệ 3/4, nâng 1/4 em của dòng chính; không phụ thuộc font superscript dự phòng. */
 .calculator .sup { font-size:.75em; vertical-align:.333333em; line-height:1; }
+/* Phân số ngoài cùng chuyển dòng sang flex, nơi vertical-align không áp dụng. */
+.calculator :is(.math-input, .math-expression, .math-result):has(> .frac) > .sup {
+  position: relative;
+  top: -.333333em;
+}
+.expression-overflow {
+  position: absolute;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.expression-overflow::before,
+.expression-overflow::after {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  width: 2.5cqw;
+  height: 3.5cqw;
+  background: currentColor;
+}
+.expression-overflow[data-left="true"]::before {
+  content: "";
+  left: -3.2cqw;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.expression-overflow[data-right="true"]::after {
+  content: "";
+  right: -3.2cqw;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
 .calculator .logn { display:inline; white-space:nowrap; }
 .calculator .log-base { font-size:.75em; vertical-align:-.25em; line-height:1; margin:0; }
 .calculator .log-argument { vertical-align:baseline; }
@@ -285,15 +315,15 @@ body { display:block; min-height:0; padding:0; background:#e9ece9; color:#23312c
 .inequality-result[data-left="true"]::before { content:"◂"; left:0; }
 .inequality-result[data-right="true"]::after { content:"▸"; right:0; }
 
-/* BUG-071, CASIO 06-11-2026: 11 prefixes, four rows in three columns. */
-.calculator #optn-overlay[data-kind="engineering"] { padding:5.96837% 5.37385% 3.9108%; }
+/* CASIO 16-11-2026: 11 ký hiệu trong 4 hàng. Tăng độ rõ trên màn hình nhỏ. */
+.calculator #optn-overlay[data-kind="engineering"] { padding:5.3% 5.37385% 0; }
 .calculator #optn-overlay[data-kind="engineering"] .overlay-list {
   font-family:"Simulator LCD Text",var(--lcd-font); font-weight:400;
-  font-size:7.43769cqw; font-synthesis:none; line-height:1;
+  font-size:8.15cqw; font-synthesis:none; line-height:.98;
   letter-spacing:0; column-gap:0;
 }
 .calculator #optn-overlay[data-kind="engineering"]::after {
-  content:"◀"; position:absolute; top:1.2%; right:26%; font-size:2.7cqw;
+  content:"◀"; position:absolute; top:1.5%; right:26%; font-size:3.05cqw;
 }
 .screen-wrap:has(#optn-overlay[data-kind="engineering"]:not([hidden])) .screen-badges { visibility:hidden; }
 

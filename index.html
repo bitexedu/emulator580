@@ -65,6 +65,7 @@
              2026-08-25 ("Statistics" / "1-Variable"). -->
         <div class="mode-corner" id="mode-corner"></div>
       </div>
+      <div class="overlay equation-stored-notice lcd-text" id="equation-store-notice" role="status" hidden></div>
       <div class="overlay" id="mode-overlay" hidden>
         <div class="overlay-title">Select Mode</div>
         <ul class="overlay-list" id="mode-list" aria-label="Calculation modes"></ul>
@@ -106,6 +107,7 @@
       <button class="utility-button" id="settings-button" type="button"><span aria-hidden="true">☷</span>Cài đặt</button>
       <button class="utility-button" id="install-button" type="button"><span aria-hidden="true">↓</span><span id="install-menu-label">Cài ứng dụng</span></button>
       <button class="utility-button" id="check-update-button" type="button"><span aria-hidden="true">↻</span>Kiểm tra cập nhật</button>
+      <button class="utility-button" id="keylog-button" type="button"><span aria-hidden="true">≡</span>Nhật ký phím</button>
       <button class="utility-button" id="feedback-open" type="button"><span aria-hidden="true">✎</span>Gửi góp ý và ảnh</button>
     </nav>
     <p id="fullscreen-status" class="app-help" role="status" hidden></p>
@@ -113,6 +115,20 @@
     <p id="update-status" class="app-help" role="status"></p>
     <button class="utility-button install-primary" id="update-button" type="button" hidden>Cập nhật phiên bản mới</button>
     <small id="release-version">Bản mã nguồn</small>
+  </section>
+  <section class="app-dialog" id="keylog-dialog" hidden aria-labelledby="keylog-heading">
+    <div class="dialog-heading"><h2 id="keylog-heading">Nhật ký phím</h2><button type="button" data-close-dialog aria-label="Đóng nhật ký phím">×</button></div>
+    <p class="app-help">Xem lại thứ tự bấm phím. Nhật ký chỉ lưu trong phiên này.</p>
+    <div class="keylog-preview">
+      <p id="keylog-empty">Chưa có phím nào được ghi.</p>
+      <ol id="keylog-keys" aria-label="Các phím đã bấm" role="list" hidden></ol>
+    </div>
+    <div class="keylog-actions">
+      <button class="utility-button install-primary" id="keylog-copy" type="button" disabled>Sao chép phím</button>
+      <button class="utility-button" id="keylog-download" type="button" disabled>Tải JSON</button>
+      <button class="utility-button" id="keylog-clear" type="button" disabled>Xóa nhật ký</button>
+    </div>
+    <p id="keylog-status" class="app-help" role="status"></p>
   </section>
   <section class="app-dialog" id="settings-dialog" hidden aria-labelledby="settings-heading">
     <div class="dialog-heading"><div><p class="dialog-eyebrow">KHÔNG GIAN CỦA BẠN</p><h2 id="settings-heading">Tùy chỉnh máy</h2></div><button type="button" data-close-dialog aria-label="Đóng cài đặt">×</button></div>

@@ -128,6 +128,7 @@
     }
   });
   document.getElementById('feedback-open').addEventListener('click', () => open(feedback));
+  document.getElementById('keylog-button').addEventListener('click', () => open(document.getElementById('keylog-dialog')));
   document.getElementById('keyboard-help-button').addEventListener('click', () => open(document.getElementById('keyboard-dialog')));
   for (const button of document.querySelectorAll('[data-close-dialog]')) button.addEventListener('click', close);
   document.getElementById('guide-button').addEventListener('click', () => open(document.getElementById('guide-dialog')));

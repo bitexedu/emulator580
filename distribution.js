@@ -123,7 +123,7 @@ function standardNormalCdf(z) {
 }
 
 // P(Lower ≤ X ≤ Upper). Đối xứng đuôi trái/phải; không mất xác suất nhỏ.
-function normalCdfBetween(lower, upper, sigma, mu) {
+function normalCdfBetween(lower, upper, sigma, mu, tail = standardNormalPositiveTail) {
   requireFiniteDistributionValues([lower, upper, sigma, mu]);
   if (sigma <= 0 || lower > upper) throw new EngineError('Math ERROR');
   if (lower === upper) return 0;
@@ -142,9 +142,19 @@ function normalCdfBetween(lower, upper, sigma, mu) {
     }
     return half * sum / Math.sqrt(2 * Math.PI);
   }
-  if (a >= 0) return standardNormalPositiveTail(a) - standardNormalPositiveTail(b);
-  if (b <= 0) return standardNormalPositiveTail(-b) - standardNormalPositiveTail(-a);
-  return 1 - standardNormalPositiveTail(-a) - standardNormalPositiveTail(b);
+  if (a >= 0) return tail(a) - tail(b);
+  if (b <= 0) return tail(-b) - tail(-a);
+  return 1 - tail(-a) - tail(b);
+}
+
+// Padé [2/2] của erf(t)/t gần tâm, đo tại |t| ≤ 0.5 trên fx-580VN X.
+// Đuôi xa vẫn tính trực tiếp để tránh trừ hai giá trị đã làm tròn về 1.
+function standardNormalCalculatorTail(z) {
+  if (z > Math.SQRT1_2) return standardNormalPositiveTail(z);
+  const square = z * z;
+  const numerator = 1 + square * (17 / 468 + square * (739 / 196560));
+  const denominator = 1 + square * (95 / 468 + square * (55 / 4368));
+  return 0.5 - z * numerator / denominator / Math.sqrt(2 * Math.PI);
 }
 
 // Xấp xỉ erf⁻¹ làm điểm khởi đầu; tinh chỉnh trên diện tích đuôi nhỏ hơn.
@@ -207,12 +217,12 @@ function standardNormalInverse(area) {
   return area < 0.5 ? -x : x;
 }
 
-function inverseNormal(area, sigma, mu) {
+function inverseNormal(area, sigma, mu, quantile = standardNormalInverse) {
   requireFiniteDistributionValues([area, sigma, mu]);
   // Dù manual in miền đóng 0≤Area≤1, hai đầu cho nghiệm vô hạn nên máy
   // không thể hiển thị một số hữu hạn; coi là Math ERROR ở engine.
   if (area <= 0 || area >= 1 || sigma <= 0) throw new EngineError('Math ERROR');
-  const result = mu + sigma * standardNormalInverse(area);
+  const result = mu + sigma * quantile(area);
   if (!Number.isFinite(result)) throw new EngineError('Math ERROR');
   return result;
 }
@@ -268,6 +278,17 @@ function binomialCdf(x, n, p) {
   requireDistributionInteger(x);
   requireDistributionInteger(n);
   if (x > n || p < 0 || p > 1) throw new EngineError('Math ERROR');
+  // Với p=1/2, cộng nguyên các hệ số nhị thức để không dịch xác suất
+  // sang phía sai của điểm làm tròn. 2^1023 vẫn biểu diễn được bằng Number.
+  if (p === 0.5 && n <= 1023) {
+    const trials = BigInt(n);
+    let coefficient = 1n, total = 1n;
+    for (let k = 1n; k <= BigInt(x); k++) {
+      coefficient = coefficient * (trials - k + 1n) / k;
+      total += coefficient;
+    }
+    return Number(total) / 2 ** n;
+  }
   const terms = [];
   for (let k = 0; k <= x; k++) terms.push(binomialLogPmf(k, n, p));
   return Math.min(1, Math.exp(logSumExp(terms)));
@@ -285,10 +306,24 @@ function poissonPmf(x, lambda) {
   return Math.exp(poissonLogPmf(x, lambda));
 }
 
-function poissonCdf(x, lambda) {
+function poissonCdf(x, lambda, calculatorPrecision = false) {
   requireFiniteDistributionValues([x, lambda]);
   requireDistributionInteger(x);
   if (lambda < 0) throw new EngineError('Math ERROR');
+  if (calculatorPrecision && lambda < x + 2) {
+    // Phần bù của gamma không đầy đủ. Ngưỡng hạng tương đối đo lại trên
+    // các bảng Poisson CD λ=1, 3, 6, gồm cả các điểm nằm hai phía nhánh.
+    const first = x + 1;
+    let term = 1, sum = 1;
+    for (let step = 1; step <= 10000; step++) {
+      term *= lambda / (first + step);
+      sum += term;
+      if (term <= 3e-7 * sum) {
+        return Math.max(0, 1 - Math.exp(poissonLogPmf(first, lambda) + Math.log(sum)));
+      }
+    }
+    throw new EngineError('Time Out');
+  }
   const terms = [];
   for (let k = 0; k <= x; k++) terms.push(poissonLogPmf(k, lambda));
   return Math.min(1, Math.exp(logSumExp(terms)));
@@ -296,11 +331,11 @@ function poissonCdf(x, lambda) {
 
 function calculateDistribution(typeId, values) {
   if (typeId === 'normal-pd') return normalPdf(values[0], values[1], values[2]);
-  if (typeId === 'normal-cd') return normalCdfBetween(values[0], values[1], values[2], values[3]);
-  if (typeId === 'inverse-normal') return inverseNormal(values[0], values[1], values[2]);
+  if (typeId === 'normal-cd') return normalCdfBetween(values[0], values[1], values[2], values[3], standardNormalCalculatorTail);
+  if (typeId === 'inverse-normal') return inverseNormal(values[0], values[1], values[2], standardNormalInverseSeed);
   if (typeId === 'binomial-pd') return binomialPmf(values[0], values[1], values[2]);
   if (typeId === 'binomial-cd') return binomialCdf(values[0], values[1], values[2]);
   if (typeId === 'poisson-pd') return poissonPmf(values[0], values[1]);
-  if (typeId === 'poisson-cd') return poissonCdf(values[0], values[1]);
+  if (typeId === 'poisson-cd') return poissonCdf(values[0], values[1], true);
   throw new EngineError('Math ERROR');
 }

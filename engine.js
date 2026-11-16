@@ -380,8 +380,8 @@ function coordinateConversion(kind, a, b, unit) {
     first = Math.hypot(a, b);
     second = fromRadians(Math.atan2(b, a), unit);
   } else {
-    const angleLimit = unit === 'rad' ? 157079632.7 : unit === 'grad' ? 1e10 : 9e9;
-    if (a < 0 || Math.abs(b) >= angleLimit) throw new EngineError('Math ERROR');
+    if (a < 0) throw new EngineError('Math ERROR');
+    checkTrigAngleRange(b, unit);
     const angle = unit === 'rad' ? b % (2 * Math.PI)
       : toRadians(b % (unit === 'grad' ? 400 : 360), unit);
     const quarter = angle / (Math.PI / 2);
@@ -1052,6 +1052,12 @@ function toRadians(x, angleUnit) {
   return x;
 }
 
+// fx-580VN X manual, Function Calculation Input Ranges (also used by Rec).
+function checkTrigAngleRange(value, unit) {
+  const limit = unit === 'rad' ? 157079632.7 : unit === 'grad' ? 1e10 : 9e9;
+  if (Math.abs(value) >= limit) throw new EngineError('Math ERROR');
+}
+
 function fromRadians(x, angleUnit) {
   if (angleUnit === 'deg') return (x * 180) / Math.PI;
   if (angleUnit === 'grad') return (x * 200) / Math.PI;
@@ -1492,6 +1498,21 @@ function solveProbeIntegerPower(base, exponent) {
   return solveProbeExp10(product);
 }
 
+// Dùng chung trong Calculate và Complex khi cơ số âm, số mũ không nguyên.
+// Chỉ nhận phân số chính xác có mẫu lẻ sau rút gọn.
+function negativeBaseRationalPower(base, exponentTokens, angleUnit) {
+  let exponent;
+  try {
+    exponent = evaluateExpressionExact(exponentTokens, null, {}, angleUnit);
+  } catch (error) {
+    if (!(error instanceof EngineError)) throw error;
+    throw new EngineError('Math ERROR');
+  }
+  if (exponent.den % 2n === 0n) throw new EngineError('Math ERROR');
+  const magnitude = Math.pow(-base, fracToNumber(exponent));
+  return exponent.num % 2n === 0n ? magnitude : -magnitude;
+}
+
 // Dấu + tiền tố không dùng một phép đổi dấu; mỗi dấu − phải chờ toán
 // hạng phía sau. Giữ chung cách đọc cho số thực, phân số, căn và pi.
 function readPrefixSigns(peek, advance) {
@@ -1706,11 +1727,13 @@ function evaluateExpression(expr, ansValue, variables, angleUnit, minimumMagnitu
     if (type === 'SIN') {
       advance();
       const argument = parseFunctionArgument();
+      checkTrigAngleRange(argument, angleUnit);
       return normalizeTrigValue(Math.sin(toRadians(argument, angleUnit)), argument, angleUnit, 'sin');
     }
     if (type === 'COS') {
       advance();
       const argument = parseFunctionArgument();
+      checkTrigAngleRange(argument, angleUnit);
       // Rút chu kỳ trước khi đổi sang radian để không mang nhiễu của
       // góc rất lớn vào cos: SOLVE Degree từ 0 chọn 10000020/L-R=0.
       // Góc nhỏ giữ nguyên, không cộng chu kỳ rồi trừ gây mất chữ số.
@@ -1721,6 +1744,7 @@ function evaluateExpression(expr, ansValue, variables, angleUnit, minimumMagnitu
     if (type === 'TAN') {
       advance();
       const degrees = parseFunctionArgument();
+      checkTrigAngleRange(degrees, angleUnit);
       // tan không xác định tại 90°+n×180° — dùng dung sai nhỏ vì đây là so
       // sánh số thực, không so bằng tuyệt đối (CLAUDE.md, mục "Về số học").
       if (angleUnit === 'deg' || angleUnit === 'grad') {
@@ -1871,8 +1895,9 @@ function evaluateExpression(expr, ansValue, variables, angleUnit, minimumMagnitu
     return value;
   }
 
-  function parsePowerBase() {
+  function parsePowerBase(negativeStatArgument) {
     let value = parseEngSuffix();
+    if (negativeStatArgument) value = -value;
     while (true) {
       const t = peek();
       if (t === 'SQUARE') { advance(); value = normalize(domainContext?.solveFiniteZeroProbe ? solveProbeSquare(value) : value*value); }
@@ -1901,12 +1926,13 @@ function evaluateExpression(expr, ansValue, variables, angleUnit, minimumMagnitu
 
   // Lũy thừa ^ kết hợp phải (2^3^2 = 2^(3^2)) — ĐÃ XÁC NHẬN 2026-08-20:
   // `2 x^ 3 x^ 2 =` trên bản giả lập hiện tháp 2³² và cho 512, không phải 64.
-  function parsePower() {
-    const base = parsePowerBase();
+  function parsePower(negativeStatArgument = false) {
+    const base = parsePowerBase(negativeStatArgument);
     if (peek() !== 'CARET') {
       return base;
     }
     advance();
+    const exponentStart = pos;
     const exponent = parsePower();
     if (base === 0 && exponent < 0) {
       throw new EngineError('Math ERROR');
@@ -1914,15 +1940,18 @@ function evaluateExpression(expr, ansValue, variables, angleUnit, minimumMagnitu
     const result = domainContext?.solveFiniteZeroProbe && exponent===2 ? solveProbeSquare(base)
       : domainContext?.solveZeroProbe ? solveProbeIntegerPower(base, exponent) : Math.pow(base, exponent);
     if (Number.isNaN(result)) {
-      throw new EngineError('Math ERROR');
+      if (base >= 0) throw new EngineError('Math ERROR');
+      return normalize(negativeBaseRationalPower(base, tokens.slice(exponentStart, pos), angleUnit));
     }
     return normalize(result);
   }
 
   // Một biểu thức lũy thừa, cộng thêm mọi lần nhân ẩn liền sau nó (ưu tiên
   // cao hơn × ÷).
-  function parseImplicitFactor() {
-    const factor = () => parseLineFraction(peek, advance, parsePower, {
+  function parseImplicitFactor(negativeStatArgument = false) {
+    const start = pos;
+    const signedPower = () => parsePower(negativeStatArgument && pos === start);
+    const factor = () => parseLineFraction(peek, advance, signedPower, {
       add: (a,b) => normalize(a+b), negate: a => -a,
       divide: (a,b) => { if (b===0) throw new EngineError('Math ERROR'); return normalize(a/b); },
       pending: withPendingOperators
@@ -1935,8 +1964,13 @@ function evaluateExpression(expr, ansValue, variables, angleUnit, minimumMagnitu
   function parseBeforeConversion() {
     const signs = readPrefixSigns(peek, advance);
     return withPendingOperators(signs, () => {
-      const value = parseImplicitFactor();
-      return signs % 2 ? -value : value;
+      // In a regression estimate, a signed literal is the observation:
+      // −3x̂ estimates at y=−3, while −(3x̂) negates the estimate at y=3.
+      const suffix = tokens[pos + 1];
+      const negativeObservation = signs % 2 === 1 && peek() === 'NUMBER' &&
+        suffix?.type === 'STATFUNC' && suffix.func !== 'tconv';
+      const value = parseImplicitFactor(negativeObservation);
+      return signs % 2 && !negativeObservation ? -value : value;
     });
   }
 
@@ -2345,7 +2379,7 @@ function evaluateExpressionExact(expr, ansExact, variablesExact, angleUnit, sumD
   const multiply = calculate ? (a,b) => calculationFractionBinary(a,b,'multiply') : fracMul;
   const divide = calculate ? (a,b) => calculationFractionBinary(a,b,'divide') : fracDiv;
   const power = calculate ? calculationFractionPower : fracPowInt;
-  const tokens = tokenize(expr);
+  const tokens = Array.isArray(expr) ? expr : tokenize(expr);
   let pos = 0;
 
   function peek() {
@@ -2385,12 +2419,12 @@ function evaluateExpressionExact(expr, ansExact, variablesExact, angleUnit, sumD
     if (type === 'PREANS') {
       advance();
       const value = variablesExact.PreAns;
-      if (value === null) throw new EngineError('Math ERROR');
+      if (value == null) throw new EngineError('Math ERROR');
       return value;
     }
     if (type === 'VARIABLE') {
       const value = variablesExact[advance().name];
-      if (value === null) throw new EngineError('Math ERROR');
+      if (value == null) throw new EngineError('Math ERROR');
       return value;
     }
     if (type === 'LPAREN') {
@@ -3977,27 +4011,41 @@ function numericalDerivative(fn, point) {
     return derivative;
   };
   let h = scale * 1e-3;
-  let previous = null;
+  let previousRow = [];
+  let nearBoundary = false;
+  const stable = (estimate, previous) => previous !== undefined &&
+    Math.abs(estimate - previous) <= 1e-10 * Math.max(1, Math.abs(estimate));
 
-  for (let i = 0; i < 9; i++) {
-    const coarse = (fn(point + h) - fn(point - h)) / (2 * h);
-    const half = h / 2;
-    const fine = (fn(point + half) - fn(point - half)) / (2 * half);
-    const refined = fine + (fine - coarse) / 3;
-    if (!Number.isFinite(refined)) throw new EngineError('Math ERROR');
-
-    if (previous !== null &&
-        Math.abs(refined - previous) <= 1e-10 * Math.max(1, Math.abs(refined))) {
-      return finalize(refined);
+  for (let i = 0; i < 50 && point + h !== point && point - h !== point; i++, h /= 2) {
+    let central;
+    try {
+      central = (fn(point + h) - fn(point - h)) / (2 * h);
+      if (!Number.isFinite(central)) throw new EngineError('Math ERROR');
+    } catch (error) {
+      if (!(error instanceof EngineError) || error.message !== 'Math ERROR') throw error;
+      nearBoundary = true;
+      previousRow = [];
+      continue;
     }
-    previous = refined;
-    h = half;
+    const row = [central];
+    const levels = Math.min(previousRow.length, 4);
+    for (let level = 0; level < levels; level++) {
+      row.push(row[level] + (row[level] - previousRow[level]) / (4 ** (level + 1) - 1));
+    }
+    // Preserve the ordinary two-step estimate. Near the domain boundary (or
+    // at the ordinary limit), use the higher-order estimate if it converged.
+    if (!nearBoundary && stable(row[1], previousRow[1])) return finalize(row[1]);
+    if ((nearBoundary || i === 9) && levels > 1 && stable(row[levels], previousRow[levels])) {
+      return finalize(row[levels]);
+    }
+    previousRow = row;
+    if (!nearBoundary && i === 9) break;
   }
 
   // Hết ngân sách mà các ước lượng chưa ổn định không phải là một đạo hàm.
   // CASIO 2026-11-04: |x²−3x+2| tại1 báo Time Out; trả best trước đây
   // đã biến một điểm gãy thành số gần0. Giữ phép thử hội tụ phía trên.
-  throw new EngineError('Time Out');
+  throw new EngineError(previousRow.length === 0 ? 'Math ERROR' : 'Time Out');
 }
 
 // Duyệt cây, thay mọi node Σ/Π/d-dx/∫ bằng char node của kết quả đã tính.
@@ -6784,7 +6832,6 @@ function createEngine(options = {}) {
         // như x-1-1e-49; không thêm epsilon để ép mọi dư lượng về zero.
         return fracToNumber(fracAdd(roundedNumberFraction(a), roundedNumberFraction(b)));
       };
-      const residualContext = { sumForResidual };
       const evaluateSide = (side, vars, forResidual, forZeroProbe, forFiniteZero=false, forDecimalProduct=false) => {
         const reduced = reduceCalcNodes(side, ans, vars, angleUnit, null, {}, numberFormat);
         // Solve yêu cầu ngoặc đóng đầy đủ, khác cơ chế tự đóng của CALC.
@@ -6805,6 +6852,8 @@ function createEngine(options = {}) {
       // sơ cấp dùng precision hàm và hiệu thập phân thống nhất; nếu chỉ
       // chốt căn rồi trừ bằng binary, ca +201 còn sai 1.0001×10^-10.
       const elementaryRootBalance=/√/.test(probeExpression) && !integralBalance;
+      // Dùng cùng độ chính xác của căn ở Newton và khi đọc lại L−R.
+      const residualContext = { sumForResidual, solveDecimalFunction: elementaryRootBalance };
       const finiteZeroProbeAllowed=/[²^]/.test(probeExpression) && !/(?:Intg?|Rnd)\(/.test(probeExpression);
       let certified=null,impossible=false;
       const proofVariables={...evalVariables(),...Object.fromEntries(
@@ -7422,6 +7471,45 @@ function createEngine(options = {}) {
         }
       },
 
+      // Cổng xuất dữ liệu (bridge.js): kiểu phương trình, hệ số đã đăng ký và,
+      // khi đang xem màn hình nghiệm, các nghiệm và cực trị dưới dạng số.
+      // Đa thức: coefficients = [a, b, c, ...] (bậc cao trước). Hệ n ẩn:
+      // coefficients = n hàng, mỗi hàng n hệ số rồi vế phải.
+      exportData() {
+        const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+        const toNum = r => {
+          if (r.form === 'fraction') return { re: num(fracToNumber(r.fraction)), im: 0 };
+          if (r.form === 'surd') return { re: num(surdToNumber(r.surd)), im: 0 };
+          if (r.form === 'decimal') return { re: num(r.value), im: 0 };
+          if (r.form === 'complex') return { re: num(surdToNumber(r.re)), im: num(surdToNumber(r.im)) };
+          if (r.form === 'complexDecimal') return { re: num(r.re), im: num(r.im) };
+          return null;
+        };
+        const values = editor.getValues().map(num);
+        const poly = type.group === 'poly';
+        const coefficients = poly ? values
+          : Array.from({ length: type.unknowns }, (_, i) => values.slice(i * type.columns, (i + 1) * type.columns));
+        const out = {
+          type: type.id, group: type.group,
+          degree: poly ? type.degree : null, unknowns: poly ? null : type.unknowns,
+          coefficients, solved: solved !== null, message: null, solutions: [], extrema: []
+        };
+        if (solved === null) return out;
+        if (solved.kind === 'message') { out.message = solved.message; return out; }
+        const first = solved.roots[0] && solved.roots[0].header;
+        solved.roots.forEach((r, i) => {
+          const isSolution = !poly || r.header === first;
+          if (isSolution) {
+            const v = toNum(r);
+            if (v) out.solutions.push({ label: r.label, re: v.re, im: v.im });
+          } else if (r.label === 'x' && /Max|Min/.test(r.header || '') && solved.roots[i + 1] && solved.roots[i + 1].label === 'y') {
+            const x = toNum(r), y = toNum(solved.roots[i + 1]);
+            if (x && y) out.extrema.push({ kind: /Max/.test(r.header) ? 'max' : 'min', x: x.re, y: y.re });
+          }
+        });
+        return out;
+      },
+
       getState() {
         const state = editor.getState(numberFormat);
         state.mode = 'equation';
@@ -7577,6 +7665,23 @@ function createEngine(options = {}) {
         solved = null;
         resultDisplayMode = initialResultDisplayMode();
         engExponent = null;
+      },
+
+      // Cổng xuất dữ liệu (bridge.js): kiểu bất phương trình, hệ số đã đăng ký
+      // và, khi đang xem màn hình nghiệm, tập nghiệm dạng các khoảng số.
+      // Hai màn chọn bậc/quan hệ chưa có kiểu: type null.
+      exportData() {
+        const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+        if (!type) return { type: null, degree, relation: null, symbol: null, coefficients: [], solved: false, result: null };
+        const end = e => (e === null ? null : num(e.value));
+        return {
+          type: type.id, degree: type.degree, relation: type.relation.id, symbol: type.relation.symbol,
+          coefficients: editor.getValues().map(num),
+          solved: screen === 'result' && solved !== null,
+          result: screen === 'result' && solved ? (solved.kind === 'set'
+            ? { kind: 'set', segments: solved.segments.map(g => ({ low: end(g.low), high: end(g.high), includeLow: g.includeLow, includeHigh: g.includeHigh })) }
+            : { kind: solved.kind }) : null
+        };
       },
 
       getState() {
@@ -7922,6 +8027,7 @@ function createEngine(options = {}) {
     let result = null;
     let rows = [];
     let cursor = 0;
+    let listColumn = 0;
     let listResults = null;
     const listMaxRows = 45;
 
@@ -7944,6 +8050,7 @@ function createEngine(options = {}) {
       result = null;
       rows = [];
       cursor = 0;
+      listColumn = 0;
       listResults = null;
       resetDocument();
     }
@@ -7963,29 +8070,40 @@ function createEngine(options = {}) {
       engExponent = null;
     }
 
+    function probabilityText(value) {
+      // Binomial CD trên Norm làm tròn điểm giữa về chữ số chẵn.
+      // Chốt phần nhiễu nhị phân ở độ chính xác 15 chữ số trước khi định dạng.
+      if (type.id === 'binomial-cd' && numberFormat.kind === 'norm' && value >= 1e-99) {
+        value = fracToNumber(solveProbeRoundFraction(roundedNumberFraction(value), 10, true));
+      }
+      return displayNumber(value);
+    }
+
     function listState() {
       const padded = rows.concat(rows.length < listMaxRows ? [null] : []);
       const xCells = padded.map((value, i) => ({
         index: i + 1,
         text: value === null ? '' : displayNumber(value),
-        selected: i === cursor
+        selected: listColumn === 0 && i === cursor
       }));
       const pCells = padded.map((value, i) => ({
         index: i + 1,
-        text: value === null || listResults === null ? '' : displayNumber(listResults[i]),
-        selected: false
+        text: value === null || listResults === null ? '' : probabilityText(listResults[i]),
+        compactText: value === null || listResults === null ? '' : formatResultText(statCellText(listResults[i], numberFormat)),
+        selected: listColumn === 1 && i === cursor
       }));
       return {
         mode: 'distribution',
         screen: 'list',
         typeLabel: type.label,
         cursor,
+        column: listColumn,
         rowCount: rows.length,
         columns: [
           { key: 'x', label: 'x', cells: xCells },
           { key: 'p', label: 'P', cells: pCells }
         ],
-        selectedText: cursor < rows.length ? displayNumber(rows[cursor]) : ''
+        selectedText: (listColumn === 1 ? pCells : xCells)[cursor]?.text || ''
       };
     }
 
@@ -7998,7 +8116,7 @@ function createEngine(options = {}) {
 
       commitValue(value) {
         if (screen === 'list') {
-          if (!Number.isFinite(value) || cursor >= listMaxRows) return displayString();
+          if (listColumn === 1 || !Number.isFinite(value) || cursor >= listMaxRows) return displayString();
           if (cursor < rows.length) rows[cursor] = value;
           else rows.push(value);
           if (cursor < listMaxRows - 1) cursor++;
@@ -8015,9 +8133,10 @@ function createEngine(options = {}) {
         if (screen === 'list') {
           // `=` ở dòng trống kết thúc nhập x và mở form tham số. Khi đủ 45
           // dòng không còn dòng trống nên `=` ở dòng cuối cũng làm việc này.
-          if (rows.length > 0 &&
-              (cursor === rows.length || (rows.length === listMaxRows && cursor === listMaxRows - 1))) {
+          if (listColumn === 1 || (rows.length > 0 &&
+              (cursor === rows.length || (rows.length === listMaxRows && cursor === listMaxRows - 1)))) {
             screen = 'params';
+            listColumn = 0;
             editor.selectFirst();
           }
           return displayString();
@@ -8036,6 +8155,7 @@ function createEngine(options = {}) {
           // x|P, chọn dòng đầu — ĐÃ XÁC NHẬN 2026-09-11.
           screen = 'list';
           cursor = 0;
+          listColumn = 0;
           return displayString();
         }
 
@@ -8058,6 +8178,7 @@ function createEngine(options = {}) {
       clear() {
         if (screen === 'list') {
           cursor = 0;
+          listColumn = 0;
         } else if (screen === 'params') {
           screen = 'list';
           cursor = Math.min(cursor, rows.length);
@@ -8072,8 +8193,11 @@ function createEngine(options = {}) {
 
       moveCursor(direction) {
         if (screen === 'list') {
+          if (direction === 'left') listColumn = 0;
+          if (direction === 'right' && listResults !== null && cursor < rows.length) listColumn = 1;
           if (direction === 'up' && cursor > 0) cursor--;
-          if (direction === 'down' && cursor < Math.min(rows.length, listMaxRows - 1)) cursor++;
+          const lastRow = Math.min(listColumn === 1 ? rows.length - 1 : rows.length, listMaxRows - 1);
+          if (direction === 'down' && cursor < lastRow) cursor++;
         } else if (!showVariableResult()) {
           editor.moveCell(direction);
         }
@@ -8081,7 +8205,7 @@ function createEngine(options = {}) {
       },
 
       deleteRow() {
-        if (screen !== 'list' || cursor >= rows.length) return displayString();
+        if (screen !== 'list' || listColumn === 1 || cursor >= rows.length) return displayString();
         rows.splice(cursor, 1);
         if (cursor > rows.length) cursor = rows.length;
         listResults = null;
@@ -8091,19 +8215,21 @@ function createEngine(options = {}) {
       command(name) {
         if (screen !== 'list') return displayString();
         if (name === 'insert-row' && rows.length < listMaxRows) {
+          if (listColumn === 1) return displayString();
           // Bản giả lập chèn giá trị x=0 tại đúng vị trí con trỏ.
           rows.splice(Math.min(cursor, rows.length), 0, 0);
           listResults = null;
         } else if (name === 'delete-all') {
           rows = [];
           cursor = 0;
+          listColumn = 0;
           listResults = null;
         }
         return displayString();
       },
 
       showingResult() {
-        return showVariableResult();
+        return showVariableResult() || (screen === 'list' && listColumn === 1);
       },
 
       hasExactForm() {
@@ -8118,7 +8244,7 @@ function createEngine(options = {}) {
         state.header = type.label;
         state.typeLabel = type.label;
         state.unknownLabel = type.resultLabel;
-        state.result = result === null ? null : displayNumber(result);
+        state.result = result === null ? null : probabilityText(result);
         return state;
       }
     };
@@ -8632,7 +8758,10 @@ function createEngine(options = {}) {
     }
     if (calcMode === 'equation' && modeHandler.showingResult()) {
       const selected = modeHandler.getMemoryValue();
-      if (selected) setRegisterValue(name, selected);
+      if (selected) {
+        setRegisterValue(name, selected);
+        options.onEquationStored?.(name);
+      }
       return;
     }
     const evalResult = evaluateCurrentValue();
