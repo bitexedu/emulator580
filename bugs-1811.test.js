@@ -51,6 +51,31 @@ test('BUG-097 biên dưới và underflow trung gian không được phục hồ
   assert.equal(calculate('10^(-99)').exportData().value, 1e-99);
   assert.equal(calculate('10^(-99)÷10×10^10').exportData().value, 0);
 });
+for (const expr of ['1×10^(-99)÷10','1×10^(-99)×0.5','(10^(-50))²×0.1','1×10^(-99)÷10×10^10']) {
+  test('[ĐÃ XÁC NHẬN 2026-11-18] BUG-097 Complex giữ underflow ở từng phép tính: '+expr, () => {
+    assert.equal(calculate(expr, e => e.setCalcMode('complex')).getState().result, '0');
+  });
+}
+test('BUG-097 Complex giữ thành phần hợp lệ khi phần kia underflow, Ans và STO không phục hồi số nhỏ', () => {
+  const e = calculate('1+(10^(-99)÷10)i', e => e.setCalcMode('complex'));
+  assert.equal(e.getState().result, '1');
+  e.clear(); enter(e, '10^(-99)÷10'); e.equals();
+  e.inputSto(); e.inputVariable('A');
+  e.clear(); e.inputAns(); e.inputOperator('×'); enter(e, '10^10'); e.equals(); assert.equal(e.getState().result, '0');
+  e.clear(); e.inputAlpha(); e.inputVariable('A'); e.inputOperator('×'); enter(e, '10^10'); e.equals(); assert.equal(e.getState().result, '0');
+});
+test('BUG-097 Complex không xóa giá trị ở biên hoặc số nhỏ còn hợp lệ', () => {
+  assert.equal(calculate('10^(-99)', e => e.setCalcMode('complex')).getState().result, '1×10⁻⁹⁹');
+  assert.equal(calculate('10^(-98)i', e => e.setCalcMode('complex')).getState().result, '1×10⁻⁹⁸i');
+  assert.equal(calculate('1+10^(-13)i', e => e.setCalcMode('complex')).getState().result, '1+1×10⁻¹³i');
+});
+test('BUG-097 Complex phép chia không thể sử dụng số đã underflow làm mẫu', () => {
+  assert.equal(calculate('1÷(10^(-99)÷10)', e => e.setCalcMode('complex')).getState().message, 'Math ERROR');
+});
+test('[ĐÃ XÁC NHẬN 2026-11-18] Complex giới hạn trên ở bước trung gian và giữ giá trị biên', () => {
+  assert.equal(calculate('10^99×10÷10', e => e.setCalcMode('complex')).getState().message, 'Math ERROR');
+  assert.equal(calculate('9.999999999×10^99', e => e.setCalcMode('complex')).getState().result, '9.999999999×10⁹⁹');
+});
 test('[ĐÃ XÁC NHẬN 2026-11-18] BUG-099 SHIFT = từ phân số', () => {
   const e = calculate('1÷3'); assert.ok(e.getState().exactFraction); e.approxEquals();
   assert.equal(e.getState().exactFraction, undefined); assert.equal(e.getState().result, '0.3333333333');

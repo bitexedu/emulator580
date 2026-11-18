@@ -23,6 +23,21 @@ document.querySelector('#run').onclick=async()=>{
   press('wv(s3$)dp3T10=');check('BUG-095 Verify',result()==='True',text());
   press('w1C0^0=');check('BUG-096 0^0 Math ERROR',text().includes('MathERROR'),text());
   press('C1Kz99÷10=');check('BUG-097 dưới 10^-99',result()==='0',text());
+  for(const seq of ['C1Kz99×0.5=','C(1Kz50)d×0.1=']){
+    press(seq);check('BUG-097 Calculate biến thể '+seq,result()==='0',text());
+  }
+  press('w2');
+  for(const seq of ['C1Kz99÷10=','C1Kz99×0.5=','C(1Kz50)d×0.1=','C1Kz99÷10×1K10=']){
+    press(seq);check('BUG-097 Complex dưới miền '+seq,result()==='0',text());
+  }
+  press('C1Kz99=');check('BUG-097 Complex giữ biên 10^-99',result()==='1×10−99',text());
+  press('C1+1Kz13$i=');check('BUG-097 Complex giữ thành phần 10^-13i',result()==='1+1×10⁻¹³i',text());
+  press('C1+(1Kz99÷10)i=');check('BUG-097 Complex chỉ bỏ thành phần underflow',result()==='1',text());
+  press('C1Kz99÷10=JzCM×1K10=');check('BUG-097 Complex Ans không phục hồi số underflow',result()==='0',text());
+  press('CQz×1K10=');check('BUG-097 Complex A không phục hồi số underflow',result()==='0',text());
+  press('C1K99×10÷10=');check('Complex tràn số ở bước trung gian',text().includes('MathERROR'),text());
+  press('C9.999999999K99=');check('Complex giữ đúng biên trên',result()==='9.999999999×1099',text());
+  press('w1C');
   press('Cz1.234567891Kz16=');
   const sci=d.querySelector('.math-result'), exp=sci.querySelector('.scientific-result-exponent'), rect=sci.getBoundingClientRect(), children=[...sci.childNodes].map(n=>{const range=d.createRange();range.selectNode(n);return range.getBoundingClientRect();});
   check('BUG-098 đủ định trị và số mũ',!!exp&&sci.textContent==='-1.234567891×10−16'&&!sci.textContent.includes('▸'),sci.textContent);
