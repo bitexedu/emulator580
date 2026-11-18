@@ -1,6 +1,6 @@
 # Phiếu BITEX ngày 18/11/2026 — BUG-094 đến BUG-112
 
-> **Cập nhật sau phản hồi:** BUG-097 được mở lại kiểm tra; qa.1 còn sót ở Complex. Xem [bản vá bổ sung qa.2 và phạm vi đã xác nhận](BUG-097-RECHECK.md). Số liệu phía dưới là hồ sơ qa.1, không phải kết luận mới rằng phản hồi đã được giải quyết hoàn toàn.
+> **Cập nhật sau phản hồi:** BUG-097 được mở lại kiểm tra; qa.1 còn sót ở Complex. Xem [bản vá bổ sung qa.2 và phạm vi đã xác nhận](BUG-097-RECHECK.md). Người dùng đã xác nhận BUG-097 đạt sau bản bổ sung; qa.2 đã được [phát hành lên web](RELEASE-qa2.md). Số liệu phía dưới giữ làm hồ sơ qa.1.
 
 Bản sửa kiểm tra nội bộ: **2026.11.18-qa.1**, nhánh `codex/bugs-1811`.
 Xuất phát từ `main` **40607921d1b229684d57511c10831e856a8a3e4e** (bản web 2026.11.16-qa.5).

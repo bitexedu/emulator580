@@ -1,7 +1,7 @@
 # BUG-097 — kiểm tra bổ sung sau phản hồi ngày 18/11
 
 Bản trước: **2026.11.18-qa.1 / a9d09b0**. Bản bổ sung: **2026.11.18-qa.2**.
-Chưa push, chưa ghép main, chưa cập nhật web công khai.
+Đã push nhánh `codex/bugs-1811` và phát hành qa.2 lên web theo yêu cầu người dùng. Chưa ghép vào main. Xem [mốc phát hành](RELEASE-qa2.md).
 
 ## Kết luận có bằng chứng
 
@@ -38,4 +38,4 @@ Bằng chứng đo lại trong một tab ClassPad riêng, chọn rõ model **fx-
 
 Phiếu gốc mong **Math ERROR**, nhưng CASIO chính thức vừa đo trả **0** trong cả Calculate và Complex. [Đáp án gốc trong phiếu vẫn giữ nguyên](source-cases.json); không đổi kỳ vọng nguồn để tuyên bố đạt.
 
-Người dùng chưa cung cấp lại biểu thức/kết quả cụ thể của lần phản hồi “vẫn chưa đạt”. Vì vậy đã sửa và kiểm chứng chỗ còn sót ở Complex, nhưng **chưa coi đó là nguyên nhân đã xác nhận của chính lần phản hồi này**, và chưa đóng lại mục cần xác nhận đó. Cần kiểm đúng bản qa.2; nếu vẫn khác, giữ nguyên biểu thức và kết quả để đối chiếu tiếp.
+Sau bản sửa bổ sung, người dùng đã xác nhận **“bug97 ok rồi không cần kiểm tra”** trong lượt phát hành ngày 18/11. Đóng phần chờ xác nhận của BUG-097 và giữ nguyên bản vá. Không chạy lại BUG-097 khi phát hành; chỉ xác nhận mã phiên bản và tính toàn vẹn tệp trên web.
