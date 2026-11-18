@@ -55,7 +55,20 @@ function positionInequalityScroll(line) {
   line.dataset.right = String(offset < max - .5);
 }
 function isScrollable(text) {
+  // A 10-digit mantissa plus a two-digit exponent fits the LCD: raised
+  // exponent digits are narrower than ordinary cells, not three full cells.
+  if (typeof text === 'string' && /^[−-]?\d(?:[.,]\d{1,9})?×10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(text)) return false;
   return typeof text === 'string' && text.length > SCREEN_COLUMNS;
+}
+
+function appendNumberResult(parent, text) {
+  const match = String(text).match(/^([−-]?\d+(?:[.,]\d+)?×10)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/);
+  if (!match) { parent.appendChild(document.createTextNode(text)); return; }
+  parent.appendChild(document.createTextNode(match[1]));
+  const exponent = document.createElement('span');
+  exponent.className = 'scientific-result-exponent';
+  exponent.textContent = [...match[2]].map(ch => ch === '⁻' ? '−' : String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(ch))).join('');
+  parent.appendChild(exponent);
 }
 
 // Mép phải nhỏ nhất: lúc chưa cuộn, chữ chiếm 16 ô rồi tới ▸.
@@ -193,6 +206,7 @@ const shiftBadgeEl = document.getElementById('shift-badge');
 const alphaBadgeEl = document.getElementById('alpha-badge');
 const storeBadgeEl = document.getElementById('store-badge');
 const scrollBadgeEl = document.getElementById('scroll-badge');
+const dispBadgeEl = document.getElementById('disp-badge');
 const modeOverlayEl = document.getElementById('mode-overlay');
 const modeListEl = document.getElementById('mode-list');
 const recallOverlayEl = document.getElementById('recall-overlay');
@@ -218,6 +232,26 @@ let contrastAdjusting = false;
 let contrastLevel = 3;
 const CONTRAST_MIN = 0;
 const CONTRAST_MAX = 6;
+const CALCULATOR_MEMORY_KEY = 'fx580.calculator-memory.v1';
+let lastSavedCalculatorMemory = null;
+try {
+  const stored = JSON.parse(localStorage.getItem(CALCULATOR_MEMORY_KEY));
+  if (stored && engine.restorePersistentState(stored.engine)) {
+    if (['en', 'vi'].includes(stored.language)) uiLanguage = stored.language;
+    if (Number.isInteger(stored.contrast) && stored.contrast >= CONTRAST_MIN && stored.contrast <= CONTRAST_MAX) contrastLevel = stored.contrast;
+    adjustContrast(0);
+  }
+} catch (unavailableStorage) { /* Private browsing/corrupt data must not block calculation. */ }
+
+function saveCalculatorMemory() {
+  try {
+    const snapshot = JSON.stringify({ engine: engine.exportPersistentState(), language: uiLanguage, contrast: contrastLevel });
+    if (snapshot !== lastSavedCalculatorMemory) {
+      localStorage.setItem(CALCULATOR_MEMORY_KEY, snapshot);
+      lastSavedCalculatorMemory = snapshot;
+    }
+  } catch (unavailableStorage) { /* The calculator also works when storage is denied/full. */ }
+}
 
 // ALPHA/STO đều cần bấm phím biến (A-F hoặc x) ngay sau đó để hoàn tất — engine
 // đã tự xử lý việc đó (pendingRegister trong engine.js), pendingVariableMode
@@ -1074,6 +1108,7 @@ function localizeErrorMessage(message) {
   return {
     'Math ERROR': 'Lỗi phép tính',
     'Syntax ERROR': 'Lỗi cú pháp',
+    'Stack ERROR': 'Lỗi nhóm phtính',
     'Range ERROR': 'Lỗi phạm vi',
     'Variable ERROR': 'Lỗi biến số',
     'Cannot Solve': 'Không giải được',
@@ -1328,6 +1363,7 @@ function adjustContrast(step) {
     screenWrapEl.style['--lcd-contrast'] = ratio;
     screenWrapEl.style['--lcd-filter'] = ratio === '1.0' ? 'none' : `contrast(${ratio})`;
   }
+  saveCalculatorMemory();
 }
 
 // runMenuItem đóng menu TRƯỚC khi chạy mục (xem chú thích ở đó), mà dòng hỏi
@@ -1901,10 +1937,13 @@ function buildSurdNodes(surd) {
 function buildComplexResultNodes(text) {
   const nodes = [];
   let offset = 0;
-  for (const match of text.matchAll(/(\d*)√(\d+)(?:\/(\d+))?/g)) {
+  for (const match of text.matchAll(/(\d*)√(\d+)(?:\/(\d+))?|(\d+)\/(\d+)/g)) {
     nodes.push(...charNodes(text.slice(offset, match.index)));
-    const [, coefficient, radicand, denominator] = match;
-    const numerator = [...charNodes(coefficient), { type: 'sqrt', arg: charNodes(radicand), copySymbol: true }];
+    const [, coefficient, radicand, rootDenominator, plainNumerator, plainDenominator] = match;
+    const denominator = rootDenominator || plainDenominator;
+    const numerator = radicand
+      ? [...charNodes(coefficient), { type: 'sqrt', arg: charNodes(radicand), copySymbol: true }]
+      : charNodes(plainNumerator);
     if (denominator) nodes.push({ type: 'frac', num: numerator, den: charNodes(denominator) });
     else nodes.push(...numerator);
     offset = match.index + match[0].length;
@@ -2270,6 +2309,15 @@ function localizeMatrixText(text) {
   })[text] || text;
 }
 
+function appendSelectedDataValue(parent, state) {
+  if (state.selectedFraction) {
+    const f = state.selectedFraction;
+    // CASIO Matrix/Vector use an inline separator in the selected-value
+    // row, even with MathI/MathO. No second stacked fraction in this row.
+    appendLineText(parent, (f.negative ? '−' : '') + (f.int ? f.int + '┘' : '') + f.num + '┘' + f.den);
+  } else appendNumberResult(parent, localizedNumberText(state.selectedText));
+}
+
 // Matrix M1+M2: các màn chọn MatA-D/kích thước, editor và lưới kết quả 4x4.
 // Dữ liệu và con trỏ do matrix.js quyết định; UI chỉ vẽ đúng cấu trúc LCD.
 function renderMatrix(state) {
@@ -2303,7 +2351,7 @@ function renderMatrix(state) {
     const grid = document.createElement('div');
     grid.className = 'matrix-grid';
     grid.style.gridTemplateColumns = `repeat(${state.cols}, minmax(0, 1fr))`;
-    state.values.forEach((row, rowIndex) => row.forEach((value, colIndex) => {
+    (state.displayValues || state.values).forEach((row, rowIndex) => row.forEach((value, colIndex) => {
       grid.appendChild(makeCell(
         'matrix-cell' + (rowIndex === state.cursor.row && colIndex === state.cursor.col ? ' matrix-cell-selected' : ''),
         localizedNumberText(value)
@@ -2317,7 +2365,7 @@ function renderMatrix(state) {
       bottom.classList.add('screen-input', 'data-draft');
       bottom.appendChild(renderNodes(state.draftNodes, state.cursorList, state.cursorIndex));
     } else {
-      bottom.textContent = localizedNumberText(state.selectedText);
+      appendSelectedDataValue(bottom, state);
     }
     screenEl.appendChild(bottom);
     keepCursorVisible(bottom);
@@ -2366,7 +2414,7 @@ function renderVector(state) {
     const grid = document.createElement('div');
     grid.className = 'matrix-grid vector-grid';
     grid.style.gridTemplateColumns = 'minmax(0, 1fr)';
-    state.values.forEach((value, index) => {
+    (state.displayValues || state.values).forEach((value, index) => {
       grid.appendChild(makeCell(
         'matrix-cell vector-cell' + (index === state.cursor ? ' matrix-cell-selected' : ''),
         localizedNumberText(value)
@@ -2380,7 +2428,7 @@ function renderVector(state) {
       bottom.classList.add('screen-input', 'data-draft');
       bottom.appendChild(renderNodes(state.draftNodes, state.cursorList, state.cursorIndex));
     } else {
-      bottom.textContent = localizedNumberText(state.selectedText);
+      appendSelectedDataValue(bottom, state);
     }
     screenEl.appendChild(bottom);
     keepCursorVisible(bottom);
@@ -2921,6 +2969,10 @@ function buildCoefficientResultLine(state) {
   if (typeof state.result === 'string') {
     if (state.exactFraction) {
       line.appendChild(renderResultFraction(state.exactFraction));
+    } else if (state.exactSurd) {
+      line.appendChild(renderNodes(state.exactSurdNodes || buildSurdNodes(state.exactSurd), null, -1));
+    } else if (state.exactPi) {
+      line.appendChild(renderNodes(buildPiMultipleNodes(state.exactPi), null, -1));
     } else if (state.recurringDecimal) {
       line.appendChild(document.createTextNode(state.recurringDecimal));
     } else {
@@ -3105,6 +3157,7 @@ function buildImaginaryNodes(im) {
 }
 
 function render() {
+  saveCalculatorMemory();
   screenWrapEl.dataset.language = uiLanguage;
   screenEl.dataset.overwrite = String(engine.getOverwriteMode());
   // ĐÃ XÁC NHẬN 2026-08-17: đơn vị góc hiện bằng MỘT chữ trong ô — D/R/G,
@@ -3153,6 +3206,7 @@ function render() {
   // đây chỉ dịch ra ký tự. Màn hình lỗi không có cờ nào nên tự động trống —
   // ĐÃ XÁC NHẬN 2026-08-20 là máy thật cũng không hiện chỉ báo lúc báo lỗi.
   scrollBadgeEl.textContent = (state.scrollDown ? '▼' : '') + (state.scrollUp ? '▲' : '');
+  dispBadgeEl.hidden = !state.moreStatements;
 
   // Màn hình lỗi của máy thật KHÔNG chỉ có một dòng chữ — ĐÃ XÁC NHẬN
   // 2026-08-17, cả Math ERROR lẫn Syntax ERROR đều vẽ cùng một khuôn 4 dòng:
@@ -3311,12 +3365,12 @@ function render() {
       resultLine.appendChild(renderNodes(state.exactSurdNodes || buildSurdNodes(state.exactSurd), null, -1));
     } else if (state.exactPi) {
       resultLine.appendChild(renderNodes(buildPiMultipleNodes(state.exactPi), null, -1));
-    } else if (state.complexResult && state.result.includes('√') && !isScrollable(state.result)) {
+    } else if (state.complexResult && /[√/]/.test(state.result) && !isScrollable(state.result)) {
       resultLine.appendChild(renderNodes(buildComplexResultNodes(state.result), null, -1));
     } else if (state.recurringDecimal) {
       resultLine.textContent = scrollWindow(state.recurringDecimal);
     } else {
-      resultLine.textContent = scrollWindow(state.result);
+      appendNumberResult(resultLine, scrollWindow(state.result));
     }
 
     screenEl.appendChild(exprLine);

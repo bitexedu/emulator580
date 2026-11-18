@@ -169,6 +169,7 @@ body { display:block; min-height:0; padding:0; background:#e9ece9; color:#23312c
 .calculator #number-format-badge { left:42.37%; }
 .calculator #engineer-badge { left:57.3%; }
 .calculator #complex-badge { left:62.17%; }
+.calculator #disp-badge { position:absolute; right:0; top:0; font-size:2.1cqw; line-height:1; font-family:"Simulator LCD Text",monospace; }
 .calculator #scroll-badge { position:absolute; left:81.62%; right:auto; top:.3cqw; font-size:3.1cqw; }
 .calculator #io-badge:not(:empty), .calculator #angle-unit-badge { color:transparent; background-position:center; background-size:100% 100%; background-repeat:no-repeat; }
 
@@ -232,6 +233,7 @@ body { display:block; min-height:0; padding:0; background:#e9ece9; color:#23312c
 /* CASIO 03-11-2026: x² và x^2 cùng hình chữ; dùng số thường trong ô mũ.
    Tỷ lệ 3/4, nâng 1/4 em của dòng chính; không phụ thuộc font superscript dự phòng. */
 .calculator .sup { font-size:.75em; vertical-align:.333333em; line-height:1; }
+.calculator .scientific-result-exponent { font-size:.625em; vertical-align:.6em; line-height:1; }
 /* Phân số ngoài cùng chuyển dòng sang flex, nơi vertical-align không áp dụng. */
 .calculator :is(.math-input, .math-expression, .math-result):has(> .frac) > .sup {
   position: relative;

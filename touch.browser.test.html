@@ -13,8 +13,17 @@ const point=el=>{const r=el.getBoundingClientRect();return {clientX:r.x+r.width/
 function pointer(el,type,extra={}){el.dispatchEvent(new w.PointerEvent(type,{bubbles:true,cancelable:true,pointerType:'touch',pointerId:1,isPrimary:true,...point(el),...extra}));}
 function tap(el){pointer(el,'pointerdown');pointer(el,'pointerup');el.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,detail:1,...point(el)}));}
 const text=()=>d.querySelector('#screen').textContent.replace(/[\s|]/g,'');
+// Scientific exponents now use a narrow raised span. Compare their original
+// textual notation without changing any expected mathematical result.
+const resultText=()=>{const line=d.querySelector('.math-result');if(!line)return undefined;return [...line.childNodes].map(node=>
+ node.nodeType===1&&node.classList.contains('scientific-result-exponent')
+  ? [...node.textContent].map(ch=>/[0-9]/.test(ch)?'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(ch)]:ch==='−'?'⁻':ch).join('')
+  : node.textContent).join('').replace(/\s/g,'');};
 try {
  await d.fonts.ready;
+ // A saved calculator can start in any language/SETUP. Restore the test
+ // preconditions with the physical RESET and Language keys, not by changing expectations.
+ for(const action of ['clear','shift','9','3','equals','clear','shift','menu','cursor-up','1','1','menu','1','clear'])tap(key(action));
  for(let n=0;n<50;n++) {for(const k of ['clear','7','multiply','8','equals'])tap(key(k));check('Vòng '+(n+1)+': 7×8=56',d.querySelector('.math-result')?.textContent.trim()==='56',text());}
  for(let n=0;n<6;n++) {for(const k of ['clear','6','power','6','equals'])tap(key(k));check('Chạm: 6^6=46656, lần '+(n+1),d.querySelector('.math-result')?.textContent.trim()==='46656',text());}
  key('clear').click();for(const k of ['6','^','6','Enter'])d.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,code:k,bubbles:true,cancelable:true}));check('Bàn phím PC: 6^6=46656',d.querySelector('.math-result')?.textContent.trim()==='46656',text());
@@ -30,7 +39,7 @@ try {
   ['F134','Cyq(q([dp4[+3$p([+3)R0E5=','1096'],['F135','Cyq(3a[$$$1E10=','6.907755279'],
   ['F137','Cy1aq([p1$+q([p2$$$0E5=','2.522261219'],
   ['F126','Cqyq([dp3[+2$$1=','TimeOut'],['F119','C'+'+p'.repeat(70)+'=','StackERROR']
- ]){press(seq);const actual=d.querySelector('.math-result')?.textContent.replace(/\s/g,'')||text();check('Chạm '+id,expected.includes('ERROR')||expected==='TimeOut'?actual.includes(expected):actual===expected,actual);}
+ ]){press(seq);const actual=resultText()||text();check('Chạm '+id,expected.includes('ERROR')||expected==='TimeOut'?actual.includes(expected):actual===expected,actual);}
  // CASIO07/11: modifier switching must not invoke the wrong expression key.
  for(const [label,seq,expected]of [
   ['ALPHA SHIFT','Qqz2','log(2'],['ALPHA toggle','QQz5','-5'],
@@ -104,7 +113,7 @@ try {
  }
  for(const [term,seed,expected,ans]of [['[','0','1','1'],['1','7','7','7'],['2[','0','0.5','12']]){
   press('w1C9=C'+source064+'+'+term+'qr'+seed+'==');check('BUG-064 real/identity control '+term,text().includes('x='+expected),text());
-  press('CM=');check('BUG-064 Ans after confirmation '+term,d.querySelector('.math-result')?.textContent.replace(/\s/g,'')===ans,text());
+  press('CM=');check('BUG-064 Ans after confirmation '+term,resultText()===ans,text());
  }
  press('w1C'+source064+'qr0==!+[qr0==');check('BUG-064 Goto repair',text().includes('x=1'),text());
  press('w1C');
@@ -144,7 +153,7 @@ try {
   ['restore','a1+s2$Rs2=nn','2+22'],['stored square','a1+s2$Rs2=JzCQzd=','3+222'],
   ['positive coefficient','1÷2+s2$÷3=','3+226'],['negative coefficient','1÷2ps2$÷3=','3−226'],
   ['negative result','z(a1+s2$Rs2$$)=','−2+22'],['simplified root','a2+s8$Rs2=','2+2']
- ]){press('w1C'+seq);check('BUG-006 '+label,d.querySelector('.math-result')?.textContent.replace(/\s/g,'')===expected,text());}
+ ]){press('w1C'+seq);check('BUG-006 '+label,resultText()===expected,text());}
  press('w1C');
  // Exact expression entry: live CASIO source cases, 07/11.
  for(const [label,seq,expected]of [
@@ -152,7 +161,7 @@ try {
   ['015 improper','2a3$+qa1$1$2=','136'],['015 mixed','2a3$+qa1$1$2=qn','216'],
   ['015 roundtrip','2a3$+qa1$1$2=qnqn','136'],
   ['022 third','0.Qs3=','13'],['022 sixth','0.1Qs6=','16']
- ]){press('w1C'+seq);check('Nhập '+label,d.querySelector('.math-result')?.textContent.replace(/\s/g,'')===expected,text());}
+ ]){press('w1C'+seq);check('Nhập '+label,resultText()===expected,text());}
  press('w1CqKa');check('BUG-009 pi numerator',d.querySelector('.frac .frac-num')?.textContent.includes('π')&&!d.querySelector('.mixed'),text());
  press('w1CqJ');
  check('BUG-021 ten variables',[...d.querySelectorAll('#recall-list li')].map(el=>el.textContent.split('=')[0]).join(',')==='A,B,C,D,E,F,M,x,y,z',text());
@@ -167,7 +176,7 @@ try {
   ['nhân lại biến nhỏ','w20.0000000000001bJzCQz×10000000000000=','i'],
   ['rời Complex giữ phần thực nhỏ','w20.0000000000001+2bJzw1Qz=','1×10⁻¹³'],
   ['bình phương biến B','w21+2bJxCQxd=','−3+4i']
- ]){press('w1C'+seq);check('BUG-024 '+label,d.querySelector('.math-result')?.textContent.replace(/\s/g,'')===expected,text());}
+ ]){press('w1C'+seq);check('BUG-024 '+label,resultText()===expected,text());}
  press('w1C');
  // BUG-025: nguồn CASIO và nghiệm toán học ở điểm đầu khác.
  for(const [label,rhs,seed,target]of [['nguồn',4,'2qK',2*Math.PI],['x0=5',4,'5',2*Math.PI],['Continue',2,'2',Math.PI]]){
@@ -179,7 +188,7 @@ try {
  }
  for(const power of [13,30]){
   press('w1Cy0.'+'0'.repeat(power-1)+'1$0$1=');
-  check('BUG-025 tích phân nhỏ '+power,d.querySelector('.math-result')?.textContent.replace(/\s/g,'')===(power===13?'1×10⁻¹³':'1×10⁻³⁰'),text());
+  check('BUG-025 tích phân nhỏ '+power,resultText()===(power===13?'1×10⁻¹³':'1×10⁻³⁰'),text());
  }
  press('w1Cqw21');
  // BUG-027: nghiệm, đổi dạng và dùng lại nghiệm được lưu.
@@ -241,7 +250,7 @@ try {
   ['h','q711=','6.62607015×10⁻³⁴'],['G','q717=','6.6743×10⁻¹¹'],['NA','q743=','6.02214076×10²³'],
   ['F=NAe','q742÷q743÷q723=','1'],['R=NAk','q746÷q743÷q744=','1'],
   ['Ans','q743=CM÷q743=','1'],['STO','q711=J[C[÷q711=','1']
- ]){press('w1C'+seq);check('BUG-044 '+label,d.querySelector('.math-result')?.textContent.replace(/\s/g,'')===expected,text());}
+ ]){press('w1C'+seq);check('BUG-044 '+label,resultText()===expected,text());}
  press('w1C');
  // TABLE032/033/036: pointer events exercise the same UI path as the keys.
  for(const [label,seq,expected]of [
@@ -265,7 +274,7 @@ try {
   ['Normal CD đuôi trái','w72z10=z9=1=0==','1.128512207×10⁻¹⁹'],
   ['Inverse xác suất1e-99','w731Kz99=1=0==','-21.17703601'],
   ['Inverse giữ Ans','w1M=','-21.17703601']
- ]){press(seq);check(label,(d.querySelector('.math-result')?.textContent.replace(/\s/g,'') ?? text().replace(/^(?:P|xInv)=/,''))===expected,text());}
+ ]){press(seq);check(label,(resultText() ?? text().replace(/^(?:P|xInv)=/,''))===expected,text());}
  press('w1C');
  // [ĐÃ XÁC NHẬN 2026-11-07] BUG-045–048: Verify, STO, 199 ký tự.
  press('w1C7J[wx');
@@ -282,9 +291,9 @@ try {
  press('CJC');
  // [TOÁN HỌC 2026-11-07] Họ BUG-049–052: nguyên hàm cho 1/24000.
  press('Cyq([dp0.05[$p[d+0.05[$z15$15=');
- check('Tích phân vùng hẹp khác 0',d.querySelector('.math-result')?.textContent.replace(/\s/g,'')==='4.166666667×10⁻⁵',text());
+ check('Tích phân vùng hẹp khác 0',resultText()==='4.166666667×10⁻⁵',text());
  press('Cyq([dp0.05[$p[d+0.05[$15$z15=');
- check('Tích phân đảo cận vùng hẹp',d.querySelector('.math-result')?.textContent.replace(/\s/g,'')==='-4.166666667×10⁻⁵',text());
+ check('Tích phân đảo cận vùng hẹp',resultText()==='-4.166666667×10⁻⁵',text());
  // [ĐÃ XÁC NHẬN 2026-11-06] BUG-065/066: một dòng giữa nhập và kết quả
  // ở LineI; MathI vẫn đặt kết quả dưới LCD. Đo DOM thật để bắt lỗi CSS.
  for(const mode of ['1','2','3','4']) {

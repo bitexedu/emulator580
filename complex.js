@@ -60,6 +60,7 @@ function complexArgument(a, angleUnit) {
 }
 
 function complexPowInteger(base, exponent) {
+  if (base.re === 0 && base.im === 0 && exponent === 0) throw new EngineError('Math ERROR');
   if (!Number.isInteger(exponent) || exponent <= -1e10 || exponent >= 1e10) {
     throw new EngineError('Math ERROR');
   }
@@ -215,8 +216,7 @@ function evaluateComplexExpression(expr, ansValue, angleUnit, variables, numberF
     if (type === 'SQRT') {
       advance();
       const value = requireReal(parseFunctionArgument());
-      if (value < 0) throw new EngineError('Math ERROR');
-      return complexNumber(Math.sqrt(value), 0);
+      return value < 0 ? complexNumber(0, Math.sqrt(-value)) : complexNumber(Math.sqrt(value), 0);
     }
     if (type === 'CBRT') {
       advance();

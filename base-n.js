@@ -56,7 +56,11 @@ function readBaseNNumber(expr, start, base) {
   for (const c of num) {
     if (base.digits.indexOf(c) < 0) throw new EngineError('Syntax ERROR');
   }
-  const value = baseNDigitsToInt(num, base.radix);
+  let value = baseNDigitsToInt(num, base.radix);
+  if (base.id !== 'dec') {
+    if (value >= BASE_N_WRAP) throw new EngineError('Math ERROR');
+    if (value > BASE_N_MAX) value -= BASE_N_WRAP;
+  }
   // CASIO không nhận literal thập phân 2147483648 dù phép trừ đứng
   // trước có thể làm kết quả cuối về −2147483648: `0−2147483648`
   // báo Math ERROR, còn `0−214748367−1` trả −2147483648. Vì vậy phải
