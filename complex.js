@@ -136,6 +136,7 @@ function tokenizeComplex(expr) {
     }
     if (VARIABLE_NAMES.includes(ch)) { tokens.push({ type: 'VARIABLE', name: ch }); i++; continue; }
     if (ch === 'i') { tokens.push({ type: 'IMAGINARY' }); i++; continue; }
+    if (ch === 'e') { tokens.push({ type: 'EULER' }); i++; continue; }
     if (ch === '+') { tokens.push({ type: 'PLUS' }); i++; continue; }
     if (ch === '-') { tokens.push({ type: 'MINUS' }); i++; continue; }
     if (ch === '×') { tokens.push({ type: 'MUL' }); i++; continue; }
@@ -195,7 +196,7 @@ function evaluateComplexExpression(expr, ansValue, angleUnit, variables, numberF
   }
 
   function isImplicitMultTrigger() {
-    return ['NUMBER', 'ANS', 'VARIABLE', 'IMAGINARY', 'LPAREN', 'SQRT', 'CBRT',
+    return ['NUMBER', 'ANS', 'VARIABLE', 'IMAGINARY', 'EULER', 'LPAREN', 'SQRT', 'CBRT',
       'CONJG', 'ARG', 'ABS', 'REP', 'IMP', 'ROUND', 'INT', 'INTG'].includes(peek());
   }
 
@@ -227,6 +228,7 @@ function evaluateComplexExpression(expr, ansValue, angleUnit, variables, numberF
     }
     if (type === 'ANS') { advance(); return complexNumber(ans.re, ans.im); }
     if (type === 'IMAGINARY') { advance(); return complexNumber(0, 1); }
+    if (type === 'EULER') { advance(); return complexNumber(Math.E, 0); }
     if (type === 'LPAREN') {
       advance();
       const value = parseExpression();
@@ -357,9 +359,9 @@ function evaluateComplexExpression(expr, ansValue, angleUnit, variables, numberF
   return result;
 }
 
-function complexDisplayNumber(value, numberFormat) {
+function complexDisplayNumber(value, numberFormat, allowRadical = true) {
   const radical = simpleComplexRadical(value);
-  if (radical !== null && (!numberFormat || numberFormat.kind === 'norm')) return radical;
+  if (allowRadical && radical !== null && (!numberFormat || numberFormat.kind === 'norm')) return radical;
   return formatNumber(normalizeComplexComponent(value), numberFormat).replace(/^-/, '−');
 }
 
@@ -438,7 +440,7 @@ function formatComplexRect(value, numberFormat, exactComponents, roundedComponen
       return (fraction.num < 0n ? '−' : '') + bigAbs(fraction.num) + '/' + fraction.den;
     }
     return complexDisplayNumber(component, format);
-  } : exactComponents ? complexExactDisplayNumber : complexDisplayNumber;
+  } : exactComponents ? complexExactDisplayNumber : (component, format) => complexDisplayNumber(component, format, false);
   const displayNumber=(component,format)=>preserveSmall && component!==0 && Math.abs(component)<1e-12
     ? formatNumber(component,format).replace(/^-/, '−') : normalDisplay(component,format);
   if (im === 0) return displayNumber(re, numberFormat);

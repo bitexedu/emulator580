@@ -148,7 +148,7 @@ const KEYPAD_ROWS = [
     keys: [
       { label: '0', printedShift: 'Rnd', digit: '0', shift: 'round' },
       { label: '.', printedShift: 'Ran#', printedAlpha: 'RanInt', action: 'dot', shift: 'random', alphaAction: 'random-integer' },
-      { label: '×10ˣ', printedAlpha: 'e', action: 'times10', shift: 'pi', shiftLabel: 'π' },
+      { label: '×10ˣ', alphaAction: 'euler', alphaLabel: 'e', action: 'times10', shift: 'pi', shiftLabel: 'π' },
       { label: 'Ans', printedShift: '%', printedAlpha: 'PreAns', action: 'ans', shift: 'percent', alphaAction: 'preans' },
       { label: '=', cls: 'key-equals', action: 'equals', shift: 'approx', shiftLabel: '≈' }
     ]

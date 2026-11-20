@@ -1,0 +1,441 @@
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-113 bảng phím ALPHA ×10ˣ nhập e (0.97125ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 6÷2(1+2) (2.882583ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 4π÷2π (0.667125ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 12÷2(1+2)+4÷2(1+1) (1.024834ms)
+✔ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 6÷(2(1+2)) (0.926125ms)
+✔ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 6÷2×(1+2) (0.8495ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 8÷2√(4) (0.542542ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 12÷2sin(30) (0.483709ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-115 SHIFT ENG lần đầu 123 (0.268834ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-115 SHIFT ENG lần đầu 12345 (0.245792ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-115 SHIFT ENG lần đầu 0.000123 (0.181459ms)
+✖ BUG-115 ENG thường, âm, số 0 và chế độ ký hiệu giữ giá trị (0.249709ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-116 LineI phép chia 1÷5 (0.380708ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-116 LineI phép chia 1÷3 (0.180375ms)
+✔ [ĐÃ XÁC NHẬN 2026-11-20] BUG-116 phân số nhập trực tiếp vẫn ra phân số; Ans giữ chính xác (0.840333ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-117 S⇔D số phức ra số thập phân và quay lại căn (0.859208ms)
+✖ BUG-117 chuyển cả hai thành phần và không đổi giá trị/Ans (0.40025ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-118 cubic đối xứng sau tịnh tiến giữ dạng căn (2.166667ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-119 cubic d=0: √2, −√2, 0 (0.164167ms)
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-119 đối chứng 1, −2, 0 và cubic tổng quát vẫn xuất thập phân (0.56875ms)
+✖ BUG-118/119 không gán đáp số theo hệ số: nhân, tịnh tiến, nghiệm kép và kiểm phần dư (4.578083ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 3
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.597416
+
+✖ failing tests:
+
+test at bugs-1911.test.js:17:1
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-113 bảng phím ALPHA ×10ˣ nhập e (0.97125ms)
+  evalmachine.<anonymous>:265
+  buildKeypad(document.getElementById('keypad'));
+              ^
+  
+  ReferenceError: document is not defined
+      at evalmachine.<anonymous>:265:13
+      at Script.runInContext (node:vm:149:12)
+      at Object.runInContext (node:vm:301:6)
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:18:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at bugs-1911.test.js:28:4
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 6÷2(1+2) (2.882583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '6÷2(1+2)'
+  - '6÷(2(1+2))'
+       ^
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:30:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '6÷2(1+2)',
+    expected: '6÷(2(1+2))',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:28:4
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 4π÷2π (0.667125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '4π÷2π' !== '4π÷(2π)'
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:30:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '4π÷2π',
+    expected: '4π÷(2π)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:28:4
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 12÷2(1+2)+4÷2(1+1) (1.024834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '12÷2(1+2)+4÷2(1+1)'
+  - '12÷(2(1+2))+4÷(2(1+1))'
+        ^
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:30:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '12÷2(1+2)+4÷2(1+1)',
+    expected: '12÷(2(1+2))+4÷(2(1+1))',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:28:4
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 8÷2√(4) (0.542542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '8÷2√(4)'
+  - '8÷(2√(4))'
+       ^
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:30:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '8÷2√(4)',
+    expected: '8÷(2√(4))',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:28:4
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-114 12÷2sin(30) (0.483709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '12÷2sin(30)'
+  - '12÷(2sin(30))'
+        ^
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:30:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '12÷2sin(30)',
+    expected: '12÷(2sin(30))',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:36:3
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-115 SHIFT ENG lần đầu 123 (0.268834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '123×10⁰'
+  - '0.123×10³'
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:38:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '123×10⁰',
+    expected: '0.123×10³',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:36:3
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-115 SHIFT ENG lần đầu 12345 (0.245792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '12.345×10³'
+  - '0.012345×10⁶'
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:38:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '12.345×10³',
+    expected: '0.012345×10⁶',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:36:3
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-115 SHIFT ENG lần đầu 0.000123 (0.181459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '123×10⁻⁶'
+  - '0.123×10⁻³'
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:38:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '123×10⁻⁶',
+    expected: '0.123×10⁻³',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:42:1
+✖ BUG-115 ENG thường, âm, số 0 và chế độ ký hiệu giữ giá trị (0.249709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '−123×10⁰'
+  - '-0.123×10³'
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:44:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '−123×10⁰',
+    expected: '-0.123×10³',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:47:70
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-116 LineI phép chia 1÷5 (0.380708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   den: '5',
+  +   negative: false,
+  +   num: '1'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:49:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { negative: false, num: '1', den: '5' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:47:70
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-116 LineI phép chia 1÷3 (0.180375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   den: '3',
+  +   negative: false,
+  +   num: '1'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:49:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { negative: false, num: '1', den: '3' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:57:1
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-117 S⇔D số phức ra số thập phân và quay lại căn (0.859208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2√3+2i'
+  - '3.464101615+2i'
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:59:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2√3+2i',
+    expected: '3.464101615+2i',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:62:1
+✖ BUG-117 chuyển cả hai thành phần và không đổi giá trị/Ans (0.40025ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '√2+√3i'
+  - '1.414213562+1.732050808i'
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:64:33)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '√2+√3i',
+    expected: '1.414213562+1.732050808i',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:69:1
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-118 cubic đối xứng sau tịnh tiến giữ dạng căn (2.166667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 3
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:70:41)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:75:1
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-119 cubic d=0: √2, −√2, 0 (0.164167ms)
+  SyntaxError: Cannot convert 13684555315672042e-48 to a BigInt
+      at BigInt (<anonymous>)
+      at fractionFromDecimalString (engine.js:1015:28)
+      at polishRealRoot (equation.js:545:54)
+      at equation.js:613:17
+      at Array.forEach (<anonymous>)
+      at solvePolynomialNumeric (equation.js:611:9)
+      at solveEquation (equation.js:325:7)
+      at solve (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:67:55)
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:76:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+
+test at bugs-1911.test.js:79:1
+✖ [ĐÃ XÁC NHẬN 2026-11-20] BUG-119 đối chứng 1, −2, 0 và cubic tổng quát vẫn xuất thập phân (0.56875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   -2,
+      1,
+  -   -2,
+      0,
+  +   -1.2152504370215302,
+  +   0.5485837703548635
+    ]
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:80:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ -2, 1, 0, -1.2152504370215302, 0.5485837703548635 ],
+    expected: [ 1, -2, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at bugs-1911.test.js:83:1
+✖ BUG-118/119 không gán đáp số theo hệ số: nhân, tịnh tiến, nghiệm kép và kiểm phần dư (4.578083ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(Math.abs(coefficients.reduce((v,a)=>v*x+a,0))<1e-9)
+  
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/bugs-1911.test.js:86:87)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

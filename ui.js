@@ -3501,6 +3501,7 @@ const ACTIONS = {
 
 // Chức năng của nhãn chữ ĐỎ (ALPHA) không phải tên biến A-F.
 const ALPHA_ACTIONS = {
+  euler: () => engine.inputFunction('e'),
   'recurring-decimal': () => engine.inputRecurringDecimal(),
   undo: () => engine.undoEdit(),
   'remainder-division': () => engine.inputRemainderDivision(),

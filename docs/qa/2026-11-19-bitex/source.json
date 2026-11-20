@@ -1,0 +1,128 @@
+{
+  "source": "Casio580VNX-Phieu-bao-loi-19.11.26.xlsx",
+  "sha256": "0206fd14edca07ba30d535513b48d37f688605c6c317666a7f98a3b88c7649fd",
+  "sheet": "Báo lỗi",
+  "range": "A4:L10",
+  "count": 7,
+  "rows": [
+    {
+      "row": 4,
+      "cells": {
+        "A4": "BUG-113",
+        "B4": "19/11/2026",
+        "C4": "2026.11.18-qa.2",
+        "D4": "w1 Phép tính thường",
+        "E4": "Phím ALPHA ×10ˣ không nhập được hằng số e",
+        "F4": "MENU 1, phím ALPHA, phím ×10ˣ, phím =",
+        "G4": "e = 2.718281828",
+        "H4": "Không nhập được gì (màn hình trống); ln(e) báo Syntax ERROR",
+        "I4": "",
+        "J4": "Nặng — sai kết quả hoặc không dùng được",
+        "K4": "Mới",
+        "L4": "Theo HDSD mục Số Pi, cơ số e. Ảnh hưởng mọi phép tính có e, ví dụ ∫(ln x, 1, e)."
+      }
+    },
+    {
+      "row": 5,
+      "cells": {
+        "A5": "BUG-114",
+        "B5": "19/11/2026",
+        "C5": "2026.11.18-qa.2",
+        "D5": "w1 Phép tính thường",
+        "E5": "Không hiển thị ngoặc của phép nhân ngầm sau khi bấm =",
+        "F5": "MENU 1, nhập 6 ÷ 2 ( 1 + 2 ), phím =",
+        "G5": "Biểu thức đổi thành 6÷(2(1+2)), kết quả 1",
+        "H5": "Biểu thức vẫn là 6÷2(1+2), kết quả 1",
+        "I5": "",
+        "J5": "Nhẹ — chữ, màu, khoảng cách",
+        "K5": "Mới",
+        "L5": "Tương tự 4π÷2π: giả lập Windows hiện 4π÷(2π). Kết quả đúng, chỉ khác hiển thị."
+      }
+    },
+    {
+      "row": 6,
+      "cells": {
+        "A6": "BUG-115",
+        "B6": "19/11/2026",
+        "C6": "2026.11.18-qa.2",
+        "D6": "w1 Phép tính thường",
+        "E6": "SHIFT ENG (←) không dịch dấu thập phân sang trái",
+        "F6": "MENU 1, nhập 123, phím =, phím SHIFT, phím ENG",
+        "G6": "0.123×10³",
+        "H6": "123×10⁰",
+        "I6": "",
+        "J6": "Vừa — hiển thị sai, vẫn dùng được",
+        "K6": "Mới",
+        "L6": "Theo HDSD mục Dùng ký pháp kỹ thuật, ví dụ 2."
+      }
+    },
+    {
+      "row": 7,
+      "cells": {
+        "A7": "BUG-116",
+        "B7": "19/11/2026",
+        "C7": "2026.11.18-qa.2",
+        "D7": "SETUP",
+        "E7": "LineI/LineO: kết quả hiện phân số thay vì số thập phân",
+        "F7": "SHIFT MENU, phím 1, phím 3 (LineI/LineO), AC, nhập 1 ÷ 5, phím =, phím S⇔D",
+        "G7": "= ra 0.2; bấm S⇔D ra 1⌟5",
+        "H7": "= ra 1⌟5; bấm S⇔D ra 0.2 (ngược thứ tự)",
+        "I7": "",
+        "J7": "Vừa — hiển thị sai, vẫn dùng được",
+        "K7": "Mới",
+        "L7": "Theo HDSD mục Chuyển kết quả tính toán, ví dụ 4."
+      }
+    },
+    {
+      "row": 8,
+      "cells": {
+        "A8": "BUG-117",
+        "B8": "19/11/2026",
+        "C8": "2026.11.18-qa.2",
+        "D8": "w2 Số phức",
+        "E8": "S⇔D không đổi kết quả số phức sang số thập phân",
+        "F8": "MENU 2, nhập 2 × ( √3 ▶ + i ), phím =, phím S⇔D",
+        "G8": "= ra 2√3+2i; S⇔D ra 3.464101615+2i",
+        "H8": "S⇔D vẫn giữ 2√3+2i",
+        "I8": "",
+        "J8": "Vừa — hiển thị sai, vẫn dùng được",
+        "K8": "Mới",
+        "L8": "Theo HDSD mục Tính toán số phức, ví dụ 1."
+      }
+    },
+    {
+      "row": 9,
+      "cells": {
+        "A9": "BUG-118",
+        "B9": "19/11/2026",
+        "C9": "2026.11.18-qa.2",
+        "D9": "w9 Giải phương trình",
+        "E9": "Nghiệm phương trình bậc 3 không hiện dạng căn",
+        "F9": "MENU 9, phím 2, phím 3, nhập 1 = 3 = 0 = -2 =, phím =",
+        "G9": "x₁ = −1−√3; x₂ = −1+√3; x₃ = −1",
+        "H9": "x₁ = −2.732050808; x₂ = 0.7320508076; x₃ = −1",
+        "I9": "",
+        "J9": "Vừa — hiển thị sai, vẫn dùng được",
+        "K9": "Mới",
+        "L9": "Theo HDSD mục Tính toán phương trình, ví dụ 5 (x³+3x²−2=0)."
+      }
+    },
+    {
+      "row": 10,
+      "cells": {
+        "A10": "BUG-119",
+        "B10": "19/11/2026",
+        "C10": "2026.11.18-qa.2",
+        "D10": "w9 Giải phương trình",
+        "E10": "Phương trình bậc 3 có hệ số d = 0 báo Math ERROR",
+        "F10": "MENU 9, phím 2, phím 3, nhập 1 = 0 = -2 = 0 =, phím =",
+        "G10": "x₁ = √2 (các nghiệm √2, −√2, 0)",
+        "H10": "Math ERROR",
+        "I10": "",
+        "J10": "Nặng — sai kết quả hoặc không dùng được",
+        "K10": "Mới",
+        "L10": "Phương trình x³ − 2x = 0."
+      }
+    }
+  ]
+}

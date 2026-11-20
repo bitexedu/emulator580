@@ -243,9 +243,10 @@ function degenerateMessage(matrix, unknowns, width) {
 // x²−2x+1=0 chỉ có MỘT màn hình nghiệm, nhãn "x=" trần (không phải x₁/x₂),
 // rồi mới tới hai màn hình cực trị.
 function solveQuadratic(values) {
-  const a = coefficientToFraction(values[0]);
-  const b = coefficientToFraction(values[1]);
-  const c = coefficientToFraction(values[2]);
+  return solveQuadraticFractions(values.map(coefficientToFraction));
+}
+
+function solveQuadraticFractions([a, b, c]) {
 
   // a = 0 thì không còn là phương trình bậc hai.
   if (fracIsZero(a)) {
@@ -542,8 +543,11 @@ function isRealRoot(z) {
 function polishRealRoot(coeffs, derivative, start) {
   let x = start;
   for (let i = 0; i < 30; i++) {
-    const fx = fracToNumber(polyEvalFraction(coeffs, fractionFromDecimalString(String(x))));
-    const dx = fracToNumber(polyEvalFraction(derivative, fractionFromDecimalString(String(x))));
+    // String(x) có thể là 1.36e-32 gần nghiệm 0; bộ đọc literal thập phân
+    // không nhận e-32. Giữ nguyên đầy đủ giá trị qua bộ đổi số hữu tỉ chung.
+    const argument = roundedNumberFraction(x);
+    const fx = fracToNumber(polyEvalFraction(coeffs, argument));
+    const dx = fracToNumber(polyEvalFraction(derivative, argument));
     if (dx === 0 || !Number.isFinite(fx) || !Number.isFinite(dx)) break;
     const next = x - fx / dx;
     if (!Number.isFinite(next)) break;
@@ -596,11 +600,46 @@ function rationalRootOrNull(coeffs, value) {
 // hai dạng mới cho kết quả dạng SỐ:
 //   { form: 'decimal', value }                  — nghiệm thực không hữu tỉ
 //   { form: 'complexDecimal', re, im }          — nghiệm phức dạng số
+// Hai trường hợp đại số CASIO giữ căn (đã bấm 20/11/2026), không nhận
+// căn bằng cách đoán từ xấp xỉ. Cubic tổng quát vẫn dùng đường số cũ.
+function exactCubicSpecialRoots([a,b,c,d]) {
+  const zero = { form:'fraction', fraction:ZERO_FRACTION };
+  if(fracIsZero(d)) {
+    const quadratic = solveQuadraticFractions([a,b,c]);
+    // Khi d=0 CASIO liệt kê nghiệm của ax²+bx+c trước, rồi nghiệm 0.
+    return quadratic.some(r=>r.form==='fraction' && fracIsZero(r.fraction)) ? quadratic : [...quadratic,zero];
+  }
+  const f = n => ({num:BigInt(n),den:1n});
+  const qNumerator = fracAdd(fracSub(fracMul(f(2),fracMul(fracMul(b,b),b)),fracMul(f(9),fracMul(fracMul(a,b),c))),fracMul(f(27),fracMul(fracMul(a,a),d)));
+  if(!fracIsZero(qNumerator))return null;
+  const center = fracDiv(fracNeg(b),fracMul(f(3),a));
+  const p = fracDiv(fracSub(fracMul(f(3),fracMul(a,c)),fracMul(b,b)),fracMul(f(3),fracMul(a,a)));
+  // x = y − b/(3a), y³+py = 0, chứng minh bằng phân số chính xác.
+  const shifted = solveQuadraticFractions([f(1),ZERO_FRACTION,p]).map(root=>{
+    if(root.form==='fraction')return {...root,fraction:fracAdd(root.fraction,center)};
+    if(root.form==='surd')return {...root,surd:surdAdd(root.surd,surdFromFraction(center))};
+    return {...root,re:surdAdd(root.re,surdFromFraction(center))};
+  });
+  const middle={form:'fraction',fraction:center};
+  if(fracIsZero(p))return [middle];
+  return p.num<0n ? [shifted[1],shifted[0],middle] : [middle,...shifted];
+}
+
 function solvePolynomialNumeric(degree, values) {
   const coeffs = [];
   for (let i = 0; i <= degree; i++) coeffs.push(coefficientToFraction(values[i]));
   // a = 0 thì không còn là phương trình bậc đó nữa.
   if (fracIsZero(coeffs[0])) throw new EngineError('Math ERROR');
+
+  if(degree===3) {
+    try {
+      const exact=exactCubicSpecialRoots(coeffs);
+      if(exact)return exact;
+    } catch(unsupported) {
+      // Căn vượt phạm vi biểu diễn: đường số vẫn phải giải phương trình.
+      if(!(unsupported instanceof EngineError))throw unsupported;
+    }
+  }
 
   const squarefree = polySquarefree(coeffs);
   const derivative = polyDerivative(coeffs);

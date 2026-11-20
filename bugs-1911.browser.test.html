@@ -1,0 +1,55 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra phiếu BITEX 19/11</title>
+<style>body{font:15px/1.5 system-ui;margin:20px}iframe{width:390px;height:844px;border:1px solid #ccc}main{display:flex;gap:20px}pre{white-space:pre-wrap;max-width:700px}button{padding:12px}</style>
+<h1>Phiếu 19/11/2026 — BUG-113–119</h1><button id="run">Chạy kiểm tra</button><p id="summary"></p><main><pre id="results"></pre><iframe title="Máy tính kiểm thử"></iframe></main>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('#results'),summary=document.querySelector('#summary');
+const params=new URLSearchParams(location.search),target=new URL(params.get('app')||'index.html',location.href);
+if(target.origin!==location.origin)throw Error('Chỉ kiểm cùng origin');frame.src=target.href;
+for(const axis of ['width','height']){const size=Number(params.get(axis));if(size>=280&&size<=1600)frame.style[axis]=size+'px';}
+document.querySelector('#run').onclick=async()=>{
+ let passed=0,failed=0,d=frame.contentDocument;out.textContent='';
+ const check=(label,ok,actual)=>{out.textContent+=(ok?'PASS ':'FAIL ')+label+(ok?'':' — '+actual)+'\n';ok?passed++:failed++;};
+ const map={q:'SHIFT',Q:'ALPHA',w:'MENU',C:'AC',s:'√',d:'x²',z:'(-)',i:'ENG',K:'×10ˣ',p:'−',R:'▼',U:'▲',$:'▶',n:'S⇔D',a:'□/□',L:'ln',j:'∫dx',x:'x',M:'Ans'};
+ const press=seq=>{for(const k of seq){const el=[...d.querySelectorAll('.key')].find(el=>el.getAttribute('aria-label')===(map[k]||k));if(!el)throw Error('Thiếu phím '+k);el.click();}};
+ // Nét căn là SVG, không có textContent; đọc trên bản sao để kiểm cả ký
+ // hiệu mà không sửa màn hình. Chuẩn hóa hai mã dấu trừ khi so chữ.
+ const read=el=>{if(!el)return '';const copy=el.cloneNode(true);copy.querySelectorAll('.radical-copy-symbol').forEach(n=>n.remove());copy.querySelectorAll('.radical-sign').forEach(n=>n.textContent='√');return copy.textContent.replace(/[\s|]/g,'').replace(/−/g,'-');};
+ const text=()=>read(d.querySelector('#screen'));
+ const result=()=>read(d.querySelector('.screen-line-result'));
+ const expression=()=>read(d.querySelector('.screen-line-expr'));
+ const reload=()=>new Promise(resolve=>{frame.onload=()=>{d=frame.contentDocument;resolve();};frame.contentWindow.location.reload();});
+ try{
+  await d.fonts.ready;press('Cq93=CqwU11w1C');
+  press('QK=');check('113 ALPHA ×10ˣ = e',result()==='2.718281828',text());
+  press('CLQK)=');check('113 ln(e) = 1',result()==='1',text());
+  press('C2QK=');check('113 nhân ngầm 2e',result()==='5.436563657',text());
+  press('CjLx)$1$QK=');check('113 tích phân ln(x) từ 1 đến e',Math.abs(Number(result())-1)<1e-8,text());
+  press('C6÷2(1+2)');check('114 chưa = không tự thêm ngoặc',text().includes('6÷2(1+2)'),text());
+  press('=');check('114 sau = hiện 6÷(2(1+2))',expression()==='6÷(2(1+2))',text());check('114 kết quả vẫn bằng 1',result()==='1',text());
+  press('C4qK÷2qK=');check('114 π: 4π÷(2π)',expression()==='4π÷(2π)'&&result()==='2',text());
+  press('C6÷2×(1+2)=');check('114 nhân tường minh vẫn bằng 9',expression()==='6÷2×(1+2)'&&result()==='9',text());
+  press('C8÷2s4$=');check('114 mẫu có căn và không làm hỏng mẫu hai chiều',expression()==='8÷(2√4)'&&result()==='2',text());
+  press('C123=qi');check('115 SHIFT ENG lần đầu',result()==='0.123×103',text());
+  press('i');check('115 ENG trở lại',result()==='123×100',text());press('qi');check('115 dịch ngược lần nữa',result()==='0.123×103',text());
+  press('qw13C1÷5=');check('116 LineO phép chia ra 0.2',result()==='0.2',text());
+  press('n');check('116 S⇔D ra 1┘5',result()==='1┘5',text());
+  press('C1a5=');check('116 phím phân số giữ 1┘5',result()==='1┘5',text());
+  press('CM=');check('116 Ans từ phân số giữ phân số',result()==='1┘5',text());
+  await reload();await d.fonts.ready;press('CM=');check('116 tải lại vẫn giữ nguồn phân số',result()==='1┘5',text());
+  press('C1÷5=CM=');check('116 Ans từ phép chia giữ số thập phân',result()==='0.2',text());
+  press('C0.1+0.2=');check('116 số thập phân không đổi thành phân số',result()==='0.3',text());
+  press('qw11w2C2×(s3$+i)=');check('117 ban đầu là căn 2√3+2i',result()==='2√3+2i',text());
+  press('n');check('117 S⇔D ra 3.464101615+2i',result()==='3.464101615+2i',text());
+  press('n');check('117 S⇔D quay lại căn',result()==='2√3+2i',text());
+  press('q=');check('117 SHIFT = ra thập phân',result()==='3.464101615+2i',text());
+  press('w9231=3=0=z2==');check('118 x₁ = −1−√3',result()==='-1-√3',text());
+  press('n');check('118 S⇔D của x₁',result()==='-2.732050808',text());press('n=');
+  check('118 x₂ = −1+√3',result()==='-1+√3',text());press('=');check('118 x₃ = −1',result()==='-1',text());
+  press('w9231=0=z2=0==');check('119 x₁ = √2 không Math ERROR',result()==='√2',text());
+  press('=');check('119 x₂ = −√2',result()==='-√2',text());press('=');check('119 x₃ = 0',result()==='0',text());
+  press('w9231=1=z2=0==');check('119 đối chứng x₁ = 1',result()==='1',text());press('=');check('119 đối chứng x₂ = −2',result()==='-2',text());press('=');check('119 đối chứng x₃ = 0',result()==='0',text());
+  press('w1C');check('LCD không có thông báo lỗi cuối nhóm',!text().includes('ERROR'),text());
+ }catch(error){check('Thực thi kiểm tra',false,error.stack||String(error));}
+ summary.textContent=`${passed} PASS · ${failed} FAIL`;summary.dataset.done='true';
+};
+</script></html>

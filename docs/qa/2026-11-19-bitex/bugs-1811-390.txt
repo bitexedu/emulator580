@@ -1,0 +1,40 @@
+PASS BUG-094 căn bình phương
+PASS BUG-095 Verify
+PASS BUG-096 0^0 Math ERROR
+PASS BUG-097 dưới 10^-99
+PASS BUG-097 Calculate biến thể C1Kz99×0.5=
+PASS BUG-097 Calculate biến thể C(1Kz50)d×0.1=
+PASS BUG-097 Complex dưới miền C1Kz99÷10=
+PASS BUG-097 Complex dưới miền C1Kz99×0.5=
+PASS BUG-097 Complex dưới miền C(1Kz50)d×0.1=
+PASS BUG-097 Complex dưới miền C1Kz99÷10×1K10=
+PASS BUG-097 Complex giữ biên 10^-99
+PASS BUG-097 Complex giữ thành phần 10^-13i
+PASS BUG-097 Complex chỉ bỏ thành phần underflow
+PASS BUG-097 Complex Ans không phục hồi số underflow
+PASS BUG-097 Complex A không phục hồi số underflow
+PASS Complex tràn số ở bước trung gian
+PASS Complex giữ đúng biên trên
+PASS BUG-098 đủ định trị và số mũ
+PASS BUG-098 không tràn mép LCD
+PASS BUG-099 SHIFT = ra thập phân
+PASS BUG-100 Fix 2
+PASS BUG-101 Sci 3
+PASS BUG-102 Norm 1
+PASS BUG-103 Ratio √2
+PASS BUG-104 Hex FFFFFFFF -> Dec
+PASS BUG-105 phân số ô chọn 2┘3
+PASS BUG-105 lưới gọn
+PASS BUG-106 UnitV dòng chọn
+PASS BUG-107 phân số phức xếp tầng
+PASS BUG-108 căn âm Complex
+PASS BUG-109 phép đầu
+PASS BUG-109 phép sau
+PASS BUG-109 hết Disp ở phép cuối
+PASS BUG-109 chạy lại từ đầu và hiện Disp
+PASS BUG-110 Ans giữ phân số qua tải lại
+PASS BUG-110 A giữ qua tải lại
+PASS BUG-110 SETUP Radian giữ qua tải lại
+PASS BUG-111 10 mức hợp lệ
+PASS BUG-111 11 mức Stack ERROR
+PASS BUG-112 thông báo Việt
