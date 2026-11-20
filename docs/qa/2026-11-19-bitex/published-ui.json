@@ -1,0 +1,117 @@
+{
+  "version": "Phiên bản 2026.11.20-qa.1 · 1a99054",
+  "checks": [
+    {
+      "label": "113 e",
+      "pass": true,
+      "expected": "2.718281828",
+      "expression": "e",
+      "result": "2.718281828",
+      "screen": "e2.718281828"
+    },
+    {
+      "label": "113 ln(e)",
+      "pass": true,
+      "expected": "1",
+      "expression": "ln(e)",
+      "result": "1",
+      "screen": "ln(e)1"
+    },
+    {
+      "label": "114 phép nhân ngầm",
+      "pass": true,
+      "expected": "1",
+      "expression": "6÷(2(1+2))",
+      "result": "1",
+      "screen": "6÷(2(1+2))1"
+    },
+    {
+      "label": "115 SHIFT ENG",
+      "pass": true,
+      "expected": "0.123×103",
+      "expression": "123",
+      "result": "0.123×103",
+      "screen": "1230.123×103"
+    },
+    {
+      "label": "116 LineI phép chia",
+      "pass": true,
+      "expected": "0.2",
+      "expression": "1÷5",
+      "result": "0.2",
+      "screen": "1÷50.2"
+    },
+    {
+      "label": "116 S⇔D",
+      "pass": true,
+      "expected": "1┘5",
+      "expression": "1÷5",
+      "result": "1┘5",
+      "screen": "1÷51┘5"
+    },
+    {
+      "label": "117 số phức",
+      "pass": true,
+      "expected": "2√3+2i",
+      "expression": "2×(√3+i)",
+      "result": "2√3+2i",
+      "screen": "2×(√3+i)2√3+2i"
+    },
+    {
+      "label": "117 S⇔D",
+      "pass": true,
+      "expected": "3.464101615+2i",
+      "expression": "2×(√3+i)",
+      "result": "3.464101615+2i",
+      "screen": "2×(√3+i)3.464101615+2i"
+    },
+    {
+      "label": "118 x1",
+      "pass": true,
+      "expected": "-1-√3",
+      "expression": "ax³+bx²+cx+d=0",
+      "result": "-1-√3",
+      "screen": "ax³+bx²+cx+d=0x₁=−1−√3"
+    },
+    {
+      "label": "118 x2",
+      "pass": true,
+      "expected": "-1+√3",
+      "expression": "ax³+bx²+cx+d=0",
+      "result": "-1+√3",
+      "screen": "ax³+bx²+cx+d=0x₂=−1+√3"
+    },
+    {
+      "label": "118 x3",
+      "pass": true,
+      "expected": "-1",
+      "expression": "ax³+bx²+cx+d=0",
+      "result": "-1",
+      "screen": "ax³+bx²+cx+d=0x₃=−1"
+    },
+    {
+      "label": "119 x1",
+      "pass": true,
+      "expected": "√2",
+      "expression": "ax³+bx²+cx+d=0",
+      "result": "√2",
+      "screen": "ax³+bx²+cx+d=0x₁=√2"
+    },
+    {
+      "label": "119 x2",
+      "pass": true,
+      "expected": "-√2",
+      "expression": "ax³+bx²+cx+d=0",
+      "result": "-√2",
+      "screen": "ax³+bx²+cx+d=0x₂=−√2"
+    },
+    {
+      "label": "119 x3",
+      "pass": true,
+      "expected": "0",
+      "expression": "ax³+bx²+cx+d=0",
+      "result": "0",
+      "screen": "ax³+bx²+cx+d=0x₃=0"
+    }
+  ]
+}

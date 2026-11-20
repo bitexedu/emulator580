@@ -1,0 +1,171 @@
+{
+  "version": "2026.11.20-qa.1",
+  "commit": "1a990542225aa7c4fe8927b7323e81322da26ec5",
+  "cache": "f00bf865ce6ae056",
+  "deployId": "6afff80107fffed38d803654",
+  "metadataMatches": true,
+  "filesMatched": 36,
+  "checks": [
+    {
+      "path": "index.html",
+      "same": false
+    },
+    {
+      "path": "manifest.webmanifest",
+      "same": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "same": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "same": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "same": true
+    },
+    {
+      "path": "style.css",
+      "same": true
+    },
+    {
+      "path": "device.css",
+      "same": true
+    },
+    {
+      "path": "assets/lcd-numerals.ttf",
+      "same": true
+    },
+    {
+      "path": "assets/lcd-text.ttf",
+      "same": true
+    },
+    {
+      "path": "feedback.css",
+      "same": true
+    },
+    {
+      "path": "assets/device-face.svg",
+      "same": true
+    },
+    {
+      "path": "engine.js",
+      "same": true
+    },
+    {
+      "path": "complex.js",
+      "same": true
+    },
+    {
+      "path": "matrix.js",
+      "same": true
+    },
+    {
+      "path": "vector.js",
+      "same": true
+    },
+    {
+      "path": "verify.js",
+      "same": true
+    },
+    {
+      "path": "coefficient-editor.js",
+      "same": true
+    },
+    {
+      "path": "ratio.js",
+      "same": true
+    },
+    {
+      "path": "equation.js",
+      "same": true
+    },
+    {
+      "path": "inequality.js",
+      "same": true
+    },
+    {
+      "path": "statistics.js",
+      "same": true
+    },
+    {
+      "path": "distribution.js",
+      "same": true
+    },
+    {
+      "path": "base-n.js",
+      "same": true
+    },
+    {
+      "path": "table.js",
+      "same": true
+    },
+    {
+      "path": "keypad.js",
+      "same": true
+    },
+    {
+      "path": "touch.js",
+      "same": true
+    },
+    {
+      "path": "ui.js",
+      "same": true
+    },
+    {
+      "path": "bridge.js",
+      "same": true
+    },
+    {
+      "path": "keyboard.js",
+      "same": true
+    },
+    {
+      "path": "feedback.js",
+      "same": true
+    },
+    {
+      "path": "app.js",
+      "same": true
+    },
+    {
+      "path": "feedback-success.html",
+      "same": true
+    },
+    {
+      "path": "_headers",
+      "configurationOnly": true
+    },
+    {
+      "path": "robots.txt",
+      "same": true
+    },
+    {
+      "path": "sw.js",
+      "same": true
+    },
+    {
+      "path": "assets/menu-tiles.svg",
+      "same": true
+    },
+    {
+      "path": "assets/device-face-blue.svg",
+      "same": true
+    },
+    {
+      "path": "assets/device-face-pink.svg",
+      "same": true
+    }
+  ],
+  "assetFailures": [],
+  "normalizedHtmlMatches": true,
+  "netlifyFormNormalizationOnly": true,
+  "browserVersionConfirmed": true,
+  "publishedUiChecks": 14,
+  "publishedUiFailures": 0,
+  "remoteBranch": "codex/bugs-1911",
+  "deployed": true,
+  "mainMerged": false
+}

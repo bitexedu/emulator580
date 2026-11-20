@@ -28,6 +28,17 @@ Chi tiết/bằng chứng: [hồ sơ phiếu 19/11](qa/2026-11-19-bitex/README.m
 
 Không xóa nợ dự án: 45 pending/355 known divergences là phần kế thừa ngoài phiếu mới. Kiểm tra trên Mac và cảm ứng tổng hợp chưa thay kiểm tra điện thoại vật lý. Giữ nguyên xác nhận BUG-097 của người dùng.
 
-## Phát hành tiếp theo
+## Đã phát hành
 
-Đóng gói **2026.11.20-qa.1** từ commit đã kiểm chứng, push nhánh BITEX và cập nhật web https://bitex-calculator-beta.netlify.app/ rồi kiểm SHA-256/phiên bản và thao tác sau phát hành. Bản đang công khai trước bước này vẫn là qa.2 ngày 18/11. PWA cần mở ⋯ -> Cập nhật phiên bản mới để nhận đúng bản.
+Web: **2026.11.20-qa.1 · 1a99054** tại https://bitex-calculator-beta.netlify.app/.
+Commit mã nguồn: `1a990542225aa7c4fe8927b7323e81322da26ec5`, đã push nhánh `codex/bugs-1911`; không ghép main.
+Netlify deploy `6afff80107fffed38d803654` Published lúc 14:34 ngày20/11; cache `f00bf865ce6ae056`.
+Metadata công khai khớp; 36 tệp công khai khớp SHA-256; HTML chỉ khác chuẩn hóa Forms. Gói đóng dấu phiên bản đạt35/35; sau phát hành bấm lại14 kiểm tra đủ7 lỗi, tất cả đạt.
+Đã kiểm đường nâng cấp PWA từqa.2 qua ⋯ -> Kiểm tra cập nhật -> Cập nhật phiên bản mới.
+
+Chi tiết: [mốc phát hành](qa/2026-11-19-bitex/RELEASE.md), [PDF đối chiếu](qa/2026-11-19-bitex/BAO-CAO-SUA-LOI-19-11-2026.pdf).
+Tiếp theo: BITEX nghiệm thu trên đúng mã bản trên, nhất là điện thoại vật lý; phản hồi kèm chuỗi phím và ảnh/mã phiên bản. Không tự đóng45 pending/355 khác biệt kế thừa.
+
+## Đồng bộ hồ sơ sau phát hành
+
+Mã nguồn `1a99054` đã xác nhận trên GitHub; web đã Published và kiểm lại đạt. Commit hồ sơ phát hành/PDF mới nhất còn ở máy, chưa push: điều khiển cửa sổ GitHub Desktop mất kết nối sau lần push mã nguồn. Git HTTPS trên máy chưa có xác thực dùng được; SSH chưa có host key đã được xác nhận, không thay cấu hình bảo mật để vượt qua. Không cần sửa hoặc triển khai lại mã nguồn; lần kết nối GitHub Desktop tiếp theo chỉ push phần hồ sơ còn đi trước origin.
