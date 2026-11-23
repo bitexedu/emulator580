@@ -1,0 +1,4 @@
+LOG Đã chạy xong toàn bộ test.
+---
+Tổng assert: 4668 | FAIL: 0
+Engine isolation: 5 checks | 0 FAIL

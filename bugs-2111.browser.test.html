@@ -1,0 +1,43 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra phiếu BITEX 21/11</title>
+<style>body{font:15px/1.5 system-ui;margin:20px}iframe{width:390px;height:844px;border:1px solid #ccc}main{display:flex;gap:20px}pre{white-space:pre-wrap;max-width:700px}button{padding:12px}</style>
+<h1>Phiếu 21/11/2026 - BUG-120–122</h1><button id="run">Chạy kiểm tra</button><p id="summary"></p><main><pre id="results"></pre><iframe title="Máy tính kiểm thử"></iframe></main>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('#results'),summary=document.querySelector('#summary');
+const params=new URLSearchParams(location.search),target=new URL(params.get('app')||'index.html',location.href);
+if(target.origin!==location.origin)throw Error('Chỉ kiểm cùng origin');frame.src=target.href;
+for(const axis of ['width','height']){const size=Number(params.get(axis));if(size>=280&&size<=1600)frame.style[axis]=size+'px';}
+document.querySelector('#run').onclick=async()=>{
+ let passed=0,failed=0,d=frame.contentDocument;out.textContent='';
+ const check=(label,ok,actual)=>{out.textContent+=(ok?'PASS ':'FAIL ')+label+(ok?'':' — '+actual)+'\n';ok?passed++:failed++;};
+ const map={q:'SHIFT',Q:'ALPHA',w:'MENU',C:'AC',z:'(-)',K:'×10ˣ',M:'Ans',U:'▲',T:'OPTN',J:'STO',l:'log▫',$:'▶'};
+ const press=seq=>{for(const k of seq){const el=[...d.querySelectorAll('.key')].find(el=>el.getAttribute('aria-label')===(map[k]||k));if(!el)throw Error('Thiếu phím '+k);el.click();}};
+ const text=()=>d.querySelector('#screen').textContent.replace(/[\s|]/g,'').replace(/−/g,'-');
+ const result=()=>d.querySelector('.screen-line-result')?.textContent.replace(/\s/g,'').replace(/−/g,'-');
+ const upper=negative=>result()===(negative?'-':'')+'9.999999999×1099';
+ const value='9.'+'9'.repeat(10)+'K99';
+ const reload=()=>new Promise(resolve=>{frame.onload=()=>{d=frame.contentDocument;resolve();};frame.contentWindow.location.reload();});
+ try{
+  await d.fonts.ready;press('Cq93=CqwU11');
+  press('w41221=z2=3=z4=Cq(');check('120 Matrix nhập Abs(',text()==='Abs(',text());
+  press('T3');check('120 Matrix chọn MatA trong ngoặc',text()==='Abs(MatA',text());
+  press(')=');check('120 Matrix kết quả tuyệt đối từng ô',[...d.querySelectorAll('.matrix-cell')].map(el=>el.textContent).join('/')==='1/2/3/4',text());
+  press('w5123=z4=Cq(');check('120 Vector nhập Abs(',text()==='Abs(',text());
+  press('T3');check('120 Vector chọn VctA trong ngoặc',text()==='Abs(VctA',text());
+  press(')=');check('120 Vector kết quả bằng 5',result()==='5',text());
+  press('w1Cq(z2$+1=');check('120 Calculate giữ mẫu giá trị tuyệt đối',result()==='3',text());
+  press('C'+value+'=');check('121 giá trị sát biên không Math ERROR',upper(false),text());
+  press('JzCM÷1K99=');check('121 Ans giữ giá trị gốc',result()==='10',text());
+  await reload();await d.fonts.ready;press('CQz÷1K99=');check('121 STO A giữ qua tải lại',result()==='10',text());
+  press('Cz'+value+'=');check('121 số âm sát biên',upper(true),text());
+  press('qw323C'+value+'=');check('121 Sci 3 không ra số mũ 100',result()==='9.99×1099',text());
+  press('qw331w2C'+value+'=');check('121 Complex cùng giới hạn hợp lệ',upper(false),text());
+  press('w1Cql100=');check('121 lũy thừa 10^100 vẫn Math ERROR',text().includes('MathERROR'),text());
+  press('C1K99×10÷10=');check('121 tràn trung gian không được phục hồi',text().includes('MathERROR'),text());
+  for(const exp of ['100','z100','099']){press('C1K'+exp+'=');check('122 ×10ˣ '+exp+' báo Syntax ERROR',text().includes('SyntaxERROR'),text());}
+  for(const [exp,expected] of [['01','10'],['00','1'],['99','1×1099'],['z99','1×10-99']]){press('C1K'+exp+'=');check('122 số mũ hợp lệ '+exp,result()===expected,text());}
+  press('w2C1K100=');check('122 Complex cũng báo Syntax ERROR',text().includes('SyntaxERROR'),text());
+  press('Cw1C');check('Kết thúc không còn thông báo lỗi',!text().includes('ERROR'),text());
+ }catch(error){check('Thực thi kiểm tra',false,error.stack||String(error));}
+ summary.textContent=`${passed} PASS · ${failed} FAIL`;summary.dataset.done='true';
+};
+</script></html>

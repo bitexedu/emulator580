@@ -174,14 +174,7 @@ function evaluateComplexExpression(expr, ansValue, angleUnit, variables, numberF
   // STO, a later multiplication, or division can still use.
   const checked = value => {
     const component = number => {
-      const maximum = 9.999999999e99;
-      if (!Number.isFinite(number)) throw new EngineError('Math ERROR');
-      if (Math.abs(number) > maximum) {
-        // Internal binary multiplication may put the valid upper boundary
-        // a few ulps above its decimal value; genuine overflow still fails.
-        if (Math.abs(number) - maximum > maximum * Number.EPSILON * 4) throw new EngineError('Math ERROR');
-        return Math.sign(number) * maximum;
-      }
+      if (!isCalculatorNumber(number)) throw new EngineError('Math ERROR');
       return Math.abs(number) < 1e-99 ? 0 : number;
     };
     return complexNumber(component(value.re), component(value.im));

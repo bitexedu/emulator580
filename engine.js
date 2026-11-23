@@ -92,7 +92,7 @@ function unitConversionFraction(value,id) {
   return entry.inverse?fracDiv(value,factor):fracMul(value,factor);
 }
 function normalizeUnitConversionNumber(value) {
-  if(!Number.isFinite(value)||Math.abs(value)>9.999999999e99) throw new EngineError('Math ERROR');
+  if(!isCalculatorNumber(value)) throw new EngineError('Math ERROR');
   return Math.abs(value)<1e-99?0:value;
 }
 function unitConversionNumber(value,id) {
@@ -276,6 +276,12 @@ const DEFAULT_NUMBER_FORMAT = { kind: 'norm', digits: 1 };
 // Biên TRÊN dùng chung cho cả ba kiểu (đã bấm ở Norm 1, Norm 2 và Fix 3).
 const EXPONENT_UPPER = 10;
 
+// Miền giá trị tính khác giới hạn 10 chữ số trên LCD. CASIO 23/11/2026:
+// 9.9999999999×10^99 vẫn hợp lệ; ±10^100 và số không hữu hạn thì không.
+function isCalculatorNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value) && Math.abs(value) < 1e100;
+}
+
 // Tách một số thành phần định trị + số mũ với đúng số chữ số có nghĩa.
 // Làm tròn có thể đẩy phần định trị lên 10 (vd 9.99 lấy 2 chữ số → "10"),
 // khi đó phải tăng số mũ rồi tính lại để phần định trị luôn nằm trong [1,10).
@@ -283,6 +289,12 @@ function scientificParts(value, significantDigits) {
   let exponent = Number(Math.abs(value).toExponential().split('e')[1]);
   let mantissaStr = decimalFixed(value, significantDigits - 1, exponent);
   if (Math.abs(parseFloat(mantissaStr)) >= 10) {
+    // Không làm tròn một giá trị hợp lệ ra ngoài miền LCD. Chỉ giới hạn
+    // chuỗi hiển thị; Ans, STO và các phép tính sau giữ đủ giá trị gốc.
+    if(exponent===99 && isCalculatorNumber(value)) {
+      mantissaStr=(value<0?'-':'')+'9'+(significantDigits>1?'.'+'9'.repeat(significantDigits-1):'');
+      return {mantissaStr,exponent};
+    }
     exponent += 1;
     mantissaStr = decimalFixed(value, significantDigits - 1, exponent);
   }
@@ -423,7 +435,7 @@ function coordinateCallRange(source, start) {
 // không bị float kéo vào: Int(9.9999999999999)=9 nhưng
 // Int(29.9999999999999)=30. Giá trị dưới 10^-99 đã underflow thành 0.
 function integerPartForCalculation(value, floor = false) {
-  if (!Number.isFinite(value) || Math.abs(value) > 9.999999999e99) {
+  if (!isCalculatorNumber(value)) {
     throw new EngineError('Math ERROR');
   }
   if (Math.abs(value) < 1e-99) return 0;
@@ -1608,7 +1620,7 @@ function evaluateExpression(expr, ansValue, variables, angleUnit, minimumMagnitu
   // Calculate 100^99÷10^99 phải báo Math ERROR tại 100^99. Caller Solve
   // truyền ngưỡng dưới 10^-99; các caller khác giữ ngưỡng dưới mặc định 0.
   const normalize = value => {
-    if (!Number.isFinite(value) || Math.abs(value) > 9.999999999e99) {
+    if (!isCalculatorNumber(value)) {
       throw new EngineError('Math ERROR');
     }
     if (Math.abs(value) < (minimumMagnitude || 1e-99)) {
@@ -3516,6 +3528,9 @@ function groupCalculationNodes(nodes) {
       continue;
     }
     if(node.type==='times10') {
+      // Phím ×10ˣ chỉ cho số mũ tối đa hai chữ số, kể cả khi có số 0
+      // đầu. Đây là lỗi cú pháp nhập; phím 10^ với mũ100 vẫn là Math ERROR.
+      if(/^[+-]?\d{3,}$/.test(serializeForDisplay(node.exp)))throw new EngineError('Syntax ERROR');
       // CASIO: chu kỳ không được làm mantissa của phím ×10ˣ.
       if (grouped[grouped.length - 1]?.type === 'recurring-number') throw new EngineError('Syntax ERROR');
       const mantissa=[];
@@ -6634,7 +6649,7 @@ function createEngine(options = {}) {
         try {
           const exactValue=evaluateExpressionExact(sampledExpression,exactAns,exactVariables,angleUnit,hasUnitConversion(inputNodes) && !hasExplicitFraction(inputNodes) ? 'casio' : 0);
           const precise=fracToNumber(exactValue);
-          if(Number.isFinite(precise) && (precise!==0 || exactValue.num===0n) && Math.abs(precise)<=9.999999999e99) {
+          if(isCalculatorNumber(precise) && (precise!==0 || exactValue.num===0n)) {
             result=hasUnitConversion(inputNodes)?normalizeUnitConversionNumber(precise):precise;
             finiteRational=exactValue;
           }
@@ -9298,7 +9313,7 @@ function createEngine(options = {}) {
       ensureFreshInputIfNeeded();
       // SHIFT+( là mẫu |□| trên MathI: ▶ bước ra khỏi vùng nhập, giống √.
       // Chuỗi tính vẫn là Abs(...) để dùng chung bộ đánh giá Calculate/Solve.
-      if (openText === 'Abs(') return insertTemplate({ type: 'abs', arg: [] });
+      if (openText === 'Abs(' && calcMode !== 'matrix' && calcMode !== 'vector') return insertTemplate({ type: 'abs', arg: [] });
       insertText(openText);
       return displayString();
     },
@@ -10955,7 +10970,7 @@ function createEngine(options = {}) {
         });
         const m = data.memory, s = data.setup;
         if(m?.fractionInputs!==undefined && (!m.fractionInputs || ['Ans','PreAns',...VARIABLE_NAMES].some(name=>typeof m.fractionInputs[name]!=='boolean')))return false;
-        const finite = value => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= 9.999999999e99;
+        const finite = isCalculatorNumber;
         const fraction = value => value === null || !!value && typeof value.num === 'bigint' &&
           typeof value.den === 'bigint' && value.den > 0n;
         const surd = value => value === null || !!value && fraction(value.rational) && value.rational !== null &&

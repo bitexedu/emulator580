@@ -1,0 +1,74 @@
+{
+  "source": "Casio580VNX-Phieu-bao-loi-21.11.26.xlsx",
+  "sha256": "3574079dd0636b8cd97862a4eb14457ca7c5a31024fc6bdd8ad0e930a94af0b0",
+  "sheet": "Báo lỗi",
+  "range": "A4:L6",
+  "count": 3,
+  "rows": [
+    {
+      "row": 4,
+      "cells": {
+        "A4": "BUG-120",
+        "B4": "21/11/2026",
+        "C4": "2026.11.20-qa.1",
+        "D4": "w4 Ma trận",
+        "E4": "Hàm Abs trong Ma trận/Vectơ là dạng khung",
+        "F4": "MENU 4, phím 1 (MatA), nhập ma trận 2×2: 1 = -2 = 3 = -4 =, AC, SHIFT ( (Abs), OPTN, phím 3 (MatA), phím ), phím =",
+        "G4": "Màn hình nhập dạng Abs(MatA), bấm ) đóng ngoặc rồi = ra ma trận kết quả",
+        "H4": "Màn hình nhập dạng |MatA|",
+        "I4": "",
+        "J4": "Vừa — hiển thị sai, vẫn dùng được",
+        "K4": "Mới",
+        "L4": "Cùng lỗi ở chế độ Vectơ"
+      }
+    },
+    {
+      "row": 5,
+      "cells": {
+        "A5": "BUG-121",
+        "B5": "21/11/2026",
+        "C5": "2026.11.20-qa.1",
+        "D5": "Xử lý lỗi",
+        "E5": "Số có phần định trị 11 chữ số sát giới hạn 10¹⁰⁰ báo Math ERROR",
+        "F5": "MENU 1, nhập 9.9999999999 (mười chữ số 9 sau dấu chấm), phím ×10ˣ, nhập 99, phím =",
+        "G5": "9.999999999×10⁹⁹",
+        "H5": "Math ERROR",
+        "I5": "",
+        "J5": "Vừa — hiển thị sai, vẫn dùng được",
+        "K5": "Mới",
+        "L5": "Giá trị nhập 9.9999999999×10⁹⁹ vẫn nhỏ hơn 1×10¹⁰⁰ nên nằm trong phạm vi tính toán. Máy thật làm tròn khi hiển thị, không báo lỗi."
+      }
+    },
+    {
+      "row": 6,
+      "cells": {
+        "A6": "BUG-122",
+        "B6": "21/11/2026",
+        "C6": "2026.11.20-qa.1",
+        "D6": "Xử lý lỗi",
+        "E6": "Nhập số mũ 3 chữ số báo Math ERROR thay vì Syntax ERROR",
+        "F6": "MENU 1, nhập 1, phím ×10ˣ, nhập 100, phím =",
+        "G6": "Syntax ERROR",
+        "H6": "Math ERROR",
+        "I6": "",
+        "J6": "Nhẹ — chữ, màu, khoảng cách",
+        "K6": "Mới",
+        "L6": "Chỉ khác loại thông báo lỗi; cả hai đều không tính được."
+      }
+    }
+  ],
+  "sourceImages": {
+    "BUG-120": {
+      "expected": "source-image1.png",
+      "actual": "source-image5.png"
+    },
+    "BUG-121": {
+      "expected": "source-image2.png",
+      "actual": "source-image3.png"
+    },
+    "BUG-122": {
+      "expected": "source-image4.png",
+      "actual": "source-image3.png"
+    }
+  }
+}

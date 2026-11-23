@@ -1,0 +1,24 @@
+PASS 120 Matrix nhập Abs(
+PASS 120 Matrix chọn MatA trong ngoặc
+PASS 120 Matrix kết quả tuyệt đối từng ô
+PASS 120 Vector nhập Abs(
+PASS 120 Vector chọn VctA trong ngoặc
+PASS 120 Vector kết quả bằng 5
+PASS 120 Calculate giữ mẫu giá trị tuyệt đối
+PASS 121 giá trị sát biên không Math ERROR
+PASS 121 Ans giữ giá trị gốc
+PASS 121 STO A giữ qua tải lại
+PASS 121 số âm sát biên
+PASS 121 Sci 3 không ra số mũ 100
+PASS 121 Complex cùng giới hạn hợp lệ
+PASS 121 lũy thừa 10^100 vẫn Math ERROR
+PASS 121 tràn trung gian không được phục hồi
+PASS 122 ×10ˣ 100 báo Syntax ERROR
+PASS 122 ×10ˣ z100 báo Syntax ERROR
+PASS 122 ×10ˣ 099 báo Syntax ERROR
+PASS 122 số mũ hợp lệ 01
+PASS 122 số mũ hợp lệ 00
+PASS 122 số mũ hợp lệ 99
+PASS 122 số mũ hợp lệ z99
+PASS 122 Complex cũng báo Syntax ERROR
+PASS Kết thúc không còn thông báo lỗi
