@@ -13,4 +13,4 @@
 
 [Báo cáo PDF 2 trang](BAO-CAO-SUA-LOI-19-11-2026.pdf) có kết quả 7/7 lỗi và ảnh trước/CASIO/sau. [Hồ sơ kiểm thử](README.md) ghi rõ phạm vi, kiểm tra hồi quy và phần nợ kế thừa.
 
-Lưu ý bàn giao: mã nguồn và web đã phát hành; riêng commit bổ sung hồ sơ/PDF này đang chờ push do cửa sổ GitHub Desktop không còn kết nối ở cuối lượt.
+Hồ sơ/PDF bổ sung ở commit23185ea đã đồng bộ lên kho BITEX theo lịch sử nhánh `codex/bugs-2111` ngày23/11/2026. Mã nguồn và website19/11 đã phát hành từ20/11.

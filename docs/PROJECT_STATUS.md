@@ -1,6 +1,6 @@
 # PROJECT STATUS - 23/11/2026, phiếu21/11 đã kiểm chứng 3/3
 
-Kho: `bitexedu/emulator580`; nhánh sửa lỗi **codex/bugs-2111**, dựa trên23185ea. Người dùng gửi phiếu21/11 và yêu cầu xử lý các lỗi còn lại. Bản sửa này **chưa push/phát hành web**, chưa ghép main.
+Kho: `bitexedu/emulator580`; nhánh sửa lỗi **codex/bugs-2111**, dựa trên23185ea. Người dùng gửi phiếu21/11 và yêu cầu xử lý các lỗi còn lại. Bản sửa đã **push kho BITEX và phát hành web** theo yêu cầu ngày23/11, chưa ghép main.
 
 ## Phiếu21/11 đã sửa
 
@@ -24,11 +24,17 @@ Chi tiết/ảnh/nguồn: [hồ sơ phiếu21/11](qa/2026-11-21-bitex/README.md)
 
 ## Bản web đang công khai
 
-**2026.11.20-qa.1 · 1a99054**, https://bitex-calculator-beta.netlify.app/.
-Mã nguồn đã push:1a990542225aa7c4fe8927b7323e81322da26ec5 trêncodex/bugs-1911. Netlify deploy6afff80107fffed38d803654; cachef00bf865ce6ae056. Phiếu19/11 đã sửa7/7, phát hành và bấm lại14 kiểm tra trên web đạt. [Mốc phát hành](qa/2026-11-19-bitex/RELEASE.md).
+**2026.11.23-qa.1 · ca7a57a**, https://bitex-calculator-beta.netlify.app/.
+Mã nguồn: `ca7a57a8ac0c21622ae07c1143a172c10601c9de`, đã push nhánh [codex/bugs-2111](https://github.com/bitexedu/emulator580/tree/codex/bugs-2111). Netlify deploy `6b03ae5667fc73aafdea0a51`; cache `5696df24b7efcfbd`. Không ghép main hoặc push kho cá nhân.
 
-Hồ sơ/PDF sau phát hành ngày20/11 ở commit23185ea vẫn local do GitHub Desktop mất kết nối cuối lượt đó; không đồng nghĩa mã sửa19/11 chưa lên web. Commit này đã nằm trong lịch sử nhánh21/11 để đồng bộ cùng đợt tiếp theo.
+- Trước phát hành chạy lại **4668 assert/0 FAIL**, isolation **5/5**, Node **142/142**.
+- UI của chính gói có mã phiên bản **24/24** tại390×844.
+- Website: metadata trùng;36 tệp công khai khớp SHA-256; HTML chỉ khác một dòng Forms do Netlify chuẩn hóa, hoàn nguyên thì trùng toàn bộ.
+- Bấm trực tiếp trên web **13/13**, đủ BUG-120–122. Nâng cấp từ bản20/11 qua menu cập nhật thành công, đọc đúng mã bản mới.
+- Hồ sơ/PDF19/11 ở commit23185ea đã được đồng bộ lên kho trong lịch sử nhánh mới.
+
+[Mốc phát hành và bằng chứng](qa/2026-11-21-bitex/RELEASE.md). Mốc web trước:2026.11.20-qa.1 ·1a99054 ([hồ sơ19/11](qa/2026-11-19-bitex/RELEASE.md)).
 
 ## Tiếp theo
 
-Bản kiểm tra local chứa3 sửa mới đã sẵn sàng. Bước tiếp theo là đóng gói có mã phiên bản, push nhánh và cập nhật web khi người dùng yêu cầu, rồi BITEX nghiệm thu đúng mã bản. Không tự ghép main hoặc tuyên bố toàn bộ simulator đã hoàn toàn giống máy thật từ kết quả của riêng3 ca.
+BITEX nghiệm thu BUG-120–122 trên bản **2026.11.23-qa.1 · ca7a57a**, ưu tiên kiểm lại trên điện thoại thật. Người đã cài bản ngoại tuyến: có mạng → ⋯ → Kiểm tra cập nhật → Cập nhật phiên bản mới. Không tuyên bố toàn bộ simulator đã hoàn toàn giống máy thật từ kết quả của riêng3 ca; giữ45 pending/355 khác biệt kế thừa.

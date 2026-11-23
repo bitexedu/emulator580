@@ -1,6 +1,6 @@
 # Phiếu BITEX 21/11/2026 - đã sửa và kiểm lại 3/3
 
-Tự đối chiếu ClassPad fx-580VN X chính thức trong Chrome ngày **23/11/2026**. Bản được BITEX ghi trong phiếu là `2026.11.20-qa.1`; bản sửa này **chưa push hoặc phát hành web**.
+Tự đối chiếu ClassPad fx-580VN X chính thức trong Chrome ngày **23/11/2026**. Bản được BITEX ghi trong phiếu là `2026.11.20-qa.1`; bản sửa đã push lên BITEX và phát hành web ngày **23/11**, phiên bản **2026.11.23-qa.1 · ca7a57a**.
 
 Nguồn: `Casio580VNX-Phieu-bao-loi-21.11.26.xlsx`, sheet `Báo lỗi`, dòng 4-6. Có **3** mục có nội dung, BUG-120-122; các mã trống BUG-123-126 không tính thành lỗi. [Nguồn trích nguyên văn/SHA-256](source.json), ảnh gốc `source-image*.png` và ảnh tự bấm `casio-*.jpg` được giữ riêng.
 
@@ -30,4 +30,4 @@ Chạy lại `node run-tests.js`, `node --test bridge.test.js keyboard.test.js t
 
 ## Bàn giao
 
-Nhánh `codex/bugs-2111`, dựa trên checkpoint23185ea. Web vẫn ở **2026.11.20-qa.1 · 1a99054**. Người dùng mới yêu cầu sửa phiếu21/11, chưa yêu cầu push/phát hành bản mới; không tự cập nhật web hoặc ghép main. Hồ sơ/PDF ngày19/11 từ commit23185ea vẫn có trong lịch sử local của nhánh mới để đồng bộ cùng đợt phát hành tiếp theo.
+Nhánh [codex/bugs-2111](https://github.com/bitexedu/emulator580/tree/codex/bugs-2111) đã push, chứa cả hồ sơ/PDF ngày19/11 từ commit23185ea. Website đã lên **2026.11.23-qa.1 · ca7a57a**, không ghép main. Gói đã đóng dấu phiên bản đạt **24/24**; bấm trực tiếp bản công khai đạt **13/13** kiểm tra, gồm đủ BUG-120–122. Đã thử nâng cấp từ bản20/11 qua menu cập nhật. [Mốc phát hành và bằng chứng](RELEASE.md).

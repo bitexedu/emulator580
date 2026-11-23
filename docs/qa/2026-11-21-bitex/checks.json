@@ -28,11 +28,19 @@
   },
   "pendingInherited": 45,
   "knownDivergencesInherited": 355,
-  "published": false,
+  "published": true,
   "sourceFilesSHA256": {
     "engine.js": "317c1fb6c807e21cce8cf467f1e3b5181c59d07a58c41156c8de1a242a02a42a",
     "complex.js": "d8e07c70809d8ff7818b8bd818ef6f1545e3f2b32790af5212735fb4640f45a8",
     "bugs-2111.test.js": "7a13d28333a3ee48f5f9b8a29b50f82dd69a1430d71a877c4c04326464380135",
     "bugs-2111.browser.test.html": "c9bb13dfdf2bc6671d343c31f1c49e8afc141482d097ab7602f39f15b165ead2"
-  }
+  },
+  "releaseVersion": "2026.11.23-qa.1",
+  "sourceCommit": "ca7a57a8ac0c21622ae07c1143a172c10601c9de",
+  "netlifyDeploy": "6b03ae5667fc73aafdea0a51",
+  "offlineCache": "5696df24b7efcfbd",
+  "packagedUiChecks": 24,
+  "publishedUiChecks": 13,
+  "publishedUiFailures": 0,
+  "upgradeFrom": "2026.11.20-qa.1 · 1a99054"
 }

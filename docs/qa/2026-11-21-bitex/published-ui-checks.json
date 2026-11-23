@@ -1,0 +1,85 @@
+{
+  "version": "Phiên bản 2026.11.23-qa.1 · ca7a57a",
+  "upgradeFrom": "2026.11.20-qa.1 · 1a99054",
+  "url": "https://bitex-calculator-beta.netlify.app/",
+  "checks": [
+    {
+      "label": "BUG-120 Matrix tạo Abs ngoặc",
+      "expected": "Abs(",
+      "actual": "Abs(",
+      "pass": true
+    },
+    {
+      "label": "BUG-120 MatA trong Abs",
+      "expected": "Abs(MatA",
+      "actual": "Abs(MatA",
+      "pass": true
+    },
+    {
+      "label": "BUG-120 Abs ma trận",
+      "expected": "1/2/3/4",
+      "actual": "1/2/3/4",
+      "pass": true
+    },
+    {
+      "label": "BUG-120 Vector tạo Abs ngoặc",
+      "expected": "Abs(",
+      "actual": "Abs(",
+      "pass": true
+    },
+    {
+      "label": "BUG-120 VctA trong Abs",
+      "expected": "Abs(VctA",
+      "actual": "Abs(VctA",
+      "pass": true
+    },
+    {
+      "label": "BUG-120 Abs vector",
+      "expected": "5",
+      "actual": "5",
+      "pass": true
+    },
+    {
+      "label": "BUG-121 số hợp lệ sát biên",
+      "expected": "9.999999999×1099",
+      "actual": "9.999999999×1099",
+      "pass": true
+    },
+    {
+      "label": "BUG-121 Ans giữ số gốc",
+      "expected": "10",
+      "actual": "10",
+      "pass": true
+    },
+    {
+      "label": "BUG-122 số mũ 100",
+      "expected": "Syntax ERROR",
+      "actual": "SyntaxERROR[AC]:Cancel[◀][▶]:Goto",
+      "pass": true
+    },
+    {
+      "label": "BUG-122 số mũ z100",
+      "expected": "Syntax ERROR",
+      "actual": "SyntaxERROR[AC]:Cancel[◀][▶]:Goto",
+      "pass": true
+    },
+    {
+      "label": "BUG-122 số mũ 099",
+      "expected": "Syntax ERROR",
+      "actual": "SyntaxERROR[AC]:Cancel[◀][▶]:Goto",
+      "pass": true
+    },
+    {
+      "label": "BUG-121 lũy thừa thông thường tràn",
+      "expected": "Math ERROR",
+      "actual": "MathERROR[AC]:Cancel[◀][▶]:Goto",
+      "pass": true
+    },
+    {
+      "label": "BUG-122 số mũ 01 hợp lệ",
+      "expected": "10",
+      "actual": "10",
+      "pass": true
+    }
+  ]
+}
