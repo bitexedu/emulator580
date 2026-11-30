@@ -1,0 +1,313 @@
+{
+  "model": "fx-580VN X",
+  "source": {
+    "pdf": "KeyboardMap_580VN X.pdf",
+    "page": 1,
+    "section": "ES03.TTF Ver.1.10 (blue cells); ES04 yellow cells are not used",
+    "pdfSha256": "77bed944deba681874e6615e6f0db2252734b73a78164b3623f51fc0002c11f8",
+    "font": "assets/ES03.TTF",
+    "fontFamily": "ES03",
+    "fontSha256": "d8590c09eb508be064995921723166567b4dc3336db12c415500e4cb4331944d"
+  },
+  "mapping": [
+    {
+      "key": "shift",
+      "label": "SHIFT",
+      "character": "q",
+      "unicode": "U+0071"
+    },
+    {
+      "key": "alpha",
+      "label": "ALPHA",
+      "character": "Q",
+      "unicode": "U+0051"
+    },
+    {
+      "key": "cursor-up",
+      "label": "▲",
+      "character": "E",
+      "unicode": "U+0045"
+    },
+    {
+      "key": "cursor-left",
+      "label": "◀",
+      "character": "!",
+      "unicode": "U+0021"
+    },
+    {
+      "key": "cursor-right",
+      "label": "▶",
+      "character": "$",
+      "unicode": "U+0024"
+    },
+    {
+      "key": "cursor-down",
+      "label": "▼",
+      "character": "R",
+      "unicode": "U+0052"
+    },
+    {
+      "key": "on",
+      "label": "ON",
+      "character": "W",
+      "unicode": "U+0057"
+    },
+    {
+      "key": "calc",
+      "label": "CALC",
+      "character": "r",
+      "unicode": "U+0072"
+    },
+    {
+      "key": "integral",
+      "label": "∫dx",
+      "character": "y",
+      "unicode": "U+0079"
+    },
+    {
+      "key": "input-x",
+      "label": "x",
+      "character": "[",
+      "unicode": "U+005B"
+    },
+    {
+      "key": "fraction",
+      "label": "□/□",
+      "character": "a",
+      "unicode": "U+0061"
+    },
+    {
+      "key": "sqrt",
+      "label": "√",
+      "character": "s",
+      "unicode": "U+0073"
+    },
+    {
+      "key": "square",
+      "label": "x²",
+      "character": "d",
+      "unicode": "U+0064"
+    },
+    {
+      "key": "power",
+      "label": "^",
+      "character": "^",
+      "unicode": "U+005E"
+    },
+    {
+      "key": "logn",
+      "label": "log▫",
+      "character": "i",
+      "unicode": "U+0069"
+    },
+    {
+      "key": "ln",
+      "label": "ln",
+      "character": "h",
+      "unicode": "U+0068"
+    },
+    {
+      "key": "negative",
+      "label": "(-)",
+      "character": "z",
+      "unicode": "U+007A"
+    },
+    {
+      "key": "dms",
+      "label": "°′″",
+      "character": "x",
+      "unicode": "U+0078"
+    },
+    {
+      "key": "reciprocal",
+      "label": "x⁻¹",
+      "character": "u",
+      "unicode": "U+0075"
+    },
+    {
+      "key": "sin",
+      "label": "sin",
+      "character": "j",
+      "unicode": "U+006A"
+    },
+    {
+      "key": "cos",
+      "label": "cos",
+      "character": "k",
+      "unicode": "U+006B"
+    },
+    {
+      "key": "tan",
+      "label": "tan",
+      "character": "l",
+      "unicode": "U+006C"
+    },
+    {
+      "key": "eng",
+      "label": "ENG",
+      "character": "b",
+      "unicode": "U+0062"
+    },
+    {
+      "key": "open-paren",
+      "label": "(",
+      "character": "(",
+      "unicode": "U+0028"
+    },
+    {
+      "key": "close-paren",
+      "label": ")",
+      "character": ")",
+      "unicode": "U+0029"
+    },
+    {
+      "key": "toggle-exact",
+      "label": "S⇔D",
+      "character": "n",
+      "unicode": "U+006E"
+    },
+    {
+      "key": "memory-add",
+      "label": "M+",
+      "character": "m",
+      "unicode": "U+006D"
+    },
+    {
+      "key": "7",
+      "label": "7",
+      "character": "7",
+      "unicode": "U+0037"
+    },
+    {
+      "key": "8",
+      "label": "8",
+      "character": "8",
+      "unicode": "U+0038"
+    },
+    {
+      "key": "9",
+      "label": "9",
+      "character": "9",
+      "unicode": "U+0039"
+    },
+    {
+      "key": "delete",
+      "label": "DEL",
+      "character": "o",
+      "unicode": "U+006F"
+    },
+    {
+      "key": "clear",
+      "label": "AC",
+      "character": "C",
+      "unicode": "U+0043"
+    },
+    {
+      "key": "4",
+      "label": "4",
+      "character": "4",
+      "unicode": "U+0034"
+    },
+    {
+      "key": "5",
+      "label": "5",
+      "character": "5",
+      "unicode": "U+0035"
+    },
+    {
+      "key": "6",
+      "label": "6",
+      "character": "6",
+      "unicode": "U+0036"
+    },
+    {
+      "key": "multiply",
+      "label": "×",
+      "character": "O",
+      "unicode": "U+004F"
+    },
+    {
+      "key": "divide",
+      "label": "÷",
+      "character": "P",
+      "unicode": "U+0050"
+    },
+    {
+      "key": "1",
+      "label": "1",
+      "character": "1",
+      "unicode": "U+0031"
+    },
+    {
+      "key": "2",
+      "label": "2",
+      "character": "2",
+      "unicode": "U+0032"
+    },
+    {
+      "key": "3",
+      "label": "3",
+      "character": "3",
+      "unicode": "U+0033"
+    },
+    {
+      "key": "add",
+      "label": "+",
+      "character": "+",
+      "unicode": "U+002B"
+    },
+    {
+      "key": "subtract",
+      "label": "−",
+      "character": "p",
+      "unicode": "U+0070"
+    },
+    {
+      "key": "0",
+      "label": "0",
+      "character": "0",
+      "unicode": "U+0030"
+    },
+    {
+      "key": "dot",
+      "label": ".",
+      "character": ".",
+      "unicode": "U+002E"
+    },
+    {
+      "key": "times10",
+      "label": "×10ˣ",
+      "character": "K",
+      "unicode": "U+004B"
+    },
+    {
+      "key": "ans",
+      "label": "Ans",
+      "character": "M",
+      "unicode": "U+004D"
+    },
+    {
+      "key": "equals",
+      "label": "=",
+      "character": "=",
+      "unicode": "U+003D"
+    }
+  ],
+  "unmapped": [
+    {
+      "key": "menu",
+      "label": "MENU",
+      "reason": "ES03 w draws MODE, not MENU; no MENU glyph in the supplied font."
+    },
+    {
+      "key": "optn",
+      "label": "OPTN",
+      "reason": "No OPTN glyph in the supplied ES03 font/keymap."
+    },
+    {
+      "key": "sto",
+      "label": "STO",
+      "reason": "ES03 J draws RCL, not STO; no standalone STO glyph in the supplied font."
+    }
+  ]
+}

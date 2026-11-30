@@ -1,0 +1,81 @@
+The following is a diff from the previous accessibility tree for Window: "Kiểm tra phiếu BITEX 21/11" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 8-68
++					100 text 24 PASS · 0 FAIL
++					101 container
++						102 text PASS 120 Matrix nhập Abs(
+PASS 120 Matrix chọn MatA trong ngoặc
+PASS 120 Matrix kết quả tuyệt đối từng ô
+PASS 120 Vector nhập Abs(
+PASS 120 Vector chọn VctA trong ngoặc
+PASS 120 Vector kết quả bằng 5
+PASS 120 Calculate giữ mẫu giá trị tuyệt đối
+PASS 121 giá trị sát biên không Math ERROR
+PASS 121 Ans giữ giá trị gốc
+PASS 121 STO A giữ qua tải lại
+PASS 121 số âm sát biên
+PASS 121 Sci 3 không ra số mũ 100
+PASS 121 Complex cùng giới hạn hợp lệ
+PASS 121 lũy thừa 10^100 vẫn Math ERROR
+PASS 121 tràn trung gian khô
++						103 scroll area
++							104 HTML content Description: Máy tính kiểm thử, URL: 127.0.0.1:8799/index.html
++								105 container Máy tính fx-580VN X
++									106 text fx-580VN X
++									107 container
++										108 pop up button Cài ngay
++										109 pop up button Mở tiện ích ứng dụng
++									110 text √▸
++									111 text D
++									112 container
++										113 button SHIFT
++										114 button ALPHA
++										115 container
++											116 button ▲
++											117 button ◀
++											118 button ▶
++											119 button ▼
++										120 button MENU
++										121 button ON
++										122 button OPTN
++										123 button CALC
++										124 button ∫dx
++										125 button x
++										126 button □/□
++										127 button √
++										128 button x²
++										129 button ^
++										130 button log▫
++										131 button ln
++										132 button (-)
++										133 button °′″
++										134 button x⁻¹
++										135 button sin
++										136 button cos
++										137 button tan
++										138 button STO
++										139 button ENG
++										140 button (
++										141 button )
++										142 button S⇔D
++										143 button M+
++										144 button 7
++										145 button 8
++										146 button 9
++										147 button DEL
++										148 button AC
++										149 button 4
++										150 button 5
++										151 button 6
++										152 button ×
++										153 button ÷
++										154 button 1
++										155 button 2
++										156 button 3
++										157 button +
++										158 button −
++										159 button 0
++										160 button .
++										161 button ×10ˣ
++										162 button Ans
++										163 button =
+The focused UI element is 4 HTML content Description: Kiểm tra phiếu BITEX 21/11, URL: 127.0.0.1:8799/bugs-2111.browser.test.html?width=390&height=844

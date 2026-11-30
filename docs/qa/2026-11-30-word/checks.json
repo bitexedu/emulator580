@@ -1,0 +1,90 @@
+{
+  "testedOn": "2026-11-30",
+  "branch": "codex/word-keylog-580",
+  "baseCommit": "3a826ae7ba8e6166d69ec23fbc52b701ecc16549",
+  "published": false,
+  "source": "../../keymaps/casio-es03/580-keymap.json",
+  "physicalKeys": 50,
+  "mappedKeys": 47,
+  "unmappedKeys": [
+    "MENU",
+    "OPTN",
+    "STO"
+  ],
+  "word": {
+    "app": "Microsoft Word for Mac",
+    "sourceBrowser": "Safari (native UI)",
+    "copiedBy": "Sao chép Word button; normal Cmd+V into Word; no replacement clipboard text",
+    "font": "ES03",
+    "exactText": "qQE!$RWry[asd^ihzxujklb()nm789oC456OP123+p0.KM=",
+    "characters": 47,
+    "paragraphs": 1,
+    "manualLineBreaks": 0,
+    "extraWhitespace": false,
+    "visualGlyphsVerified": true,
+    "savedRunsUseES03": true,
+    "note": "After installing the supplied font, Word was reopened to refresh its font list."
+  },
+  "png": {
+    "downloadedBy": "Native Safari UI",
+    "keys": 47,
+    "usesOriginalFontOutlines": true,
+    "image": "mapped47-export.png"
+  },
+  "tests": {
+    "regressionAssertions": 4668,
+    "regressionFailures": 0,
+    "engineIsolation": 5,
+    "nodeTests": 155,
+    "nodeFailures": 0,
+    "newNodeTests": 13,
+    "keylogUi": {
+      "320x568": {
+        "pass": 66,
+        "fail": 0
+      },
+      "390x844": {
+        "pass": 66,
+        "fail": 0
+      },
+      "1280x800": {
+        "pass": 66,
+        "fail": 0
+      }
+    },
+    "bugs2111Ui390x844": {
+      "pass": 24,
+      "fail": 0
+    },
+    "touchSafari390x844": {
+      "pass": 432,
+      "fail": 1,
+      "baselinePass": 432,
+      "baselineFail": 1,
+      "sameFailure": "BUG-080 số mũ vế phải nằm cao hơn x khi có phân số",
+      "baseline": "3a826ae",
+      "classification": "Same Safari geometry-check failure before and after this feature; unresolved, not counted as passed."
+    }
+  },
+  "pendingInherited": 45,
+  "knownDivergencesInherited": 355,
+  "filesSHA256": {
+    "assets/ES03.TTF": "d8590c09eb508be064995921723166567b4dc3336db12c415500e4cb4331944d",
+    "assets/keylog-glyphs-580.js": "db45e3f398b8a9e89bc65030fbd2f29e63556b988aa29a722694005078421143",
+    "keylog.js": "ace96c8511cd4c381bb5feefbdaf87ef4dcc36c4db3b430af167b999fca5279a",
+    "keylog.test.js": "fa0829887aacd86e36838ba46ae7e3dc2f72046350806e46081a4c2dd2e2200a",
+    "keylog.browser.test.html": "b37ace3cdc529fe014e41ad9182eb62b42100f117f91ad19b32fdab4505f2423",
+    "ui.js": "71f5675f1a2396c8fd13cd89fdb926552d0a2369a86174272e41fd471823c954",
+    "index.html": "2304cd4a00f38ccbee3baeb482f660686a2c57de8f47acf12d3ae4a25a56bd82",
+    "feedback.css": "75d69e6b9129928efda92794fec85f2954b3474a13cc259c65d12aad45021987",
+    "sw.js": "63857e1799380b61800a666112a91cbb88ee265ce61158eee01b031a5116b0d6",
+    "engine.test.html": "77280039a0ef5e4f49f0be6730cbde04aa42000d32f600c6823486f672f58f5f",
+    "touch.browser.test.html": "9dcad2621f73020ca01d9a97b9e9e6b49b4e33c9149e6c8db445fc345377c1f7"
+  },
+  "localPreview": "http://127.0.0.1:8799/",
+  "localUpdateVerified": "Safari UI: Kiểm tra cập nhật → Cập nhật phiên bản mới, reloaded current source.",
+  "finalTargetedTests": {
+    "keylogAndPwa": 21,
+    "fail": 0
+  }
+}

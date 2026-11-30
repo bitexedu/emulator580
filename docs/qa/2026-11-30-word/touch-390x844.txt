@@ -1,0 +1,113 @@
+The following is a diff from the previous accessibility tree for Window: "Kiểm tra cảm ứng và tiện ích" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 12-16, 19-70, 102-106
+~					8 button Chạy kiểm tra
++					102 text TỔNG: 432 PASS / 1 FAIL
++					103 text FAIL BUG-080 số mũ vế phải nằm cao hơn x khi có phân số — 2x+1-3-2x+4+23+4x-4x2=14(4x2
++						104 text PASS Vòng 1: 7×8=56
+PASS Vòng 2: 7×8=56
+PASS Vòng 3: 7×8=56
+PASS Vòng 4: 7×8=56
+PASS Vòng 5: 7×8=56
+PASS Vòng 6: 7×8=56
+PASS Vòng 7: 7×8=56
+PASS Vòng 8: 7×8=56
+PASS Vòng 9: 7×8=56
+PASS Vòng 10: 7×8=56
+PASS Vòng 11: 7×8=56
+PASS Vòng 12: 7×8=56
+PASS Vòng 13: 7×8=56
+PASS Vòng 14: 7×8=56
+PASS Vòng 15: 7×8=56
+PASS Vòng 16: 7×8=56
+PASS Vòng 17: 7×8=56
+PASS Vòng 18: 7×8=56
+PASS Vòng 19: 7×8=56
+PASS Vòng 20: 7×8=56
+PASS Vòng 21: 7×8=56
+PASS Vòng 22: 7×8=56
+PASS Vòng 23: 7×8=56
+PASS Vòng 24: 7×8=56
+PASS Vòng 25: 7×8
++								105 container
++									106 container Máy tính fx-580VN X
++										107 text fx-580VN X
++										108 container
++											109 pop up button Cài ngay
++											110 pop up button Mở tiện ích ứng dụng
++										111 text √▸
++										112 text D
++										113 text ▲
++										114 container
++											115 text | |
++										116 container
++											117 button SHIFT
++											118 button ALPHA
++											119 container
++												120 button ▲
++												121 button ◀
++												122 button ▶
++												123 button ▼
++											124 button MENU
++											125 button ON
++											126 button OPTN
++											127 button CALC
++											128 button ∫dx
++											129 button x
++											130 button □/□
++											131 button √
++											132 button x²
++											133 button ^
++											134 button log▫
++											135 button ln
++											136 button (-)
++											137 button °′″
++											138 button x⁻¹
++											139 button sin
++											140 button cos
++											141 button tan
++											142 button STO
++											143 button ENG
++											144 button (
++											145 button )
++											146 button S⇔D
++											147 button M+
++											148 button 7
++											149 button 8
++											150 button 9
++											151 button DEL
++											152 button AC
++											153 button 4
++											154 button 5
++											155 button 6
++											156 button ×
++											157 button ÷
++											158 button 1
++											159 button 2
++											160 button 3
++											161 button +
++											162 button −
++											163 button 0
++											164 button .
++											165 button ×10ˣ
++											166 button Ans
++											167 button =
++									168 container Nhật ký phím
++										169 container
++											170 heading Nhật ký phím, Value: 2
++												171 text Nhật ký phím
++											172 text 2 phím
++											173 button Đóng nhật ký phím
++										174 container Chuỗi phím
++											175 content list Các phím đã bấm
++												176 container Bước 1: SHIFT
++												177 container Bước 2: (
++										178 button Sao chép Word, Help: Dán vào Word, bôi đen và chọn font ES03
++										179 button Sao chép ký hiệu
++										180 button Tải ảnh PNG
++										181 button Tải JSON
++										182 button Xóa nhật ký
++										183 summary Dán vào Word bằng font ES03, Value: off
++											184 text Dán vào Word bằng font ES03
++										185 text Đã tạo tệp JSON để gửi kèm phiếu góp ý.
+~				71 scroll bar (settable, float) 0.2257143
+The focused UI element is 106 container Máy tính fx-580VN X

@@ -1,0 +1,66 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra Sao chép Word 580</title>
+<style>body{font:14px/1.4 system-ui;margin:12px}iframe{border:1px solid #aaa}main{display:flex;gap:12px}pre{white-space:pre-wrap;max-width:520px}button{padding:10px}</style>
+<h1>Sao chép Word · ES03 · fx-580VN X</h1><button id="run">Chạy kiểm tra</button><p id="summary"></p><pre id="failures"></pre><main><pre id="results"></pre><iframe title="Máy tính kiểm thử"></iframe></main>
+<script src="assets/keylog-glyphs-580.js"></script>
+<script>
+'use strict';
+const frame=document.querySelector('iframe'),out=document.querySelector('#results'),summary=document.querySelector('#summary');
+const params=new URLSearchParams(location.search),target=new URL(params.get('app')||'index.html',location.href);
+if(target.origin!==location.origin)throw Error('Chỉ kiểm cùng origin');frame.src=target.href;
+for(const axis of ['width','height']){const n=Number(params.get(axis));frame.style[axis]=(n>=280&&n<=1600?n:axis==='width'?390:844)+'px';}
+// Fixture captures writeText to inspect exact plaintext; the actual OS clipboard
+// -> Word -> ES03 conversion is checked separately in the recorded Word proof.
+document.querySelector('#run').onclick=async()=>{
+ let pass=0,fail=0;out.textContent='';document.querySelector('#failures').textContent='';summary.textContent='Đang kiểm tra…';
+ const check=(label,ok,actual)=>{out.textContent+=(ok?'PASS ':'FAIL ')+label+(ok?'':' — '+actual)+'\n';if(!ok)document.querySelector('#failures').textContent+='FAIL '+label+' — '+actual+'\n';ok?pass++:fail++;};
+ try{
+  const d=frame.contentDocument,w=frame.contentWindow,get=id=>d.getElementById(id);
+  await d.fonts.ready;
+  const buttons=[...d.querySelectorAll('#keypad .key')];
+  const button=key=>buttons.find(b=>(b.dataset.digit??b.dataset.action)===key);
+  const press=(...keys)=>keys.forEach(key=>{const b=button(key);if(!b)throw Error('Thiếu phím '+key);b.click();});
+  const open=()=>{get('app-menu-button').click();get('keylog-button').click();};
+  press('menu','1','clear');open();get('keylog-clear').click();
+  const writes=[];Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{async writeText(s){writes.push(s);}}});
+  buttons.forEach(b=>b.click());
+  check('Đủ 50 phím vật lý được ghi',get('keylog-keys').children.length===50,get('keylog-count').textContent);
+  check('47 hình gốc, 3 phím thiếu mã',d.querySelectorAll('.keylog-native-key').length===47&&d.querySelectorAll('.keylog-unmapped-key').length===3);
+  await get('keylog-copy-word').click();await Promise.resolve();
+  check('Không chép thiếu một phần khi có phím chưa có mã',writes.length===0,writes);
+  check('Báo đủ MENU/OPTN/STO và bước bấm',/MENU \(bước 7\).*OPTN \(bước 9\).*STO \(bước 25\)/.test(get('keylog-status').textContent),get('keylog-status').textContent);
+  get('keylog-copy').click();await Promise.resolve();
+  check('Sao chép ký hiệu vẫn dùng được với phím thiếu mã',writes.at(-1).includes('[MENU]')&&writes.at(-1).includes('[OPTN]')&&writes.at(-1).includes('[STO]'));
+  press('menu','1','clear');get('keylog-clear').click();
+  const golden=await (await fetch('docs/keymaps/casio-es03/580-keymap.json')).json();
+  const mapped=buttons.filter(b=>golden.mapping.some(m=>m.key===(b.dataset.digit??b.dataset.action)));
+  mapped.forEach(b=>b.click());
+  const items=[...get('keylog-keys').children];
+  mapped.forEach((b,i)=>{const m=golden.mapping.find(m=>m.key===(b.dataset.digit??b.dataset.action));
+   check('Hình gốc '+m.label,items[i].querySelector('path')?.getAttribute('d')===KEYLOG_GLYPHS_580[m.character].path,m.key);});
+  get('keylog-copy-word').click();await Promise.resolve();
+  check('Chuỗi Word đủ 47 mã, đúng hoa/thường/dấu câu',writes.at(-1)==='qQE!$RWry[asd^ihzxujklb()nm789oC456OP123+p0.KM=',writes.at(-1));
+  check('Không thêm dấu cách hoặc xuống dòng',!/[\s]/.test(writes.at(-1)),writes.at(-1));
+  check('Khung nhật ký vẫn đọc được sau thông báo',get('keylog-preview').clientHeight>=28,get('keylog-preview').clientHeight);
+  const viewport={width:w.innerWidth,height:w.innerHeight};
+  for(const id of ['keylog-copy-word','keylog-copy','keylog-image','keylog-download','keylog-clear']){
+   const r=get(id).getBoundingClientRect();check('Nút nằm trong màn hình '+id,r.left>=0&&r.right<=viewport.width+1&&r.top>=0&&r.bottom<=viewport.height+1,JSON.stringify(r.toJSON()));
+  }
+  press('clear');get('keylog-clear').click();
+  for(const key of ['6','^','6','Enter'])d.dispatchEvent(new w.KeyboardEvent('keydown',{key,code:key,bubbles:true}));
+  check('Bàn phím PC: 6^6 = 46656',get('screen').textContent.includes('46656'),get('screen').textContent);
+  get('keylog-copy-word').click();await Promise.resolve();
+  check('Bàn phím PC cũng ghi từng phím vào Word',writes.at(-1)==='6^6=',writes.at(-1));
+  press('clear');get('keylog-clear').click();press('shift','sin','0','close-paren','equals');
+  get('keylog-copy-word').click();await Promise.resolve();
+  check('SHIFT là bước riêng, không đổi sin thành ký hiệu hàm',writes.at(-1)==='qj0)=',writes.at(-1));
+  get('keylog-clear').click();
+  for(let i=0;i<520;i++)press(i%2?'1':'2');
+  check('Giữ đúng 500 phím gần nhất',get('keylog-keys').children.length===500,get('keylog-count').textContent);
+  check('Bước đầu sau cắt vẫn là 21',get('keylog-keys').firstElementChild.title.startsWith('Bước 21:'));
+  get('keylog-copy-word').click();await Promise.resolve();
+  check('Word giữ đủ thứ tự 500 phím',writes.at(-1)==='21'.repeat(250),writes.at(-1).length);
+  get('keylog-clear').click();press('clear','fraction','1','cursor-right','2','cursor-right','add','sqrt','5','cursor-right','add','2','power','3','cursor-right','equals');
+ }catch(error){check('Thực thi',false,error.stack||String(error));}
+ summary.textContent=pass+' PASS · '+fail+' FAIL';summary.dataset.done='true';
+};
+</script></html>

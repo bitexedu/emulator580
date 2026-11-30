@@ -1,0 +1,137 @@
+The following is a diff from the previous accessibility tree for Window: "Kiểm tra Sao chép Word 580" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 211-227, 243-326, 332-333
++					335 text 66 PASS · 0 FAIL
++					336 container
++						337 text PASS Đủ 50 phím vật lý được ghi
+PASS 47 hình gốc, 3 phím thiếu mã
+PASS Không chép thiếu một phần khi có phím chưa có mã
+PASS Báo đủ MENU/OPTN/STO và bước bấm
+PASS Sao chép ký hiệu vẫn dùng được với phím thiếu mã
+PASS Hình gốc SHIFT
+PASS Hình gốc ALPHA
+PASS Hình gốc ▲
+PASS Hình gốc ◀
+PASS Hình gốc ▶
+PASS Hình gốc ▼
+PASS Hình gốc ON
+PASS Hình gốc CALC
+PASS Hình gốc ∫dx
+PASS Hình gốc x
+PASS Hình gốc □/□
+PASS Hình gốc √
+PASS Hình gốc x²
+PASS Hình gốc ^
+PASS Hình gốc log▫
+PASS Hình gốc ln
+PASS Hình gốc (-)
+PASS
++						338 scroll area
++							339 HTML content Description: Máy tính kiểm thử, URL: 127.0.0.1:8799/index.html
++								340 container
++									341 container Máy tính fx-580VN X
++										342 text fx-580VN X
++										343 container
++											344 pop up button Cài ngay
++											345 pop up button Mở tiện ích ứng dụng
++										346 text √▸
++										347 text D
++										348 text ▲
++										349 text 1
++										350 text 2
++										351 text +
++										352 text 5
++										353 text +
++										354 text 2
++										355 text 3
++										356 text 1
++										357 text 7
++										358 text +
++										359 text 2
++										360 text 5
++										361 text 2
++										362 container
++											363 button SHIFT
++											364 button ALPHA
++											365 container
++												366 button ▲
++												367 button ◀
++												368 button ▶
++												369 button ▼
++											370 button MENU
++											371 button ON
++											372 button OPTN
++											373 button CALC
++											374 button ∫dx
++											375 button x
++											376 button □/□
++											377 button √
++											378 button x²
++											379 button ^
++											380 button log▫
++											381 button ln
++											382 button (-)
++											383 button °′″
++											384 button x⁻¹
++											385 button sin
++											386 button cos
++											387 button tan
++											388 button STO
++											389 button ENG
++											390 button (
++											391 button )
++											392 button S⇔D
++											393 button M+
++											394 button 7
++											395 button 8
++											396 button 9
++											397 button DEL
++											398 button AC
++											399 button 4
++											400 button 5
++											401 button 6
++											402 button ×
++											403 button ÷
++											404 button 1
++											405 button 2
++											406 button 3
++											407 button +
++											408 button −
++											409 button 0
++											410 button .
++											411 button ×10ˣ
++											412 button Ans
++											413 button =
++									414 container Nhật ký phím
++										415 container
++											416 heading Nhật ký phím, Value: 2
++												417 text Nhật ký phím
++											418 text 16 phím
++											419 button Đóng nhật ký phím
++										420 container Chuỗi phím
++											421 content list Các phím đã bấm
++												422 container Bước 1: AC
++												423 container Bước 2: □□
++												424 container Bước 3: 1
++												425 container Bước 4: ▶
++												426 container Bước 5: 2
++												427 container Bước 6: ▶
++												428 container Bước 7: +
++												429 container Bước 8: √
++												430 container Bước 9: 5
++												431 container Bước 10: ▶
++												432 container Bước 11: +
++												433 container Bước 12: 2
++												434 container Bước 13: x□
++												435 container Bước 14: 3
++												436 container Bước 15: ▶
++												437 container Bước 16: =
++										438 button Sao chép Word, Help: Dán vào Word, bôi đen và chọn font ES03
++										439 button Sao chép ký hiệu
++										440 button Tải ảnh PNG
++										441 button Tải JSON
++										442 button Xóa nhật ký
++										443 summary Dán vào Word bằng font ES03, Value: off
++											444 text Dán vào Word bằng font ES03
+~			82 button Reload this page, ID: ReloadButton
+~		84 button Description: Share, ID: ShareButton, Secondary Actions: Move previous, Move next, Remove from toolbar
+The focused UI element is 341 container Máy tính fx-580VN X

@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "calculator": "fx-580VN X",
+  "version": "Bản mã nguồn",
+  "exportedAt": "2026-11-30T03:02:22.512Z",
+  "omitted": 0,
+  "keys": [
+    {
+      "step": 1,
+      "key": "shift",
+      "label": "SHIFT",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 2,
+      "key": "alpha",
+      "label": "ALPHA",
+      "mode": "calculate",
+      "modifier": "shift"
+    },
+    {
+      "step": 3,
+      "key": "cursor-up",
+      "label": "▲",
+      "mode": "calculate",
+      "modifier": "alpha"
+    },
+    {
+      "step": 4,
+      "key": "cursor-left",
+      "label": "◀",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 5,
+      "key": "cursor-right",
+      "label": "▶",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 6,
+      "key": "cursor-down",
+      "label": "▼",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 7,
+      "key": "on",
+      "label": "ON",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 8,
+      "key": "calc",
+      "label": "CALC",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 9,
+      "key": "integral",
+      "label": "∫dx",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 10,
+      "key": "input-x",
+      "label": "x",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 11,
+      "key": "fraction",
+      "label": "□□",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 12,
+      "key": "sqrt",
+      "label": "√",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 13,
+      "key": "square",
+      "label": "x²",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 14,
+      "key": "power",
+      "label": "x□",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 15,
+      "key": "logn",
+      "label": "log▫",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 16,
+      "key": "ln",
+      "label": "ln",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 17,
+      "key": "negative",
+      "label": "(−)",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 18,
+      "key": "dms",
+      "label": "°′″",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 19,
+      "key": "reciprocal",
+      "label": "x⁻¹",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 20,
+      "key": "sin",
+      "label": "sin",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 21,
+      "key": "cos",
+      "label": "cos",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 22,
+      "key": "tan",
+      "label": "tan",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 23,
+      "key": "eng",
+      "label": "ENG",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 24,
+      "key": "open-paren",
+      "label": "(",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 25,
+      "key": "close-paren",
+      "label": ")",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 26,
+      "key": "toggle-exact",
+      "label": "S⇔D",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 27,
+      "key": "memory-add",
+      "label": "M+",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 28,
+      "key": "7",
+      "label": "7",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 29,
+      "key": "8",
+      "label": "8",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 30,
+      "key": "9",
+      "label": "9",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 31,
+      "key": "delete",
+      "label": "DEL",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 32,
+      "key": "clear",
+      "label": "AC",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 33,
+      "key": "4",
+      "label": "4",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 34,
+      "key": "5",
+      "label": "5",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 35,
+      "key": "6",
+      "label": "6",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 36,
+      "key": "multiply",
+      "label": "×",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 37,
+      "key": "divide",
+      "label": "÷",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 38,
+      "key": "1",
+      "label": "1",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 39,
+      "key": "2",
+      "label": "2",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 40,
+      "key": "3",
+      "label": "3",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 41,
+      "key": "add",
+      "label": "+",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 42,
+      "key": "subtract",
+      "label": "−",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 43,
+      "key": "0",
+      "label": "0",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 44,
+      "key": "dot",
+      "label": ".",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 45,
+      "key": "times10",
+      "label": "×10ˣ",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 46,
+      "key": "ans",
+      "label": "Ans",
+      "mode": "calculate",
+      "modifier": null
+    },
+    {
+      "step": 47,
+      "key": "equals",
+      "label": "=",
+      "mode": "calculate",
+      "modifier": null
+    }
+  ]
+}

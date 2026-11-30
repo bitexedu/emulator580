@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra cảm ứng và tiện ích</title><style>body{font:15px/1.6 system-ui;margin:20px;color:#203c3a}button{padding:14px}iframe{width:390px;height:844px;border:1px solid #bac9bd}#results{white-space:pre-wrap;max-height:70vh;overflow:auto}main{display:flex;gap:24px;flex-wrap:wrap}</style><h1>Kiểm tra tích hợp cảm ứng / tiện ích</h1><p>Sự kiện chạm tổng hợp trong DOM thật; không thay kiểm thử iPhone vật lý.</p><button id="run">Chạy kiểm tra</button><p id="summary" role="status"></p><main><pre id="results" role="status"></pre><iframe title="Máy tính kiểm thử" src="index.html"></iframe></main><script>
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra cảm ứng và tiện ích</title><style>body{font:15px/1.6 system-ui;margin:20px;color:#203c3a}button{padding:14px}iframe{width:390px;height:844px;border:1px solid #bac9bd}#results{white-space:pre-wrap;max-height:70vh;overflow:auto}main{display:flex;gap:24px;flex-wrap:wrap}</style><h1>Kiểm tra tích hợp cảm ứng / tiện ích</h1><p>Sự kiện chạm tổng hợp trong DOM thật; không thay kiểm thử iPhone vật lý.</p><button id="run">Chạy kiểm tra</button><p id="summary" role="status"></p><pre id="failures"></pre><main><pre id="results" role="status"></pre><iframe title="Máy tính kiểm thử" src="index.html"></iframe></main><script src="assets/keylog-glyphs-580.js"></script><script>
 const run=document.querySelector('#run'),out=document.querySelector('#results'),frame=document.querySelector('iframe');
 const params=new URLSearchParams(location.search),target=new URL(params.get('app')||'index.html',location.href);
 if(target.origin!==location.origin)throw new Error('Chỉ kiểm ứng dụng cùng origin');
@@ -535,7 +535,7 @@ try {
   d.querySelector('#app-menu-button').click();
   d.querySelector('#keylog-button').click();
   const keylogPanel=d.querySelector('#keylog-panel');
-  const shownKeys=()=>[...keylogPanel.querySelectorAll('#keylog-keys li')].map(item=>item.textContent);
+  const shownKeys=()=>[...keylogPanel.querySelectorAll('#keylog-keys li')].map(item=>(item.getAttribute('aria-label')||'').replace(/^Bước \d+: /,'').replace(/ — Chưa có hình\/mã.*$/,''));
   await new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
   const calculator=d.querySelector('#device-stage .calculator');
   const deviceBounds=calculator.getBoundingClientRect(), keylogBounds=keylogPanel.getBoundingClientRect();
@@ -557,10 +557,13 @@ try {
   check('Nhật ký giới hạn 500 bước và đánh số liên tục',
    report.keys.length===500&&report.omitted===report.keys[0].step-1,report.keys.length);
   const contextPrototype=w.CanvasRenderingContext2D.prototype, fillText=contextPrototype.fillText;
-  const labelsDrawn=[];
+  const labelsDrawn=[], pathsDrawn=[];
+  const NativePath=w.Path2D;
+  const keymap=(await (await fetch('docs/keymaps/casio-es03/580-keymap.json')).json()).mapping;
   keylogBlob=null;
   try {
    contextPrototype.fillText=function(text,...args){labelsDrawn.push(text);return fillText.call(this,text,...args);};
+   w.Path2D=function(path){pathsDrawn.push(path);return new NativePath(path);};
    await new Promise(resolve=>{
     const timer=setTimeout(resolve,2000);
     w.HTMLAnchorElement.prototype.click=function(){keylogFilename=this.download;clearTimeout(timer);resolve();};
@@ -568,14 +571,18 @@ try {
    });
   } finally {
    contextPrototype.fillText=fillText;
+   w.Path2D=NativePath;
    w.HTMLAnchorElement.prototype.click=function(){keylogFilename=this.download;};
   }
   const png=keylogBlob?.type==='image/png'&&await w.createImageBitmap(keylogBlob);
   check('Nhật ký tải ảnh PNG hợp lệ, nhiều dòng, tên tệp có thời điểm',
    png&&png.height>png.width&&/^580vnx-keylog-.*\.png$/.test(keylogFilename),keylogFilename);
   if(png)png.close();
-  check('Ảnh gồm đủ 500 nhãn phím, đúng thứ tự kể cả phần cần cuộn',
-   JSON.stringify(labelsDrawn.slice(2))===JSON.stringify(report.keys.map(event=>event.label)),labelsDrawn.length-2);
+  const nativeKeys=report.keys.flatMap(event=>{const m=keymap.find(m=>m.key===event.key);return m?[KEYLOG_GLYPHS_580[m.character].path]:[];});
+  const missingKeys=report.keys.filter(event=>!keymap.some(m=>m.key===event.key)).map(event=>event.label+' ?');
+  check('Ảnh gồm đủ 500 phím gốc và dấu báo phím thiếu mã, đúng thứ tự kể cả phần cuộn',
+   pathsDrawn.length+missingKeys.length===500&&JSON.stringify(pathsDrawn)===JSON.stringify(nativeKeys)&&
+   JSON.stringify(labelsDrawn.slice(2,2+missingKeys.length))===JSON.stringify(missingKeys),pathsDrawn.length+'/'+missingKeys.length);
   const clipboard=w.navigator.clipboard, writeText=clipboard.writeText;
   let copiedText;
   try {
@@ -594,7 +601,7 @@ try {
   const calculationBeforeClear=d.querySelector('.math-result')?.textContent;
   d.querySelector('#keylog-clear').click();
   check('Xóa nhật ký giữ nguyên kết quả tính và vô hiệu hóa xuất',
-   !shownKeys().length&&d.querySelector('#keylog-copy').disabled&&d.querySelector('#keylog-image').disabled&&d.querySelector('#keylog-download').disabled&&
+   !shownKeys().length&&d.querySelector('#keylog-copy-word').disabled&&d.querySelector('#keylog-copy').disabled&&d.querySelector('#keylog-image').disabled&&d.querySelector('#keylog-download').disabled&&
    d.querySelector('.math-result')?.textContent===calculationBeforeClear,shownKeys());
   press('C7');
   for(const [key,code] of [['+','Equal'],['8','Digit8'],['Enter','Enter']])
@@ -619,5 +626,5 @@ try {
   d.querySelector('dialog[open]')?.close();await tick();
  }
 } catch(e){failures++;out.textContent+='ERROR '+e.stack+'\n';}
-out.textContent+='\nTỔNG: '+passed+' PASS / '+failures+' FAIL';document.querySelector('#summary').textContent='TỔNG: '+passed+' PASS / '+failures+' FAIL';run.disabled=false;};
+document.querySelector('#failures').textContent=out.textContent.split('\n').filter(line=>/^(FAIL |ERROR )/.test(line)).join('\n');out.textContent+='\nTỔNG: '+passed+' PASS / '+failures+' FAIL';document.querySelector('#summary').textContent='TỔNG: '+passed+' PASS / '+failures+' FAIL';run.disabled=false;};
 </script></html>

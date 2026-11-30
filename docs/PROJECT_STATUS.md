@@ -1,4 +1,24 @@
-# PROJECT STATUS - 23/11/2026, phiếu21/11 đã kiểm chứng 3/3
+# PROJECT STATUS - 30/11/2026, Sao chép Word ES03 đã kiểm chứng
+
+## Công việc mới nhất — Sao chép Word cho 580
+
+Nhánh **codex/word-keylog-580**, bắt đầu từ3a826ae. Đã hoàn tất bản local; **chưa push/phát hành web**, chưa ghép main. Bản web công khai vẫn2026.11.23-qa.1 ·ca7a57a.
+
+- Thêm **Sao chép Word** riêng; giữ **Sao chép ký hiệu**, PNG và JSON. Word dùng chuỗi mã văn bản thuần đúng thứ tự bấm, không khoảng trắng/xuống dòng hoặc đổi SHIFT thành tên hàm. SHIFT/ALPHA là bước riêng. Giữ500 phím gần nhất và số bước thật.
+- Dùng đúng fontES03.TTF và các ôES03 màu xanh trong PDF người dùng gửi; không lấy mãCW01 của880 hoặc ES04 màu vàng. Dữ liệu, filePDF gốc và hash tại `docs/keymaps/casio-es03/580-keymap.json`; TTF gốc tại `assets/ES03.TTF`.
+- **47/50** phím có mã/hình đúng. **MENU, OPTN, STO chưa có trong ES03**: w làMODE, J làRCL, không dùng thay. Nhật ký/PNG gắn dấu? ở phím thiếu; Sao chép Word báo đủ tên/bước và chặn cả lần chép, không âm thầm bỏ phím. Muốn đủ50/50 cần font/keymap có đúng ba phím này.
+- Nhật ký SVG và PNG dùng cùng nét gốc lấy thẳng từ font, gồm phân số, căn, log và mẫu mũ; không dùng chữ hệ thống để vẽ lại các phím đã có font. Bộ trích nét dùng CoreText/CryptoKit có sẵn trên Mac, không thêm dependency sản phẩm. Font tải được trong hướng dẫn và được cache ngoại tuyến.
+- Đã **bấm47 phím → Sao chép Word → Cmd+V trong Microsoft Word → bôi đen/đổiES03**. Word hiện đúng47 hình phím. File.docx lưu đúng47 ký tự, một đoạn, không dấu cách hoặc ngắt dòng; mọi đoạn chữ dùngES03. Sau khi cài font cần mở lạiWord nếu ứng dụng chưa nhận font.
+- Đã tảiPNG/JSON thực tế từSafari, kiểm hình và thứ tự47 phím. Đã đọc cả50 phím trên trình duyệt; báo đúng ba mã thiếu.
+- Hồi quy **4668 assert/0 FAIL**, isolation **5/5**; Node **155/155** (13 bài mới). UI mới **66/66** tại320×568,390×844,1280×800; UI phiếu21/11 **24/24**.
+- **Safari cảm ứng tổng hợp:432 PASS/1 FAIL**, cùng một phép đo vị trí mũBUG-080 ở cả bản trước3a826ae và bản mới. Đã chạy bản gốc riêng để xác nhận; giữ ghi nhận chưa đạt, không chuyển thànhPASS hoặc coi là lỗi đã xử lý trong nhóm Word. Đây không thay nghiệm thu điện thoại thật. 45 pending/355 khác biệt kế thừa vẫn giữ.
+
+Hồ sơ: [checks.json](qa/2026-11-30-word/checks.json), [Word đã dán/đổi font](qa/2026-11-30-word/BITEX-580-Word-47.docx), [ảnh Word](qa/2026-11-30-word/word-es03-47.jpg), [PNG xuất thực tế](qa/2026-11-30-word/mapped47-export.png). Chạy `node --test keylog.test.js` và `keylog.browser.test.html` để kiểm lại phần mới. `engine.test.html` đã nạp thêm module mới; không đổi đáp số hoặc assert cũ.
+
+Bước tiếp theo: người dùng kiểm bản local tại http://127.0.0.1:8799/, cung cấp đúng font/keymap còn thiếu nếu cần đủ50/50. Chỉ push/cập nhật web khi có yêu cầu; không tự sửa thuật toán hoặc mở nhóm SOLVE từ nhiệm vụ này.
+
+## Mốc trước — phiếu21/11
+
 
 Kho: `bitexedu/emulator580`; nhánh sửa lỗi **codex/bugs-2111**, dựa trên23185ea. Người dùng gửi phiếu21/11 và yêu cầu xử lý các lỗi còn lại. Bản sửa đã **push kho BITEX và phát hành web** theo yêu cầu ngày23/11, chưa ghép main.
 
