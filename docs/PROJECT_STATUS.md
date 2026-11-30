@@ -2,7 +2,7 @@
 
 ## Công việc mới nhất — Sao chép Word cho 580
 
-Nhánh **codex/word-keylog-580**, bắt đầu từ3a826ae. Đã hoàn tất bản local; **chưa push/phát hành web**, chưa ghép main. Bản web công khai vẫn2026.11.23-qa.1 ·ca7a57a.
+Nhánh **codex/word-keylog-580**, bắt đầu từ3a826ae. Đã **push kho BITEX và phát hành web** theo yêu cầu ngày30/11; chưa ghép main. Bản công khai **2026.11.30-qa.1 ·204dca8**. Người dùng đồng ý giữ cách xử lý hiện tại với ba phím MENU/OPTN/STO thiếu mã ES03.
 
 - Thêm **Sao chép Word** riêng; giữ **Sao chép ký hiệu**, PNG và JSON. Word dùng chuỗi mã văn bản thuần đúng thứ tự bấm, không khoảng trắng/xuống dòng hoặc đổi SHIFT thành tên hàm. SHIFT/ALPHA là bước riêng. Giữ500 phím gần nhất và số bước thật.
 - Dùng đúng fontES03.TTF và các ôES03 màu xanh trong PDF người dùng gửi; không lấy mãCW01 của880 hoặc ES04 màu vàng. Dữ liệu, filePDF gốc và hash tại `docs/keymaps/casio-es03/580-keymap.json`; TTF gốc tại `assets/ES03.TTF`.
@@ -15,7 +15,9 @@ Nhánh **codex/word-keylog-580**, bắt đầu từ3a826ae. Đã hoàn tất b�
 
 Hồ sơ: [checks.json](qa/2026-11-30-word/checks.json), [Word đã dán/đổi font](qa/2026-11-30-word/BITEX-580-Word-47.docx), [ảnh Word](qa/2026-11-30-word/word-es03-47.jpg), [PNG xuất thực tế](qa/2026-11-30-word/mapped47-export.png). Chạy `node --test keylog.test.js` và `keylog.browser.test.html` để kiểm lại phần mới. `engine.test.html` đã nạp thêm module mới; không đổi đáp số hoặc assert cũ.
 
-Bước tiếp theo: người dùng kiểm bản local tại http://127.0.0.1:8799/, cung cấp đúng font/keymap còn thiếu nếu cần đủ50/50. Chỉ push/cập nhật web khi có yêu cầu; không tự sửa thuật toán hoặc mở nhóm SOLVE từ nhiệm vụ này.
+Đã kiểm chính gói phát hành66/66, nâng cấp từ bản23/11 thành công,39 tệp công khai trùng SHA-256 và8/8 kiểm tra trực tiếp trên web đạt. Có Cmd+V thực tế vào Word đúng16 mã từ website. [Mốc phát hành và bằng chứng](qa/2026-11-30-word/RELEASE.md).
+
+Bước tiếp theo: BITEX nghiệm thu trên **2026.11.30-qa.1 ·204dca8**. Phạm vi thiếu ba mã đã được chấp nhận; chỉ bổ sung khi có font/keymap đúng. Không tự mở nhóm SOLVE từ nhiệm vụ này.
 
 ## Mốc trước — phiếu21/11
 
@@ -44,17 +46,11 @@ Chi tiết/ảnh/nguồn: [hồ sơ phiếu21/11](qa/2026-11-21-bitex/README.md)
 
 ## Bản web đang công khai
 
-**2026.11.23-qa.1 · ca7a57a**, https://bitex-calculator-beta.netlify.app/.
-Mã nguồn: `ca7a57a8ac0c21622ae07c1143a172c10601c9de`, đã push nhánh [codex/bugs-2111](https://github.com/bitexedu/emulator580/tree/codex/bugs-2111). Netlify deploy `6b03ae5667fc73aafdea0a51`; cache `5696df24b7efcfbd`. Không ghép main hoặc push kho cá nhân.
+**2026.11.30-qa.1 ·204dca8**, https://bitex-calculator-beta.netlify.app/.
+Mã nguồn `204dca89772724172554c946b8c9865502fd58d3`, nhánh [codex/word-keylog-580](https://github.com/bitexedu/emulator580/tree/codex/word-keylog-580). Deploy `6b0cf4a5e3979e47476e8fc9`; cache `ebf6517b81a8852d`. Đã kiểm gói66/66, website8/8 và39 hash tệp. Không ghép main hoặc push kho cá nhân.
 
-- Trước phát hành chạy lại **4668 assert/0 FAIL**, isolation **5/5**, Node **142/142**.
-- UI của chính gói có mã phiên bản **24/24** tại390×844.
-- Website: metadata trùng;36 tệp công khai khớp SHA-256; HTML chỉ khác một dòng Forms do Netlify chuẩn hóa, hoàn nguyên thì trùng toàn bộ.
-- Bấm trực tiếp trên web **13/13**, đủ BUG-120–122. Nâng cấp từ bản20/11 qua menu cập nhật thành công, đọc đúng mã bản mới.
-- Hồ sơ/PDF19/11 ở commit23185ea đã được đồng bộ lên kho trong lịch sử nhánh mới.
-
-[Mốc phát hành và bằng chứng](qa/2026-11-21-bitex/RELEASE.md). Mốc web trước:2026.11.20-qa.1 ·1a99054 ([hồ sơ19/11](qa/2026-11-19-bitex/RELEASE.md)).
+Bản trước **2026.11.23-qa.1 ·ca7a57a**, deploy6b03ae5667fc73aafdea0a51/cache5696df24b7efcfbd, đã được thay thế. Hồ sơ: [phiếu21/11](qa/2026-11-21-bitex/RELEASE.md), [Word30/11](qa/2026-11-30-word/RELEASE.md).
 
 ## Tiếp theo
 
-BITEX nghiệm thu BUG-120–122 trên bản **2026.11.23-qa.1 · ca7a57a**, ưu tiên kiểm lại trên điện thoại thật. Người đã cài bản ngoại tuyến: có mạng → ⋯ → Kiểm tra cập nhật → Cập nhật phiên bản mới. Không tuyên bố toàn bộ simulator đã hoàn toàn giống máy thật từ kết quả của riêng3 ca; giữ45 pending/355 khác biệt kế thừa.
+BITEX nghiệm thu Sao chép Word và các bản vá kế thừa trên **2026.11.30-qa.1 ·204dca8**, ưu tiên kiểm lại trên điện thoại thật. Người đã cài bản ngoại tuyến: có mạng → ⋯ → Kiểm tra cập nhật → Cập nhật phiên bản mới. Không tuyên bố toàn bộ simulator đã hoàn toàn giống máy thật từ kết quả của riêng3 ca; giữ45 pending/355 khác biệt kế thừa.

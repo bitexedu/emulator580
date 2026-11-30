@@ -1,0 +1,43 @@
+{
+  "version": "2026.11.30-qa.1",
+  "commit": "204dca89772724172554c946b8c9865502fd58d3",
+  "url": "https://bitex-calculator-beta.netlify.app/",
+  "upgradeFrom": "2026.11.23-qa.1 · ca7a57a",
+  "checks": [
+    {
+      "label": "Nâng cấp từ bản 23/11 và đọc đúng phiên bản 2026.11.30-qa.1 · 204dca8",
+      "pass": true
+    },
+    {
+      "label": "Có Sao chép Word và giữ Sao chép ký hiệu",
+      "pass": true
+    },
+    {
+      "label": "Phím MENU chưa có mã được báo rõ, không chép thiếu",
+      "pass": true
+    },
+    {
+      "label": "Bấm biểu thức phân số + căn + mũ, đủ 16 bước",
+      "pass": true
+    },
+    {
+      "label": "Sao chép Word trên HTTPS báo thành công",
+      "pass": true
+    },
+    {
+      "label": "Cmd+V thật trong Word giữ đúng 16 mã, không khoảng trắng/xuống dòng",
+      "expected": "Ca1$2$+s5$+2^3$=",
+      "pass": true
+    },
+    {
+      "label": "Tải PNG trên bản công khai",
+      "pass": true
+    },
+    {
+      "label": "Sao chép ký hiệu vẫn hoạt động trên bản công khai",
+      "pass": true
+    }
+  ],
+  "fontProof": "47 glyphs verified in Word before publishing; identical font, outlines and JS verified by public SHA-256.",
+  "postPublishWord": "Normal Cmd+V produced the exact 16-character sample in a new Word document; later formatting was interrupted by concurrent Word activity."
+}

@@ -1,0 +1,136 @@
+The following is a diff from the previous accessibility tree for Window: "Kiểm tra Sao chép Word 580" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 8-68
++					107 text 66 PASS · 0 FAIL
++					108 container
++						109 text PASS Đủ 50 phím vật lý được ghi
+PASS 47 hình gốc, 3 phím thiếu mã
+PASS Không chép thiếu một phần khi có phím chưa có mã
+PASS Báo đủ MENU/OPTN/STO và bước bấm
+PASS Sao chép ký hiệu vẫn dùng được với phím thiếu mã
+PASS Hình gốc SHIFT
+PASS Hình gốc ALPHA
+PASS Hình gốc ▲
+PASS Hình gốc ◀
+PASS Hình gốc ▶
+PASS Hình gốc ▼
+PASS Hình gốc ON
+PASS Hình gốc CALC
+PASS Hình gốc ∫dx
+PASS Hình gốc x
+PASS Hình gốc □/□
+PASS Hình gốc √
+PASS Hình gốc x²
+PASS Hình gốc ^
+PASS Hình gốc log▫
+PASS Hình gốc ln
+PASS Hình gốc (-)
+PASS
++						110 scroll area
++							111 HTML content Description: Máy tính kiểm thử, URL: 127.0.0.1:8801/output/releases/2026.11.30-qa.1/web/index.html
++								112 container
++									113 container Máy tính fx-580VN X
++										114 image
++										115 container
++											116 pop up button Cài ngay
++											117 pop up button Mở tiện ích ứng dụng
++										118 text √▸
++										119 text D
++										120 text ▲
++										121 text 1
++										122 text 2
++										123 text +
++										124 text 5
++										125 text +
++										126 text 2
++										127 text 3
++										128 text 1
++										129 text 7
++										130 text +
++										131 text 2
++										132 text 5
++										133 text 2
++										134 container
++											135 button SHIFT
++											136 button ALPHA
++											137 container
++												138 button ▲
++												139 button ◀
++												140 button ▶
++												141 button ▼
++											142 button MENU
++											143 button ON
++											144 button OPTN
++											145 button CALC
++											146 button ∫dx
++											147 button x
++											148 button □/□
++											149 button √
++											150 button x²
++											151 button ^
++											152 button log▫
++											153 button ln
++											154 button (-)
++											155 button °′″
++											156 button x⁻¹
++											157 button sin
++											158 button cos
++											159 button tan
++											160 button STO
++											161 button ENG
++											162 button (
++											163 button )
++											164 button S⇔D
++											165 button M+
++											166 button 7
++											167 button 8
++											168 button 9
++											169 button DEL
++											170 button AC
++											171 button 4
++											172 button 5
++											173 button 6
++											174 button ×
++											175 button ÷
++											176 button 1
++											177 button 2
++											178 button 3
++											179 button +
++											180 button −
++											181 button 0
++											182 button .
++											183 button ×10ˣ
++											184 button Ans
++											185 button =
++									186 container Nhật ký phím
++										187 container
++											188 heading Nhật ký phím, Value: 2
++												189 text Nhật ký phím
++											190 text 16 phím
++											191 button Đóng nhật ký phím
++										192 container Chuỗi phím
++											193 content list Các phím đã bấm
++												194 container Bước 1: AC
++												195 container Bước 2: □□
++												196 container Bước 3: 1
++												197 container Bước 4: ▶
++												198 container Bước 5: 2
++												199 container Bước 6: ▶
++												200 container Bước 7: +
++												201 container Bước 8: √
++												202 container Bước 9: 5
++												203 container Bước 10: ▶
++												204 container Bước 11: +
++												205 container Bước 12: 2
++												206 container Bước 13: x□
++												207 container Bước 14: 3
++												208 container Bước 15: ▶
++												209 container Bước 16: =
++										210 button Sao chép Word, Help: Dán vào Word, bôi đen và chọn font ES03
++										211 button Sao chép ký hiệu
++										212 button Tải ảnh PNG
++										213 button Tải JSON
++										214 button Xóa nhật ký
++										215 summary Dán vào Word bằng font ES03, Value: off
++											216 text Dán vào Word bằng font ES03
+~				69 scroll bar (settable, float) 0
+The focused UI element is 113 container Máy tính fx-580VN X

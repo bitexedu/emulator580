@@ -2,7 +2,7 @@
   "testedOn": "2026-11-30",
   "branch": "codex/word-keylog-580",
   "baseCommit": "3a826ae7ba8e6166d69ec23fbc52b701ecc16549",
-  "published": false,
+  "published": true,
   "source": "../../keymaps/casio-es03/580-keymap.json",
   "physicalKeys": 50,
   "mappedKeys": 47,
@@ -86,5 +86,19 @@
   "finalTargetedTests": {
     "keylogAndPwa": 21,
     "fail": 0
-  }
+  },
+  "releaseVersion": "2026.11.30-qa.1",
+  "sourceCommit": "204dca89772724172554c946b8c9865502fd58d3",
+  "netlifyDeploy": "6b0cf4a5e3979e47476e8fc9",
+  "offlineCache": "ebf6517b81a8852d",
+  "packagedUi": {
+    "pass": 66,
+    "fail": 0
+  },
+  "publicChecks": {
+    "pass": 8,
+    "fail": 0
+  },
+  "publicAssetHashesMatched": 39,
+  "threeUnmappedKeysAcceptedByUser": true
 }
