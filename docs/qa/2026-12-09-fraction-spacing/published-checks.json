@@ -1,0 +1,47 @@
+[
+  {
+    "check": "Gọi A đủ nghiệm phức",
+    "pass": true,
+    "actual": "−32+√112i"
+  },
+  {
+    "check": "Gạch phân số có khoảng hở",
+    "pass": true,
+    "actual": [
+      "2.78125px",
+      "2.78125px"
+    ]
+  },
+  {
+    "check": "Tổng hai nghiệm",
+    "pass": true,
+    "actual": "−3"
+  },
+  {
+    "check": "Tích hai nghiệm",
+    "pass": true,
+    "actual": "5"
+  },
+  {
+    "check": "Tải lại giữ nghiệm A",
+    "pass": true,
+    "actual": "−\n3\n2\n+\n√\n11\n2\ni"
+  },
+  {
+    "check": "Đúng phiên bản sau nâng cấp",
+    "pass": true,
+    "actual": "Phiên bản 2026.12.09-qa.1 · 3fd0b0d"
+  },
+  {
+    "check": "Nhật ký bỏ dấu hỏi",
+    "pass": true,
+    "actual": [
+      "MENU"
+    ]
+  },
+  {
+    "check": "Nâng cấp từ bản 2026.11.23-qa.1 bằng nút cập nhật",
+    "pass": true,
+    "actual": "Đã bấm Cập nhật phiên bản mới; sau tải lại hiển thị 2026.12.09-qa.1 · 3fd0b0d"
+  }
+]

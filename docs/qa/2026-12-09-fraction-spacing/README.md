@@ -16,4 +16,4 @@ Dấu âm của font LCD chạm cạnh gạch phân số khi khoảng cách ngo�
 
 ## Phát hành
 
-Người dùng đã yêu cầu kiểm tra/sửa trước rồi push. Bản sẽ gắn phiên bản **2026.12.09-qa.1**, đẩy nhánh `codex/complex-root-store` lên kho BITEX và cập nhật website hiện có; không ghép main. Xem RELEASE.md khi hoàn tất để lấy mã nguồn, mã deploy và kết quả kiểm tra trực tiếp trên web.
+Người dùng đã yêu cầu kiểm tra/sửa trước rồi push. Bản đã phát hành với phiên bản **2026.12.09-qa.1**, đẩy nhánh `codex/complex-root-store` lên kho BITEX và cập nhật website hiện có; không ghép main. Xem RELEASE.md để lấy mã nguồn, mã deploy và kết quả kiểm tra trực tiếp trên web.

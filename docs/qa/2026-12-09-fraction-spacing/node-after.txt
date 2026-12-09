@@ -1,0 +1,9 @@
+✔ hủy ngón thứ nhất rồi chạm ngón mới khi ngón thứ hai chưa nhả không lỗi (0.097125ms)
+ℹ tests 164
+ℹ suites 0
+ℹ pass 164
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.538959

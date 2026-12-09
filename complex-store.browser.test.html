@@ -3,7 +3,8 @@
 <h1>Lưu nghiệm phức · fx-580VN X</h1><button id="run">Chạy kiểm tra</button><p id="summary"></p><pre id="failures"></pre><main><pre id="results"></pre><iframe title="Máy tính kiểm thử"></iframe></main>
 <script>
 const frame=document.querySelector('iframe'),out=document.querySelector('#results'),summary=document.querySelector('#summary');
-const params=new URLSearchParams(location.search);frame.src='index.html';
+const params=new URLSearchParams(location.search),target=new URL(params.get('app')||'index.html',location.href);
+if(target.origin!==location.origin)throw Error('Chỉ kiểm cùng origin');frame.src=target.href;
 for(const axis of ['width','height']){const n=Number(params.get(axis));frame.style[axis]=(n>=280&&n<=1600?n:axis==='width'?390:844)+'px';}
 document.querySelector('#run').onclick=async()=>{
  let pass=0,fail=0,d=frame.contentDocument;out.textContent='';document.querySelector('#failures').textContent='';

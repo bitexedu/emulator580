@@ -1,0 +1,176 @@
+{
+  "version": "2026.12.09-qa.1",
+  "commit": "3fd0b0d06d57a4991838378a712fbd6bede18056",
+  "cache": "b15cf926a9125ac1",
+  "deployId": "6b18ec9936affa6ed3c42a6d",
+  "metadataMatches": true,
+  "filesMatched": 39,
+  "checks": [
+    {
+      "path": "index.html",
+      "same": false
+    },
+    {
+      "path": "manifest.webmanifest",
+      "same": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "same": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "same": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "same": true
+    },
+    {
+      "path": "style.css",
+      "same": true
+    },
+    {
+      "path": "device.css",
+      "same": true
+    },
+    {
+      "path": "assets/lcd-numerals.ttf",
+      "same": true
+    },
+    {
+      "path": "assets/lcd-text.ttf",
+      "same": true
+    },
+    {
+      "path": "feedback.css",
+      "same": true
+    },
+    {
+      "path": "assets/device-face.svg",
+      "same": true
+    },
+    {
+      "path": "assets/ES03.TTF",
+      "same": true
+    },
+    {
+      "path": "engine.js",
+      "same": true
+    },
+    {
+      "path": "complex.js",
+      "same": true
+    },
+    {
+      "path": "matrix.js",
+      "same": true
+    },
+    {
+      "path": "vector.js",
+      "same": true
+    },
+    {
+      "path": "verify.js",
+      "same": true
+    },
+    {
+      "path": "coefficient-editor.js",
+      "same": true
+    },
+    {
+      "path": "ratio.js",
+      "same": true
+    },
+    {
+      "path": "equation.js",
+      "same": true
+    },
+    {
+      "path": "inequality.js",
+      "same": true
+    },
+    {
+      "path": "statistics.js",
+      "same": true
+    },
+    {
+      "path": "distribution.js",
+      "same": true
+    },
+    {
+      "path": "base-n.js",
+      "same": true
+    },
+    {
+      "path": "table.js",
+      "same": true
+    },
+    {
+      "path": "keypad.js",
+      "same": true
+    },
+    {
+      "path": "touch.js",
+      "same": true
+    },
+    {
+      "path": "assets/keylog-glyphs-580.js",
+      "same": true
+    },
+    {
+      "path": "keylog.js",
+      "same": true
+    },
+    {
+      "path": "ui.js",
+      "same": true
+    },
+    {
+      "path": "bridge.js",
+      "same": true
+    },
+    {
+      "path": "keyboard.js",
+      "same": true
+    },
+    {
+      "path": "feedback.js",
+      "same": true
+    },
+    {
+      "path": "app.js",
+      "same": true
+    },
+    {
+      "path": "feedback-success.html",
+      "same": true
+    },
+    {
+      "path": "_headers",
+      "configurationOnly": true
+    },
+    {
+      "path": "robots.txt",
+      "same": true
+    },
+    {
+      "path": "sw.js",
+      "same": true
+    },
+    {
+      "path": "assets/menu-tiles.svg",
+      "same": true
+    },
+    {
+      "path": "assets/device-face-blue.svg",
+      "same": true
+    },
+    {
+      "path": "assets/device-face-pink.svg",
+      "same": true
+    }
+  ],
+  "assetFailures": [],
+  "indexNormalizedMatches": true
+}

@@ -1,0 +1,9 @@
+LOG OK: [ĐÃ XÁC NHẬN 2026-11-16] Poisson CD 8, λ=6
+LOG OK: [ĐÃ XÁC NHẬN 2026-11-16] Poisson CD 10, λ=6
+LOG OK: [ĐÃ XÁC NHẬN 2026-11-07] Normal CD Variable giữ đuôi 9..10
+LOG OK: [TOÁN HỌC 2026-11-16] BUG-093 −3x̂
+LOG OK: [TOÁN HỌC 2026-11-16] BUG-093 −(3x̂)
+LOG Đã chạy xong toàn bộ test.
+---
+Tổng assert: 4668 | FAIL: 0
+Engine isolation: 5 checks | 0 FAIL

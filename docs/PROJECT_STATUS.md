@@ -6,12 +6,12 @@ Người dùng yêu cầu sửa trước rồi push. Đã đo và sửa khoảng
 
 - Trước sửa có9 lỗi khoảng hở; sau sửa **24/24** tại390×844,320×568,1280×800.
 - Đạt **4668 assert/0 FAIL**, isolation5/5 và **164/164 Node**. UI lưu nghiệm18/18, nhật ký67/67, Chrome cảm ứng433/433.
-- Chuẩn bị phát hành **2026.12.09-qa.1** từ nhánh `codex/complex-root-store`, gồm cả sửa lưu nghiệm phức/nhật ký844879c. Người dùng đã cho phép push kho BITEX và cập nhật web, không ghép main.
-- Hồ sơ: [QA phân số09/12](qa/2026-12-09-fraction-spacing/README.md). Giữ45 pending/355 khác biệt kế thừa và nợ Safari BUG080.
+- Đã **push kho BITEX và cập nhật web** theo yêu cầu: **2026.12.09-qa.1 ·3fd0b0d**, nhánh `codex/complex-root-store`, gồm cả sửa lưu nghiệm phức/nhật ký844879c. Không ghép main. Netlify deploy `6b18ec9936affa6ed3c42a6d`, cache `b15cf926a9125ac1`.
+- Chính gói phát hành đạt24/24 khoảng hở,18/18 lưu nghiệm và67/67 nhật ký. Web8/8 kiểm tra đạt, gồm nâng cấp từ bản23/11, đúng mã phiên bản, lưu/gọi nghiệm sau tải lại, tổng−3/tích5 và gạch phân số có khoảng hở. Hồ sơ: [QA phân số09/12](qa/2026-12-09-fraction-spacing/README.md), [phát hành](qa/2026-12-09-fraction-spacing/RELEASE.md). Giữ45 pending/355 khác biệt kế thừa và nợ Safari BUG080.
 
 ## Mốc trước — lưu nghiệm phức vào biến
 
-Nhánh **codex/complex-root-store**, từ85fb2e9. Người dùng báo STO trên nghiệm phức và yêu cầu bỏ dấu? ở nhật ký. Đã sửa và kiểm tra local; **chưa push hoặc cập nhật web**.
+Nhánh **codex/complex-root-store**, từ85fb2e9. Người dùng báo STO trên nghiệm phức và yêu cầu bỏ dấu? ở nhật ký. Đã sửa và kiểm tra local ở mốc này; đã được đưa vào bản phát hành09/12 ghi phía trên.
 
 - Sửa đường lưu Equation: lấy cả phần thực và phần ảo của nghiệm đang xem, hỗ trợ dạng căn và thập phân bậc2–4. Trước sửa nghiệm phức bị bỏ qua, biến giữ giá trị cũ. Giữ nguyên Ans, vị trí nghiệm và độ chính xác khi dùng S⇔D/Sci; không đổi thuật toán giải.
 - Tự bấm CASIO580 chính thức trong Chrome ngày09/12: x²+3x+5; lưu hai nghiệm liên hợp vào biến; gọi lại trong Complex; tổng−3, tích5. Cũng kiểm việc rời Complex xóa phần ảo theo CASIO. Muốn dùng đầy đủ nghiệm phức sau khi lưu từ Equation, chọn MENU2.
@@ -68,11 +68,11 @@ Chi tiết/ảnh/nguồn: [hồ sơ phiếu21/11](qa/2026-11-21-bitex/README.md)
 
 ## Bản web đang công khai
 
-**2026.11.30-qa.1 ·204dca8**, https://bitex-calculator-beta.netlify.app/.
-Mã nguồn `204dca89772724172554c946b8c9865502fd58d3`, nhánh [codex/word-keylog-580](https://github.com/bitexedu/emulator580/tree/codex/word-keylog-580). Deploy `6b0cf4a5e3979e47476e8fc9`; cache `ebf6517b81a8852d`. Đã kiểm gói66/66, website8/8 và39 hash tệp. Không ghép main hoặc push kho cá nhân.
+**2026.12.09-qa.1 ·3fd0b0d**, https://bitex-calculator-beta.netlify.app/.
+Mã nguồn `3fd0b0d06d57a4991838378a712fbd6bede18056`, nhánh [codex/complex-root-store](https://github.com/bitexedu/emulator580/tree/codex/complex-root-store). Deploy `6b18ec9936affa6ed3c42a6d`; cache `b15cf926a9125ac1`. Đã kiểm gói109/109 và web8/8. Bản trước2026.11.30-qa.1 ·204dca8 đã được thay thế. Không ghép main hoặc push kho cá nhân.
 
-Bản trước **2026.11.23-qa.1 ·ca7a57a**, deploy6b03ae5667fc73aafdea0a51/cache5696df24b7efcfbd, đã được thay thế. Hồ sơ: [phiếu21/11](qa/2026-11-21-bitex/RELEASE.md), [Word30/11](qa/2026-11-30-word/RELEASE.md).
+Hồ sơ: [phân số09/12](qa/2026-12-09-fraction-spacing/RELEASE.md), [Word30/11](qa/2026-11-30-word/RELEASE.md).
 
 ## Tiếp theo
 
-BITEX nghiệm thu Sao chép Word và các bản vá kế thừa trên **2026.11.30-qa.1 ·204dca8**, ưu tiên kiểm lại trên điện thoại thật. Người đã cài bản ngoại tuyến: có mạng → ⋯ → Kiểm tra cập nhật → Cập nhật phiên bản mới. Không tuyên bố toàn bộ simulator đã hoàn toàn giống máy thật từ kết quả của riêng3 ca; giữ45 pending/355 khác biệt kế thừa.
+BITEX kiểm lại trên **2026.12.09-qa.1 ·3fd0b0d**, ưu tiên phân số âm và lưu/gọi nghiệm phức. Người đã cài bản ngoại tuyến: có mạng → ⋯ → Kiểm tra cập nhật → Cập nhật phiên bản mới; đọc đúng mã bản trước nghiệm thu. Giữ45 pending/355 khác biệt kế thừa và nợ Safari BUG080, không tuyên bố toàn bộ simulator hoàn toàn giống máy thật.

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "fraction-spacing.browser.test.html",
+    "summary": "24 PASS · 0 FAIL",
+    "failures": ""
+  },
+  {
+    "file": "complex-store.browser.test.html",
+    "src": "http://127.0.0.1:8804/output/releases/2026.12.09-qa.1/web/index.html",
+    "summary": "18 PASS · 0 FAIL",
+    "failures": ""
+  },
+  {
+    "file": "keylog.browser.test.html",
+    "summary": "67 PASS · 0 FAIL",
+    "failures": ""
+  }
+]
