@@ -1,0 +1,4 @@
+{
+  "summary": "24 PASS · 0 FAIL",
+  "results": "PASS 120 Matrix nhập Abs(\nPASS 120 Matrix chọn MatA trong ngoặc\nPASS 120 Matrix kết quả tuyệt đối từng ô\nPASS 120 Vector nhập Abs(\nPASS 120 Vector chọn VctA trong ngoặc\nPASS 120 Vector kết quả bằng 5\nPASS 120 Calculate giữ mẫu giá trị tuyệt đối\nPASS 121 giá trị sát biên không Math ERROR\nPASS 121 Ans giữ giá trị gốc\nPASS 121 STO A giữ qua tải lại\nPASS 121 số âm sát biên\nPASS 121 Sci 3 không ra số mũ 100\nPASS 121 Complex cùng giới hạn hợp lệ\nPASS 121 lũy thừa 10^100 vẫn Math ERROR\nPASS 121 tràn trung gian không được phục hồi\nPASS 122 ×10ˣ 100 báo Syntax ERROR\nPASS 122 ×10ˣ z100 báo Syntax ERROR\nPASS 122 ×10ˣ 099 báo Syntax ERROR\nPASS 122 số mũ hợp lệ 01\nPASS 122 số mũ hợp lệ 00\nPASS 122 số mũ hợp lệ 99\nPASS 122 số mũ hợp lệ z99\nPASS 122 Complex cũng báo Syntax ERROR\nPASS Kết thúc không còn thông báo lỗi\n"
+}

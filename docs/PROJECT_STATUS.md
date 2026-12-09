@@ -1,6 +1,19 @@
-# PROJECT STATUS - 30/11/2026, Sao chép Word ES03 đã kiểm chứng
+# PROJECT STATUS - 09/12/2026, sửa lưu nghiệm phức và nhãn nhật ký
 
-## Công việc mới nhất — Sao chép Word cho 580
+## Công việc mới nhất — lưu nghiệm phức vào biến
+
+Nhánh **codex/complex-root-store**, từ85fb2e9. Người dùng báo STO trên nghiệm phức và yêu cầu bỏ dấu? ở nhật ký. Đã sửa và kiểm tra local; **chưa push hoặc cập nhật web**.
+
+- Sửa đường lưu Equation: lấy cả phần thực và phần ảo của nghiệm đang xem, hỗ trợ dạng căn và thập phân bậc2–4. Trước sửa nghiệm phức bị bỏ qua, biến giữ giá trị cũ. Giữ nguyên Ans, vị trí nghiệm và độ chính xác khi dùng S⇔D/Sci; không đổi thuật toán giải.
+- Tự bấm CASIO580 chính thức trong Chrome ngày09/12: x²+3x+5; lưu hai nghiệm liên hợp vào biến; gọi lại trong Complex; tổng−3, tích5. Cũng kiểm việc rời Complex xóa phần ảo theo CASIO. Muốn dùng đầy đủ nghiệm phức sau khi lưu từ Equation, chọn MENU2.
+- Bỏ dấu? sau MENU/OPTN/STO ở nhật ký và PNG. Sao chép Word vẫn báo đúng ba phím chưa có mã ES03; không gán mã giả hoặc bỏ phím.
+- Đạt **4668 assert/0 FAIL**, isolation5/5; **164/164 Node** (9 bài mới). UI lưu nghiệm18/18 và nhật ký67/67 tại320×568,390×844,1280×800; Chrome cảm ứng433/433, UI phiếu21/11 đạt24/24. Có kiểm tải lại trang và gọi đủ hai phần nghiệm. Giữ45 pending/355 khác biệt kế thừa; nợ Safari hình học BUG080 không nằm trong nhóm này.
+
+Hồ sơ và ảnh: [QA09/12](qa/2026-12-09-complex-store/README.md). Chạy `complex-store.browser.test.html` và `node --test complex-store.test.js` để kiểm riêng nhóm mới. Bản xem local: http://127.0.0.1:8802/.
+
+Bước tiếp theo: người dùng kiểm tra bản sửa local; cập nhật kho/web khi có yêu cầu phát hành. Bản web hiện vẫn **2026.11.30-qa.1 ·204dca8**.
+
+## Mốc trước — Sao chép Word cho 580
 
 Nhánh **codex/word-keylog-580**, bắt đầu từ3a826ae. Đã **push kho BITEX và phát hành web** theo yêu cầu ngày30/11; chưa ghép main. Bản công khai **2026.11.30-qa.1 ·204dca8**. Người dùng đồng ý giữ cách xử lý hiện tại với ba phím MENU/OPTN/STO thiếu mã ES03.
 

@@ -579,7 +579,7 @@ try {
    png&&png.height>png.width&&/^580vnx-keylog-.*\.png$/.test(keylogFilename),keylogFilename);
   if(png)png.close();
   const nativeKeys=report.keys.flatMap(event=>{const m=keymap.find(m=>m.key===event.key);return m?[KEYLOG_GLYPHS_580[m.character].path]:[];});
-  const missingKeys=report.keys.filter(event=>!keymap.some(m=>m.key===event.key)).map(event=>event.label+' ?');
+  const missingKeys=report.keys.filter(event=>!keymap.some(m=>m.key===event.key)).map(event=>event.label);
   check('Ảnh gồm đủ 500 phím gốc và dấu báo phím thiếu mã, đúng thứ tự kể cả phần cuộn',
    pathsDrawn.length+missingKeys.length===500&&JSON.stringify(pathsDrawn)===JSON.stringify(nativeKeys)&&
    JSON.stringify(labelsDrawn.slice(2,2+missingKeys.length))===JSON.stringify(missingKeys),pathsDrawn.length+'/'+missingKeys.length);

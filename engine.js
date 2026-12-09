@@ -6936,7 +6936,7 @@ function createEngine(options = {}) {
   }
 
   function setRegisterValue(name, value) {
-    variablesImaginary[name] = 0;
+    variablesImaginary[name] = value.imaginary ?? 0;
     variables[name] = value.value;
     variablesExact[name] = value.memoryExact || value.exact;
     variablesExactSurd[name] = value.exactSurd;
@@ -7622,11 +7622,20 @@ function createEngine(options = {}) {
         if (!solved || solved.kind !== 'roots') return null;
         const selected = solved.roots[rootIndex];
         if (!selected) return null;
-        const exact = selected.form === 'fraction' ? selected.fraction : null;
-        const exactSurd = selected.form === 'surd' ? selected.surd : exact ? surdFromFraction(exact) : null;
+        // CASIO 2026-12-09: STO on a complex root retains both components;
+        // switching Equation -> Complex must not turn the register into zero.
+        // Use the underlying root, never its S⇔D/Sci display string.
+        const complex = selected.form === 'complex';
+        const exact = selected.form === 'fraction' ? selected.fraction
+          : complex && selected.re.coeff.num === 0n ? selected.re.rational : null;
+        const exactSurd = complex ? selected.re
+          : selected.form === 'surd' ? selected.surd : exact ? surdFromFraction(exact) : null;
         const value = exact ? fracToNumber(exact) : exactSurd ? surdToNumber(exactSurd)
+          : selected.form === 'complexDecimal' ? selected.re
           : selected.form === 'decimal' ? selected.value : null;
-        return value === null ? null : { value, exact, exactSurd, exactPi: null };
+        const imaginary = complex ? surdToNumber(selected.im)
+          : selected.form === 'complexDecimal' ? selected.im : 0;
+        return value === null ? null : { value, imaginary, exact, exactSurd, exactPi: null };
       },
 
       // Nghiệm ĐANG XEM có dạng chính xác đáng đổi hay không. Nghiệm nguyên,

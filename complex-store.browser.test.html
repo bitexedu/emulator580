@@ -1,0 +1,39 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra lưu nghiệm phức 580</title>
+<style>body{font:14px/1.5 system-ui;margin:12px}main{display:flex;gap:16px}iframe{border:1px solid #ccc}pre{white-space:pre-wrap;max-width:550px}button{padding:10px}</style>
+<h1>Lưu nghiệm phức · fx-580VN X</h1><button id="run">Chạy kiểm tra</button><p id="summary"></p><pre id="failures"></pre><main><pre id="results"></pre><iframe title="Máy tính kiểm thử"></iframe></main>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('#results'),summary=document.querySelector('#summary');
+const params=new URLSearchParams(location.search);frame.src='index.html';
+for(const axis of ['width','height']){const n=Number(params.get(axis));frame.style[axis]=(n>=280&&n<=1600?n:axis==='width'?390:844)+'px';}
+document.querySelector('#run').onclick=async()=>{
+ let pass=0,fail=0,d=frame.contentDocument;out.textContent='';document.querySelector('#failures').textContent='';
+ const check=(label,ok,actual)=>{out.textContent+=(ok?'PASS ':'FAIL ')+label+(ok?'':' — '+actual)+'\n';if(!ok)document.querySelector('#failures').textContent+='FAIL '+label+' — '+actual+'\n';ok?pass++:fail++;};
+ const map={w:'MENU',q:'SHIFT',Q:'ALPHA',C:'AC',J:'STO',z:'(-)',x:'°′″',R:'▼',n:'S⇔D',M:'Ans',T:'OPTN','[':'x',m:'M+'};
+ const press=seq=>{for(const k of seq){const el=[...d.querySelectorAll('.key')].find(el=>el.getAttribute('aria-label')===(map[k]||k));if(!el)throw Error('Thiếu phím '+k);el.click();}};
+ const get=id=>d.getElementById(id),text=()=>get('screen').textContent.replace(/[\s|]/g,'').replace(/−/g,'-');
+ const result=()=>d.querySelector('.screen-line-result')?.textContent.replace(/\s/g,'').replace(/−/g,'-');
+ const reload=()=>new Promise(resolve=>{frame.onload=()=>{d=frame.contentDocument;resolve();};frame.contentWindow.location.reload();});
+ try{
+  await d.fonts.ready;press('Cq93=Cw1C9=w9221=3=5==');
+  const first=text();check('Hiện nghiệm x₁ phức',first.includes('x₁=')&&first.includes('11i2'),first);
+  press('Jz');check('Lưu A có thông báo đúng biến',!get('equation-store-notice').hidden&&get('equation-store-notice').textContent.endsWith('A'));
+  check('STO giữ màn nghiệm x₁',text()===first,text());check('Kết thúc chọn STO',get('store-badge').hidden);
+  press('R');const second=text();check('▼ chọn nghiệm x₂',second.includes('x₂='),second);
+  press('Jx');check('STO B giữ đúng nghiệm x₂',text()===second,text());
+  get('app-menu-button').click();get('keylog-button').click();
+  for(const label of ['MENU','STO']){const entries=[...d.querySelectorAll('.keylog-unmapped-key')].filter(li=>li.textContent.startsWith(label));check('Nhật ký '+label+' không có dấu hỏi',entries.length>0&&entries.every(li=>li.textContent===label));}
+  press('w2Qz=');check('Gọi A giữ cả phần thực và phần ảo',result()==='-32+√112i',result());
+  press('CQz+Qx=');check('A+B = −3',result()==='-3',result());
+  press('CQz×Qx=');check('A×B = 5',result()==='5',result());
+  await reload();await d.fonts.ready;press('w2Qz=');check('Tải lại trang vẫn gọi đủ nghiệm A',result()==='-32+√112i',result());
+  press('CQx=');check('Tải lại trang vẫn gọi đủ nghiệm B',result()==='-32-√112i',result());
+  press('w9221=0=4==J[');check('Nghiệm thuần ảo lưu vào x',get('equation-store-notice').textContent.endsWith('x'));
+  press('RJm');check('M thuần ảo vẫn bật chỉ báo M',get('memory-badge').textContent==='M');
+  press('w2[=');check('Gọi x = 2i',result()==='2i',result());
+  press('CQm=');check('Gọi M = −2i',result()==='-2i',result());
+  press('T');get('app-menu-button').click();get('keylog-button').click();
+  const optn=[...d.querySelectorAll('.keylog-unmapped-key')].filter(li=>li.textContent==='OPTN');check('OPTN cũng không có dấu hỏi',optn.length>0);
+ }catch(error){check('Thực thi',false,error.stack||String(error));}
+ summary.textContent=pass+' PASS · '+fail+' FAIL';summary.dataset.done='true';
+};
+</script></html>

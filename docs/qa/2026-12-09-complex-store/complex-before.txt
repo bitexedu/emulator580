@@ -1,0 +1,141 @@
+✖ [ĐÃ XÁC NHẬN 2026-12-09] Equation STO lưu cả hai nghiệm x²+3x+5, giữ màn nghiệm và Ans (4.293ms)
+✖ [ĐÃ XÁC NHẬN 2026-12-09] Tổng và tích hai nghiệm đã lưu là −3 và 5 (1.079416ms)
+✔ Equation STO không ghi đè Ans trước đó, kể cả nghiệm phức (0.510708ms)
+✖ S⇔D và Sci không làm tròn giá trị nghiệm được lưu (2.774542ms)
+✖ Nghiệm thuần ảo lưu được vào x và M, chỉ báo M tính cả phần ảo (0.333209ms)
+✖ Dạng nghiệm phức bậc 3/4, gồm nghiệm thập phân, được lưu theo nghiệm đang chọn (0.733875ms)
+✖ Tải lại giữ đủ hai phần nghiệm và dạng chính xác phần thực; giá trị thực mới xóa phần ảo cũ (0.677ms)
+✔ Màn chữ/không có nghiệm không được ghi đè biến hoặc báo lưu thành công (0.208292ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 2
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.18375
+
+✖ failing tests:
+
+test at complex-store.test.js:19:1
+✖ [ĐÃ XÁC NHẬN 2026-12-09] Equation STO lưu cả hai nghiệm x²+3x+5, giữ màn nghiệm và Ans (4.293ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   'A',
+  -   'B'
+  - ]
+
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:23:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'A', 'B' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at complex-store.test.js:27:1
+✖ [ĐÃ XÁC NHẬN 2026-12-09] Tổng và tích hai nghiệm đã lưu là −3 và 5 (1.079416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '0' !== '−3'
+
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:29:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0',
+    expected: '−3',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at complex-store.test.js:34:1
+✖ S⇔D và Sci không làm tròn giá trị nghiệm được lưu (2.774542ms)
+  AssertionError [ERR_ASSERTION]: 0 ≠ -1.5
+      at close (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:16:39)
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:36:47)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at complex-store.test.js:38:1
+✖ Nghiệm thuần ảo lưu được vào x và M, chỉ báo M tính cả phần ảo (0.333209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:39:87)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at complex-store.test.js:42:1
+✖ Dạng nghiệm phức bậc 3/4, gồm nghiệm thập phân, được lưu theo nghiệm đang chọn (0.733875ms)
+  AssertionError [ERR_ASSERTION]: 0 ≠ -1
+      at close (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:16:39)
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:47:66)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at complex-store.test.js:53:1
+✖ Tải lại giữ đủ hai phần nghiệm và dạng chính xác phần thực; giá trị thực mới xóa phần ảo cũ (0.677ms)
+  AssertionError [ERR_ASSERTION]: 0 ≠ -1.5
+      at close (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:16:39)
+      at TestContext.<anonymous> (/Users/danieltran/Documents/ChatGPT/Dự án giả lập máy tính CASIO/output/github/emulator580/complex-store.test.js:55:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

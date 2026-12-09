@@ -1,0 +1,26 @@
+[
+  {
+    "size": [
+      390,
+      844
+    ],
+    "summary": "18 PASS · 0 FAIL",
+    "results": "PASS Hiện nghiệm x₁ phức\nPASS Lưu A có thông báo đúng biến\nPASS STO giữ màn nghiệm x₁\nPASS Kết thúc chọn STO\nPASS ▼ chọn nghiệm x₂\nPASS STO B giữ đúng nghiệm x₂\nPASS Nhật ký MENU không có dấu hỏi\nPASS Nhật ký STO không có dấu hỏi\nPASS Gọi A giữ cả phần thực và phần ảo\nPASS A+B = −3\nPASS A×B = 5\nPASS Tải lại trang vẫn gọi đủ nghiệm A\nPASS Tải lại trang vẫn gọi đủ nghiệm B\nPASS Nghiệm thuần ảo lưu vào x\nPASS M thuần ảo vẫn bật chỉ báo M\nPASS Gọi x = 2i\nPASS Gọi M = −2i\nPASS OPTN cũng không có dấu hỏi\n"
+  },
+  {
+    "size": [
+      320,
+      568
+    ],
+    "summary": "18 PASS · 0 FAIL",
+    "results": "PASS Hiện nghiệm x₁ phức\nPASS Lưu A có thông báo đúng biến\nPASS STO giữ màn nghiệm x₁\nPASS Kết thúc chọn STO\nPASS ▼ chọn nghiệm x₂\nPASS STO B giữ đúng nghiệm x₂\nPASS Nhật ký MENU không có dấu hỏi\nPASS Nhật ký STO không có dấu hỏi\nPASS Gọi A giữ cả phần thực và phần ảo\nPASS A+B = −3\nPASS A×B = 5\nPASS Tải lại trang vẫn gọi đủ nghiệm A\nPASS Tải lại trang vẫn gọi đủ nghiệm B\nPASS Nghiệm thuần ảo lưu vào x\nPASS M thuần ảo vẫn bật chỉ báo M\nPASS Gọi x = 2i\nPASS Gọi M = −2i\nPASS OPTN cũng không có dấu hỏi\n"
+  },
+  {
+    "size": [
+      1280,
+      800
+    ],
+    "summary": "18 PASS · 0 FAIL",
+    "results": "PASS Hiện nghiệm x₁ phức\nPASS Lưu A có thông báo đúng biến\nPASS STO giữ màn nghiệm x₁\nPASS Kết thúc chọn STO\nPASS ▼ chọn nghiệm x₂\nPASS STO B giữ đúng nghiệm x₂\nPASS Nhật ký MENU không có dấu hỏi\nPASS Nhật ký STO không có dấu hỏi\nPASS Gọi A giữ cả phần thực và phần ảo\nPASS A+B = −3\nPASS A×B = 5\nPASS Tải lại trang vẫn gọi đủ nghiệm A\nPASS Tải lại trang vẫn gọi đủ nghiệm B\nPASS Nghiệm thuần ảo lưu vào x\nPASS M thuần ảo vẫn bật chỉ báo M\nPASS Gọi x = 2i\nPASS Gọi M = −2i\nPASS OPTN cũng không có dấu hỏi\n"
+  }
+]

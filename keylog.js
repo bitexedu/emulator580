@@ -66,12 +66,12 @@ function paintKeylog580(canvas, report, PathConstructor = typeof Path2D === 'fun
       c.scale(scale, -scale); c.fill(new PathConstructor(glyph.path)); c.restore();
     } else {
       c.strokeStyle = '#976324'; c.strokeRect(x, y, cellWidth - 6, cellHeight - 6);
-      c.font = '650 12px system-ui, sans-serif'; c.fillText(label + ' ?', cx, cy, cellWidth - 10);
+      c.font = '650 12px system-ui, sans-serif'; c.fillText(label, cx, cy, cellWidth - 10);
     }
   });
   if (missing.length) {
     c.textAlign = 'left'; c.font = '12px system-ui, sans-serif';
-    c.fillText('? Chưa có hình/mã ES03:', padding, gridBottom + 12);
+    c.fillText('Chưa có hình/mã ES03:', padding, gridBottom + 12);
     c.fillText([...new Set(missing.map(k => k.label))].join(', '), padding, gridBottom + 29, width - padding * 2);
   }
   return true;
@@ -112,7 +112,7 @@ function initializeKeylog580({getMode, getModifier}) {
       path.setAttribute('d', glyph.path); path.setAttribute('transform', 'scale(1,-1)');
       svg.append(path); li.append(svg);
     } else {
-      li.setAttribute('class', 'keylog-unmapped-key'); li.textContent = entry.label + ' ?';
+      li.setAttribute('class', 'keylog-unmapped-key'); li.textContent = entry.label;
       li.title += ' — Chưa có hình/mã trong ES03'; li.setAttribute('aria-label', li.title);
     }
     return li;
@@ -166,7 +166,7 @@ function initializeKeylog580({getMode, getModifier}) {
         if (!blob) { showStatus(failure); return; }
         save(blob, snapshot.exportedAt, 'png');
         const missing = keylogMissing580(snapshot.keys);
-        showStatus('Đã tạo ảnh PNG.' + (missing.length ? ' Phím có dấu ? chưa có hình ES03.' : ''));
+        showStatus('Đã tạo ảnh PNG.' + (missing.length ? ' Phím chưa có hình ES03 dùng nhãn chữ.' : ''));
       }, 'image/png');
     } catch (_) { showStatus(failure); }
   });

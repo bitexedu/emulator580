@@ -25,6 +25,7 @@ document.querySelector('#run').onclick=async()=>{
   buttons.forEach(b=>b.click());
   check('Đủ 50 phím vật lý được ghi',get('keylog-keys').children.length===50,get('keylog-count').textContent);
   check('47 hình gốc, 3 phím thiếu mã',d.querySelectorAll('.keylog-native-key').length===47&&d.querySelectorAll('.keylog-unmapped-key').length===3);
+  check('MENU/OPTN/STO chỉ hiện tên phím, không có dấu hỏi',[...d.querySelectorAll('.keylog-unmapped-key')].map(li=>li.textContent).join('/')==='MENU/OPTN/STO');
   await get('keylog-copy-word').click();await Promise.resolve();
   check('Không chép thiếu một phần khi có phím chưa có mã',writes.length===0,writes);
   check('Báo đủ MENU/OPTN/STO và bước bấm',/MENU \(bước 7\).*OPTN \(bước 9\).*STO \(bước 25\)/.test(get('keylog-status').textContent),get('keylog-status').textContent);

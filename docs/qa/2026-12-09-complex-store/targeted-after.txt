@@ -1,0 +1,30 @@
+✔ [ĐÃ XÁC NHẬN 2026-12-09] Equation STO lưu cả hai nghiệm x²+3x+5, giữ màn nghiệm và Ans (5.128292ms)
+✔ [ĐÃ XÁC NHẬN 2026-12-09] Tổng và tích hai nghiệm đã lưu là −3 và 5 (0.657958ms)
+✔ Equation STO không ghi đè Ans trước đó, kể cả nghiệm phức (0.847791ms)
+✔ S⇔D và Sci không làm tròn giá trị nghiệm được lưu (0.500167ms)
+✔ Nghiệm thuần ảo lưu được vào x và M, chỉ báo M tính cả phần ảo (0.452167ms)
+✔ Dạng nghiệm phức bậc 3/4, gồm nghiệm thập phân, được lưu theo nghiệm đang chọn (3.037625ms)
+✔ Tải lại giữ đủ hai phần nghiệm và dạng chính xác phần thực; giá trị thực mới xóa phần ảo cũ (0.841542ms)
+✔ [ĐÃ XÁC NHẬN 2026-12-09] Rời Complex xóa phần ảo, giữ phần thực theo CASIO (0.380041ms)
+✔ Màn chữ/không có nghiệm không được ghi đè biến hoặc báo lưu thành công (0.155541ms)
+✔ all 50 physical 580 keys are independently accounted for: 47 ES03 codes and 3 explicit gaps (0.986542ms)
+✔ font and keymap source hashes remain exactly the supplied files (0.83975ms)
+✔ Word preserves exact case, punctuation, physical modifiers and press order without separators (0.051542ms)
+✔ unmapped keys cannot silently become MODE/RCL, lose presses or use prototype names (0.16025ms)
+✔ PNG uses the exact font paths in press order, including the full 500-key log (0.495834ms)
+✔ PNG marks unavailable font keys explicitly and still draws the other native keys (0.097959ms)
+✔ the live panel uses the same native outlines as PNG; missing keys have a readable warning (0.811625ms)
+✔ Word and symbol copy are separate; JSON retains labels and records SHIFT as its own step (1.149458ms)
+✔ missing keys block the whole Word copy and list exact steps; symbols/JSON/PNG remain usable (0.6285ms)
+✔ history remains bounded; hide/reopen and copy preserve the 500 retained steps and current mode (3.933833ms)
+✔ clear resets only history, disables exports, and preserves calculator state; scrolling back stays put (0.413875ms)
+✔ clipboard denial and unavailable vector/canvas drawing do not lose the log or freeze exports (1.765209ms)
+✔ offline package includes the original downloadable font, outline asset and controller before UI (0.242875ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.082375

@@ -76,7 +76,8 @@ test('PNG marks unavailable font keys explicitly and still draws the other nativ
   const c = canvas(); const e = entries(['sqrt', 'menu', 'power', 'optn', 'sto']);
   assert.equal(api.paintKeylog580(c, {keys:e}, TestPath), true);
   assert.deepEqual(c.paths, [glyphs.s.path, glyphs['^'].path]);
-  assert(c.text.some(x => x[0] === 'MENU ?')); assert(c.text.some(x => /MENU, OPTN, STO/.test(x[0])));
+  for(const label of ['MENU','OPTN','STO']) assert(c.text.some(x => x[0] === label));
+  assert(c.text.every(x => !x[0].includes('?'))); assert(c.text.some(x => /MENU, OPTN, STO/.test(x[0])));
 });
 
 function shell(options = {}) {
@@ -110,14 +111,16 @@ function shell(options = {}) {
 test('the live panel uses the same native outlines as PNG; missing keys have a readable warning', async () => {
   const s = shell(); await s.get('keylog-button').click();
   assert.equal(s.get('utility-dialog').closedWith, 'keylog');
-  for (const key of ['fraction', 'sqrt', 'power', 'square', 'logn', 'menu']) s.press(key);
+  for (const key of ['fraction', 'sqrt', 'power', 'square', 'logn', 'menu', 'optn', 'sto']) s.press(key);
   const items = s.get('keylog-keys').children;
   ['a', 's', '^', 'd', 'i'].forEach((code, i) => {
     assert.equal(items[i].attrs.class, 'keylog-native-key');
     assert.equal(items[i].children[0].children[0].attrs.d, glyphs[code].path);
     assert.match(items[i].attrs['aria-label'], /^Bước \d+: /);
   });
-  assert.equal(items[5].textContent, 'MENU ?'); assert.match(items[5].title, /Chưa có hình\/mã/);
+  ['MENU','OPTN','STO'].forEach((label,i)=>{
+    assert.equal(items[5+i].textContent,label);assert.match(items[5+i].title,/Chưa có hình\/mã/);
+  });
 });
 
 test('Word and symbol copy are separate; JSON retains labels and records SHIFT as its own step', async () => {
