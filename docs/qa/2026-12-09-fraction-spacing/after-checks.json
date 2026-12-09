@@ -1,0 +1,26 @@
+[
+  {
+    "size": [
+      390,
+      844
+    ],
+    "summary": "24 PASS · 0 FAIL",
+    "results": "PASS Kết quả −1/2 left −\nPASS Kết quả −1/2 có phép đo thực\nPASS Kết quả −3/2 left −\nPASS Kết quả −3/2 có phép đo thực\nPASS Kết quả −12/7 left −\nPASS Kết quả −12/7 có phép đo thực\nPASS Nhập dấu âm trước phân số left -\nPASS Nhập dấu âm trước phân số có phép đo thực\nPASS Nhập phép trừ phân số left -\nPASS Nhập phép trừ phân số có phép đo thực\nPASS Nhập tổng hai phân số right +\nPASS Nhập tổng hai phân số left +\nPASS Nhập tổng hai phân số có phép đo thực\nPASS Nhập hiệu hai phân số right -\nPASS Nhập hiệu hai phân số left -\nPASS Nhập hiệu hai phân số có phép đo thực\nPASS Gọi A vẫn đúng nghiệm phức\nPASS Nghiệm phức left −\nPASS Nghiệm phức right +\nPASS Nghiệm phức left +\nPASS Nghiệm phức có đo dấu âm và cộng\nPASS Mẫu số âm còn đủ chữ\nPASS Phân số lồng còn đủ hai tầng\nPASS LCD không bị cắt dọc\n"
+  },
+  {
+    "size": [
+      320,
+      568
+    ],
+    "summary": "24 PASS · 0 FAIL",
+    "results": "PASS Kết quả −1/2 left −\nPASS Kết quả −1/2 có phép đo thực\nPASS Kết quả −3/2 left −\nPASS Kết quả −3/2 có phép đo thực\nPASS Kết quả −12/7 left −\nPASS Kết quả −12/7 có phép đo thực\nPASS Nhập dấu âm trước phân số left -\nPASS Nhập dấu âm trước phân số có phép đo thực\nPASS Nhập phép trừ phân số left -\nPASS Nhập phép trừ phân số có phép đo thực\nPASS Nhập tổng hai phân số right +\nPASS Nhập tổng hai phân số left +\nPASS Nhập tổng hai phân số có phép đo thực\nPASS Nhập hiệu hai phân số right -\nPASS Nhập hiệu hai phân số left -\nPASS Nhập hiệu hai phân số có phép đo thực\nPASS Gọi A vẫn đúng nghiệm phức\nPASS Nghiệm phức left −\nPASS Nghiệm phức right +\nPASS Nghiệm phức left +\nPASS Nghiệm phức có đo dấu âm và cộng\nPASS Mẫu số âm còn đủ chữ\nPASS Phân số lồng còn đủ hai tầng\nPASS LCD không bị cắt dọc\n"
+  },
+  {
+    "size": [
+      1280,
+      800
+    ],
+    "summary": "24 PASS · 0 FAIL",
+    "results": "PASS Kết quả −1/2 left −\nPASS Kết quả −1/2 có phép đo thực\nPASS Kết quả −3/2 left −\nPASS Kết quả −3/2 có phép đo thực\nPASS Kết quả −12/7 left −\nPASS Kết quả −12/7 có phép đo thực\nPASS Nhập dấu âm trước phân số left -\nPASS Nhập dấu âm trước phân số có phép đo thực\nPASS Nhập phép trừ phân số left -\nPASS Nhập phép trừ phân số có phép đo thực\nPASS Nhập tổng hai phân số right +\nPASS Nhập tổng hai phân số left +\nPASS Nhập tổng hai phân số có phép đo thực\nPASS Nhập hiệu hai phân số right -\nPASS Nhập hiệu hai phân số left -\nPASS Nhập hiệu hai phân số có phép đo thực\nPASS Gọi A vẫn đúng nghiệm phức\nPASS Nghiệm phức left −\nPASS Nghiệm phức right +\nPASS Nghiệm phức left +\nPASS Nghiệm phức có đo dấu âm và cộng\nPASS Mẫu số âm còn đủ chữ\nPASS Phân số lồng còn đủ hai tầng\nPASS LCD không bị cắt dọc\n"
+  }
+]

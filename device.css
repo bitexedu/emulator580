@@ -144,7 +144,9 @@ body { display:block; min-height:0; padding:0; background:#e9ece9; color:#23312c
 .calculator .math-expression:has(> .frac),
 .calculator .math-result:has(> .frac) { display:flex; align-items:center; padding:0; }
 .calculator .math-result:has(> .frac) { justify-content:flex-end; margin-top:0; }
-.calculator .frac { margin:0; }
+/* Keep two LCD pixels between the bar and adjacent glyphs. The font's ink
+   reaches the edge of its advance; zero margin joins −/+ to the fraction bar. */
+.calculator .frac { margin:0 .125em; }
 .calculator .frac-num { min-height:.9375em; padding:.125em .09375em 0; border-bottom:.0625em solid currentColor; line-height:.75; }
 .calculator .frac-den { min-height:1.125em; padding:.25em .09375em 0; line-height:.75; }
 .calculator .screen .cursor:not(.slot-empty),

@@ -1,0 +1,52 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra khoảng hở phân số 580</title>
+<style>body{font:14px/1.5 system-ui;margin:12px}main{display:flex;gap:16px}iframe{border:1px solid #ccc}pre{white-space:pre-wrap;max-width:600px}button{padding:10px}</style>
+<h1>Khoảng hở dấu âm/cộng và phân số · fx-580VN X</h1><button id="run">Chạy kiểm tra</button><p id="summary"></p><pre id="failures"></pre><main><pre id="results"></pre><iframe title="Máy tính kiểm thử"></iframe></main>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('#results'),summary=document.querySelector('#summary');
+const params=new URLSearchParams(location.search),target=new URL(params.get('app')||'index.html',location.href);
+if(target.origin!==location.origin)throw Error('Chỉ kiểm cùng origin');frame.src=target.href;
+for(const axis of ['width','height']){const n=Number(params.get(axis));frame.style[axis]=(n>=280&&n<=1600?n:axis==='width'?390:844)+'px';}
+document.querySelector('#run').onclick=async()=>{
+ let pass=0,fail=0;out.textContent='';document.querySelector('#failures').textContent='';
+ const d=frame.contentDocument,w=frame.contentWindow;
+ const check=(label,ok,actual)=>{out.textContent+=(ok?'PASS ':'FAIL ')+label+(ok?'':' — '+actual)+'\n';if(!ok)document.querySelector('#failures').textContent+='FAIL '+label+' — '+actual+'\n';ok?pass++:fail++;};
+ const map={w:'MENU',q:'SHIFT',Q:'ALPHA',C:'AC',z:'(-)',J:'STO',a:'□/□','$':'▶',R:'▼',s:'√',x:'°′″',n:'S⇔D'};
+ const press=seq=>{for(const ch of seq){const key=[...d.querySelectorAll('.key')].find(b=>b.getAttribute('aria-label')===(map[ch]||ch));if(!key)throw Error('Thiếu phím '+ch);key.click();}};
+ // Range gives the character advance, not the end of the painted LCD pixels.
+ // Canvas ink metrics include glyph overhang; test the actual visible gap.
+ const ctx=d.createElement('canvas').getContext('2d');
+ function glyphInk(node){
+  const el=node.nodeType===3?node.parentElement:node,style=w.getComputedStyle(el);
+  ctx.font=style.fontSize+' '+style.fontFamily;const m=ctx.measureText(node.textContent);
+  const r=d.createRange();r.selectNodeContents(node);const rect=r.getBoundingClientRect();
+  const scale=node.nodeType===1&&style.transform!=='none'?new w.DOMMatrixReadOnly(style.transform).a:1;
+  return {left:rect.left-m.actualBoundingBoxLeft*scale,right:rect.left+m.actualBoundingBoxRight*scale,unit:parseFloat(style.fontSize)/16};
+ }
+ function gaps(label){
+  let count=0;for(const f of d.querySelectorAll('#screen .frac')){
+   const bar=f.querySelector(':scope > .frac-num').getBoundingClientRect();
+   const adjacent=direction=>{let n=f[direction];while(n&&n.nodeType===1&&n.classList.contains('touch-point'))n=n[direction];return n;};
+   for(const [node,side] of [[adjacent('previousSibling'),'left'],[adjacent('nextSibling'),'right']]){
+    if(!node||!/^[-−+]$/.test(node.textContent))continue;
+    const ink=glyphInk(node),gap=side==='left'?bar.left-ink.right:ink.left-bar.right;count++;
+    check(label+' '+side+' '+node.textContent,gap>=ink.unit*.7,JSON.stringify({gap,unit:ink.unit}));
+   }
+  }return count;
+ }
+ try{
+  await d.fonts.ready;press('Cq93=Cw1');
+  for(const [label,seq] of [
+   ['Kết quả −1/2','Cz1÷2='],['Kết quả −3/2','Cz3÷2='],['Kết quả −12/7','Cz12÷7='],
+   ['Nhập dấu âm trước phân số','Cza1$2$'],['Nhập phép trừ phân số','C2−1a3$'],
+   ['Nhập tổng hai phân số','C1a2$+3a4$'],['Nhập hiệu hai phân số','C1a2$−3a4$']
+  ]){press(seq);const n=gaps(label);check(label+' có phép đo thực',n>0,n);}
+  press('w9221=3=5==Jzw2Qz=');
+  check('Gọi A vẫn đúng nghiệm phức',d.querySelector('.math-result').textContent.replace(/\s/g,'')==='−32+√112i');
+  check('Nghiệm phức có đo dấu âm và cộng',gaps('Nghiệm phức')>=3);
+  press('w1C1az2$');check('Mẫu số âm còn đủ chữ',d.querySelector('.frac-den').textContent.includes('2'));
+  press('C1a2a3$$$');check('Phân số lồng còn đủ hai tầng',d.querySelectorAll('#screen .frac').length===2);
+  check('LCD không bị cắt dọc',d.querySelector('#screen').scrollHeight<=d.querySelector('#screen').clientHeight+2);
+ }catch(error){check('Thực thi',false,error.stack||String(error));}
+ summary.textContent=pass+' PASS · '+fail+' FAIL';summary.dataset.done='true';
+};
+</script></html>

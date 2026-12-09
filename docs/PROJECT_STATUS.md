@@ -1,6 +1,15 @@
-# PROJECT STATUS - 09/12/2026, sửa lưu nghiệm phức và nhãn nhật ký
+# PROJECT STATUS - 09/12/2026, sửa khoảng hở gạch phân số
 
-## Công việc mới nhất — lưu nghiệm phức vào biến
+## Công việc mới nhất — gạch phân số chạm dấu âm
+
+Người dùng yêu cầu sửa trước rồi push. Đã đo và sửa khoảng hở hai bên phân số theo đơn vị pixel LCD; giữ nguyên font và cỡ chữ. Bản sửa áp dụng cả dấu âm/cộng ở nhập liệu và kết quả, không đổi số học.
+
+- Trước sửa có9 lỗi khoảng hở; sau sửa **24/24** tại390×844,320×568,1280×800.
+- Đạt **4668 assert/0 FAIL**, isolation5/5 và **164/164 Node**. UI lưu nghiệm18/18, nhật ký67/67, Chrome cảm ứng433/433.
+- Chuẩn bị phát hành **2026.12.09-qa.1** từ nhánh `codex/complex-root-store`, gồm cả sửa lưu nghiệm phức/nhật ký844879c. Người dùng đã cho phép push kho BITEX và cập nhật web, không ghép main.
+- Hồ sơ: [QA phân số09/12](qa/2026-12-09-fraction-spacing/README.md). Giữ45 pending/355 khác biệt kế thừa và nợ Safari BUG080.
+
+## Mốc trước — lưu nghiệm phức vào biến
 
 Nhánh **codex/complex-root-store**, từ85fb2e9. Người dùng báo STO trên nghiệm phức và yêu cầu bỏ dấu? ở nhật ký. Đã sửa và kiểm tra local; **chưa push hoặc cập nhật web**.
 
